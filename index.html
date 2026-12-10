@@ -42,7 +42,7 @@ h1{font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.03em;margin:
 .stop{width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center}
 .stop::after{content:"";width:10px;height:10px;border-radius:2px;background:#fff}
 .acc{font-size:13px;font-weight:600;color:var(--lav);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-.feed{display:flex;flex-direction:column;gap:10px;min-height:330px;justify-content:flex-end;overflow:hidden}
+.feed{display:flex;flex-direction:column;gap:10px;min-height:360px;justify-content:flex-end;overflow:hidden}
 .b{background:var(--ink);border-radius:16px;border-left:5px solid var(--c);padding:9px 13px}
 .b .who{font-size:12px;font-weight:700;color:var(--c);display:flex;justify-content:space-between}
 .b .who span{color:var(--muted);font-weight:500}
@@ -63,6 +63,18 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 12px;line-hei
 .langs span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
 .end{text-align:center}
 .end img{width:88px;height:88px;margin-bottom:18px}
+.join{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto}
+.join input[type=email]{flex:1 1 260px;min-width:0;background:var(--card);border:1px solid var(--line);color:var(--cream);font:inherit;padding:14px 16px;border-radius:14px}
+.join input::placeholder{color:var(--muted)}
+.join input:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.join button{background:var(--cream);color:var(--ink);border:0;font:inherit;font-weight:700;padding:14px 22px;border-radius:14px;cursor:pointer}
+.join button[disabled]{opacity:.7;cursor:wait}
+.msg{min-height:1.5em;margin:14px 0 0;font-weight:600;color:var(--s2)}
+.msg.err{color:var(--s1)}
+.small{font-size:14px;color:var(--muted);margin:6px 0 0}
+.vh,.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.langs .more{border-style:dashed;color:var(--muted)}
+.b .tr{margin:5px 0 0;padding-top:5px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.35}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 [data-ms]{display:none}
 html[lang=ms] [data-en]{display:none}
@@ -86,8 +98,8 @@ html[lang=ms] [data-ms]{display:revert}
   <div>
     <span class="pill"><i></i><span data-en>Coming soon for iPhone</span><span data-ms>Akan datang untuk iPhone</span></span>
     <h1><span data-en>Read what people say, as they say it.</span><span data-ms>Baca apa orang cakap, semasa mereka bercakap.</span></h1>
-    <p class="lead"><span data-en>Live captions for meetings, classes and family chats. In Malay, English and Mandarin, even when people switch mid-sentence.</span><span data-ms>Sari kata langsung untuk mesyuarat, kelas dan sembang keluarga. Dalam Bahasa Melayu, Inggeris dan Mandarin, walaupun orang tukar bahasa di tengah ayat.</span></p>
-    <a class="cta" href="#how"><span data-en>See how it works</span><span data-ms>Lihat cara ia berfungsi</span></a>
+    <p class="lead"><span data-en>Live captions for meetings, classes and family chats, with subtitles in your own language. Made for Malaysia, ready for the world.</span><span data-ms>Sari kata langsung untuk mesyuarat, kelas dan sembang keluarga, dengan terjemahan dalam bahasa anda. Dibuat untuk Malaysia, sedia untuk dunia.</span></p>
+    <a class="cta" href="#join"><span data-en>Get early news</span><span data-ms>Dapatkan berita awal</span></a>
   </div>
 
   <div class="phone" aria-hidden="true">
@@ -103,22 +115,30 @@ html[lang=ms] [data-ms]{display:revert}
     <div class="f" style="--c:var(--s1)"><div class="ic">1</div><h3><span data-en>See who said what</span><span data-ms>Tahu siapa cakap apa</span></h3><p><span data-en>Every speaker gets a colour and a name label. Rename "Speaker 1" to "Aisyah" once and it changes everywhere.</span><span data-ms>Setiap penutur dapat warna dan label nama. Tukar "Penutur 1" kepada "Aisyah" sekali, dan ia berubah di semua tempat.</span></p></div>
     <div class="f" style="--c:var(--s2)"><div class="ic">2</div><h3><span data-en>Private by default</span><span data-ms>Peribadi secara lalai</span></h3><p><span data-en>Captions are made on your phone and keep working without internet. Your recordings stay with you.</span><span data-ms>Sari kata dibuat di telefon anda dan tetap berfungsi tanpa internet. Rakaman anda kekal dengan anda.</span></p></div>
     <div class="f" style="--c:var(--s3)"><div class="ic">3</div><h3><span data-en>Accurate when it is loud</span><span data-ms>Tepat walaupun bising</span></h3><p><span data-en>Noisy room or fast talk? Switch on Accurate for sharper captions, even in the middle of a conversation.</span><span data-ms>Bilik bising atau orang cakap laju? Hidupkan Accurate untuk sari kata yang lebih tepat, walaupun di tengah perbualan.</span></p></div>
-    <div class="f" style="--c:var(--s4)"><div class="ic">4</div><h3><span data-en>Play it back</span><span data-ms>Main semula</span></h3><p><span data-en>Listen again like an audiobook. The line being spoken lights up and the transcript follows along.</span><span data-ms>Dengar semula seperti buku audio. Ayat yang sedang dimainkan menyala dan transkrip ikut bergerak.</span></p></div>
-    <div class="f" style="--c:var(--lav)"><div class="ic">5</div><h3><span data-en>Minutes in a tap</span><span data-ms>Minit dengan satu tekan</span></h3><p><span data-en>Turn a meeting into a draft of minutes, a summary or lecture notes, ready for you to check and share.</span><span data-ms>Jadikan mesyuarat draf minit, ringkasan atau nota kuliah, sedia untuk anda semak dan kongsi.</span></p></div>
+    <div class="f" style="--c:var(--s4)"><div class="ic">4</div><h3><span data-en>Subtitles in your language</span><span data-ms>Sari kata dalam bahasa anda</span></h3><p><span data-en>Someone speaks Mandarin, Tamil or Korean? You read it in your own language, right under their words.</span><span data-ms>Ada orang cakap Mandarin, Tamil atau Korea? Anda baca dalam bahasa anda sendiri, terus di bawah kata-kata mereka.</span></p></div>
+    <div class="f" style="--c:var(--lav)"><div class="ic">5</div><h3><span data-en>Minutes in a tap</span><span data-ms>Minit dengan satu tekan</span></h3><p><span data-en>Turn a meeting into a draft of minutes, a summary or lecture notes. Or play it back like an audiobook.</span><span data-ms>Jadikan mesyuarat draf minit, ringkasan atau nota kuliah. Atau main semula seperti buku audio.</span></p></div>
     <div class="f" style="--c:var(--s1)"><div class="ic">6</div><h3><span data-en>Easy to read</span><span data-ms>Mudah dibaca</span></h3><p><span data-en>Very large caption text, high contrast, dark mode and VoiceOver. Made for anyone who would rather read than strain to hear.</span><span data-ms>Teks sari kata sangat besar, kontras tinggi, mod gelap dan VoiceOver. Untuk sesiapa yang lebih suka membaca daripada bersusah payah mendengar.</span></p></div>
   </div>
 </section>
 
 <section>
   <h2><span data-en>Made for the way Malaysians talk.</span><span data-ms>Dibuat untuk cara orang Malaysia bercakap.</span></h2>
-  <p class="sub"><span data-en>Meetings that start in English and end in Malay. Family chats with a bit of Mandarin. Otonotes follows along.</span><span data-ms>Mesyuarat yang mula dalam Bahasa Inggeris dan habis dalam Bahasa Melayu. Sembang keluarga dengan sedikit Mandarin. Otonotes ikut sekali.</span></p>
-  <div class="langs"><span>Bahasa Melayu</span><span>English</span><span>中文</span></div>
+  <p class="sub"><span data-en>Meetings that start in English and end in Malay. Family chats with a bit of Mandarin. Otonotes follows along, and understands many more languages beyond these.</span><span data-ms>Mesyuarat yang mula dalam Bahasa Inggeris dan habis dalam Bahasa Melayu. Sembang keluarga dengan sedikit Mandarin. Otonotes ikut sekali, dan faham banyak lagi bahasa lain.</span></p>
+  <div class="langs"><span>Bahasa Melayu</span><span>English</span><span>中文</span><span>தமிழ்</span><span class="more" data-en>+ many more</span><span class="more" data-ms>+ banyak lagi</span></div>
 </section>
 
 <section class="end">
   <img src="logo.svg" alt="Otonotes logo">
   <h2><span data-en>Coming soon to the App Store.</span><span data-ms>Akan datang ke App Store.</span></h2>
-  <p class="sub" style="margin:0 auto"><span data-en>Two voices, one moment. Otonotes is almost ready.</span><span data-ms>Dua suara, satu saat. Otonotes hampir siap.</span></p>
+  <p class="sub" style="margin:0 auto 28px"><span data-en>Be the first to know. Leave your email and we will tell you the day it is out.</span><span data-ms>Jadi yang pertama tahu. Tinggalkan emel anda dan kami akan beritahu pada hari ia keluar.</span></p>
+  <form id="join" class="join" novalidate>
+    <label for="email" class="vh"><span data-en>Email</span><span data-ms>Emel</span></label>
+    <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <button type="submit"><span data-en>Notify me</span><span data-ms>Beritahu saya</span></button>
+  </form>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  <p class="small"><span data-en>We use your email once, to tell you when Otonotes is out. Then we delete the list.</span><span data-ms>Kami guna emel anda sekali sahaja, untuk beritahu bila Otonotes keluar. Selepas itu senarai dipadam.</span></p>
 </section>
 </main>
 
@@ -136,12 +156,13 @@ html[lang=ms] [data-ms]{display:revert}
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
   set(saved||((navigator.language||'').toLowerCase().indexOf('ms')===0?'ms':'en'));
 
+  // [name, colour, spoken, English subtitle, Malay subtitle] (null = same language as the reader)
   var lines=[
-    ['Aisyah','var(--s1)','Okay, kita mula dengan update projek dulu.'],
-    ['Daniel','var(--s2)','Sure. The design is done, we start building next week.'],
-    ['Mei Ling','var(--s3)','我们下个星期可以开始测试吗？'],
-    ['Aisyah','var(--s1)','Boleh. Daniel, can you share the plan by Friday?'],
-    ['Daniel','var(--s2)','Can, I will send it tonight.']
+    ['Aisyah','var(--s1)','Okay, kita mula dengan update projek dulu.','Okay, let us start with the project update.',null],
+    ['Daniel','var(--s2)','Sure. The design is done, we start building next week.',null,'Baik. Reka bentuk dah siap, kita mula bina minggu depan.'],
+    ['Mei Ling','var(--s3)','我们下个星期可以开始测试吗？','Can we start testing next week?','Boleh kita mula uji minggu depan?'],
+    ['Priya','var(--s4)','நான் வெள்ளிக்கிழமை அறிக்கை அனுப்புகிறேன்.','I will send the report on Friday.','Saya akan hantar laporan pada hari Jumaat.'],
+    ['Aisyah','var(--s1)','Boleh. Terima kasih semua.','Sure. Thank you, everyone.',null]
   ];
   var feed=document.getElementById('feed'),clock=document.getElementById('clock'),sec=42,i=0;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -150,15 +171,33 @@ html[lang=ms] [data-ms]{display:revert}
     var l=lines[i%lines.length];i++;
     var d=document.createElement('div');d.className='b new';d.style.setProperty('--c',l[1]);
     d.innerHTML='<div class="who">'+l[0]+'<span>'+t(sec)+'</span></div><p></p>';
-    feed.appendChild(d);while(feed.children.length>4)feed.removeChild(feed.firstChild);
+    var sub=root.lang==='ms'?l[4]:l[3];
+    if(sub){var q=document.createElement('p');q.className='tr';q.textContent=sub;q.hidden=!reduce;d.appendChild(q)}
+    feed.appendChild(d);while(feed.children.length>3)feed.removeChild(feed.firstChild);
     var p=d.querySelector('p');
     if(reduce){p.textContent=l[2];return}
     var w=l[2].split(/(\s+)/),k=0;
     if(/[\u4e00-\u9fff]/.test(l[2]))w=l[2].split('');
     p.className='typing';
-    var iv=setInterval(function(){p.textContent+=w[k++]||'';if(k>=w.length){clearInterval(iv);p.className=''}},110);
+    var iv=setInterval(function(){p.textContent+=w[k++]||'';if(k>=w.length){clearInterval(iv);p.className='';if(q)q.hidden=false}},110);
   }
-  for(var n=0;n<(reduce?4:1);n++)add();
+  for(var n=0;n<(reduce?3:1);n++)add();
+  var form=document.getElementById('join'),msg=document.getElementById('msg');
+  var T={en:{ok:'You are on the list. See you on launch day.',bad:'Please check your email address.',fail:'Something went wrong. Please try again.'},
+         ms:{ok:'Anda dalam senarai. Jumpa pada hari pelancaran.',bad:'Sila semak alamat emel anda.',fail:'Ada masalah. Sila cuba lagi.'}};
+  form.onsubmit=function(e){
+    e.preventDefault();var L=T[root.lang==='ms'?'ms':'en'],em=form.email.value.trim(),b=form.querySelector('button');
+    msg.className='msg';
+    if(form.website.value){msg.textContent=L.ok;return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg.className='msg err';msg.textContent=L.bad;return}
+    b.disabled=true;
+    fetch('https://gkkcmzjtapaqfngpglzc.supabase.co/rest/v1/rpc/join_waitlist',{method:'POST',
+      headers:{'apikey':'sb_publishable_1KNpzgQyWkOyRKulYNGV7w_q9RhvFuZ','Content-Type':'application/json'},
+      body:JSON.stringify({p_email:em,p_lang:root.lang==='ms'?'ms':'en'})})
+    .then(function(r){if(r.ok){msg.textContent=L.ok;form.reset()}else if(r.status===400){msg.className='msg err';msg.textContent=L.bad}else throw 0})
+    .catch(function(){msg.className='msg err';msg.textContent=L.fail})
+    .finally(function(){b.disabled=false});
+  };
   if(!reduce){setInterval(add,2600);setInterval(function(){sec++;clock.firstChild.nodeValue=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+' '},1000)}
 })();
 </script>
