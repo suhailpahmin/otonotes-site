@@ -3,83 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Otonotes: read what people say, as they say it</title>
-<meta name="description" content="Otonotes writes live captions of the people around you, in Malay, English and Mandarin, and keeps every conversation as notes you can search, play back and share. Coming soon for iPhone.">
-<meta property="og:title" content="Otonotes">
-<meta property="og:description" content="Live captions for meetings, classes and family chats, in Malay, English and Mandarin. Coming soon for iPhone.">
+<title>Otonotes: live captions &amp; meeting minutes built for Malaysia and beyond</title>
+<meta name="description" content="Otonotes turns live speech in Bahasa Melayu, Manglish, English, Mandarin, Tamil, and Malaysian dialects into speaker-separated bubbles, on-device AI meeting minutes, and 1-tap WhatsApp notes. Coming soon for iPhone.">
+<meta property="og:title" content="Otonotes — Live captions &amp; meeting minutes for iPhone">
+<meta property="og:description" content="Understands BM, Manglish, English, Mandarin, Tamil &amp; Malaysian dialects. Free offline Private mode, 60 free Accurate minutes, on-device AI minutes, and 1-tap WhatsApp sharing.">
 <meta property="og:image" content="https://otonotes.app/og.png">
 <meta property="og:url" content="https://otonotes.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#15122A">
+<meta name="theme-color" content="#0F0E19">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--ink:#15122A;--card:#211D3A;--line:#3A345C;--cream:#F4EFE6;--muted:#CFC8DF;--lav:#BFB0F0;--red:#E0484E;
---s1:#F08A8E;--s2:#9FD8C8;--s3:#F2C97A;--s4:#A9C8F5}
+:root{
+  --bg:#0F0E19; --surface:#191727; --surface2:#221F35; --line:#2B2840;
+  --cream:#F4EFE6; --cream-cta:#EDE6D8; --ink:#15122A;
+  --muted:#BDB7CC; --muted2:#958FA8; --accent:#D8CFC0;
+  --red:#E0484E; --green:#34C759;
+  --s1:#F08A8E; --s2:#9FD8C8; --s3:#F2C97A; --s4:#A9C8F5;
+}
 *{box-sizing:border-box}
-html{color-scheme:dark}
-body{margin:0;background:var(--ink);color:var(--cream);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--lav)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--lav);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--cream);text-decoration:none}
-.brand img{width:40px;height:40px}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:56px 0 72px}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--muted)}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
-h1{font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.03em;margin:20px 0 18px}
-.lead{font-size:20px;color:var(--muted);max-width:34ch;margin:0 0 28px}
-.cta{display:inline-block;background:var(--cream);color:var(--ink);font-weight:700;padding:14px 22px;border-radius:14px;text-decoration:none}
-.note{font-size:15px;color:var(--muted);margin-top:14px}
-/* phone mock */
-.phone{background:var(--card);border:1px solid var(--line);border-radius:44px;padding:22px 18px 18px;max-width:360px;justify-self:center;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.chip{display:flex;align-items:center;gap:8px;background:var(--ink);border-radius:999px;padding:5px 6px 5px 12px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
-.stop{width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center}
-.stop::after{content:"";width:10px;height:10px;border-radius:2px;background:#fff}
-.acc{font-size:13px;font-weight:600;color:var(--lav);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
-.feed{display:flex;flex-direction:column;gap:10px;min-height:360px;justify-content:flex-end;overflow:hidden}
-.b{background:var(--ink);border-radius:16px;border-left:5px solid var(--c);padding:9px 13px}
-.b .who{font-size:12px;font-weight:700;color:var(--c);display:flex;justify-content:space-between}
-.b .who span{color:var(--muted);font-weight:500}
-.b p{margin:3px 0 0;font-size:16px;line-height:1.4}
-.b.new{animation:rise .5s ease both}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(224,72,78,.09),transparent 60%),var(--bg);color:var(--cream);font:17px/1.58 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--cream);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--cream);text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:9px}
+.nav-r{display:flex;align-items:center;gap:14px}
+.nav-link{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+.nav-link:hover{color:var(--cream)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;transition:.15s}
+.lang button[aria-pressed=true]{background:var(--cream-cta);color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center;padding:44px 0 76px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;color:var(--accent)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;box-shadow:0 0 10px rgba(224,72,78,.7)}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.05;letter-spacing:-.035em;margin:20px 0 18px}
+.lead{font-size:19px;color:var(--muted);max-width:44ch;margin:0 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--cream-cta);color:var(--ink);font-weight:700;padding:15px 24px;border-radius:999px;text-decoration:none;transition:transform .15s}
+.cta:hover{transform:translateY(-1px)}
+.cta-sec{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--cream);border:1px solid var(--line);font-weight:600;padding:14px 20px;border-radius:999px;text-decoration:none}
+.trust-row{display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font-size:14px;color:var(--muted2)}
+.trust-row span{display:inline-flex;align-items:center;gap:6px}
+.trust-row b{color:var(--green);font-weight:700}
+
+/* Flagship iPhone Studio Mockup */
+.phone{background:linear-gradient(180deg,#1B182C 0%,#121020 100%);border:1px solid #332F4D;border-radius:46px;padding:16px 16px 18px;max-width:368px;justify-self:center;width:100%;box-shadow:0 36px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.island{width:176px;height:30px;background:#07060C;border-radius:999px;margin:0 auto 14px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:11px;font-weight:600;color:var(--cream);font-variant-numeric:tabular-nums;border:1px solid rgba(255,255,255,.06)}
+.island-dot{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.acc{font-size:12px;font-weight:600;color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.mic-tag{font-size:11px;font-weight:500;color:var(--muted2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.feed{display:flex;flex-direction:column;gap:9px;min-height:336px;justify-content:flex-end;position:relative;z-index:2}
+.wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.08;z-index:1}
+.wm img{width:180px;height:180px}
+.b{background:rgba(25,23,39,.94);border:1px solid var(--line);border-radius:16px;border-left:5px solid var(--c);padding:10px 13px}
+.b .who{font-size:11px;font-weight:700;color:var(--c);display:flex;justify-content:space-between;letter-spacing:.01em}
+.b .who span{color:var(--muted2);font-weight:500;font-variant-numeric:tabular-nums}
+.b p{margin:4px 0 0;font-size:15px;line-height:1.42;color:var(--cream)}
+.b .tr{margin:6px 0 0;padding-top:5px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.35}
+.b.new{animation:rise .4s ease both}
 .typing::after{content:"";display:inline-block;width:2px;height:1em;background:var(--cream);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:0}}
-section{padding:64px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin:0 0 12px;line-height:1.1}
-.sub{color:var(--muted);font-size:19px;max-width:52ch;margin:0 0 36px}
+.dock{display:flex;justify-content:center;align-items:center;gap:28px;margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);position:relative;z-index:2}
+.dock-btn{width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:13px}
+.stop-lg{width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 22px rgba(224,72,78,.35)}
+.stop-lg::after{content:"";width:15px;height:15px;border-radius:3px;background:#fff}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.025em;margin:0 0 14px;line-height:1.1}
+.sub{color:var(--muted);font-size:18px;max-width:58ch;margin:0 0 36px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
-.f h3{margin:0 0 6px;font-size:19px}
-.f p{margin:0;color:var(--muted)}
-.f .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;margin-bottom:14px;background:var(--ink);color:var(--c);font-weight:800}
-.langs{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-.langs span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
+.f{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.f h3{margin:0;font-size:18px;color:var(--cream)}
+.f p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.f .badge{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:var(--bg);border:1px solid var(--line);color:var(--c);font-weight:700;font-size:15px;margin-bottom:6px}
+
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.step-num{font-size:12px;font-weight:700;color:var(--muted2);letter-spacing:.05em;text-transform:uppercase}
+.step h3{margin:8px 0 6px;font-size:18px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+.langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.langs span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;color:var(--cream)}
+.langs .dialect{color:var(--accent);border-color:rgba(216,207,192,.3)}
+.langs .more{border-style:dashed;color:var(--muted);background:transparent}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+.plan.rec{border-color:rgba(237,230,216,.45);background:linear-gradient(180deg,#201D33 0%,#191727 100%)}
+.plan-tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--accent);border:1px solid var(--line);margin-bottom:12px}
+.plan h3{margin:0 0 6px;font-size:22px}
+.plan .price{color:var(--muted);font-size:15px;margin:0 0 16px}
+.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;color:var(--muted);font-size:15px}
+.plan li::before{content:"✓";color:var(--green);font-weight:700;margin-right:9px}
+
 .end{text-align:center}
-.end img{width:88px;height:88px;margin-bottom:18px}
+.end img{width:76px;height:76px;border-radius:18px;margin-bottom:18px}
 .join{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto}
-.join input[type=email]{flex:1 1 260px;min-width:0;background:var(--card);border:1px solid var(--line);color:var(--cream);font:inherit;padding:14px 16px;border-radius:14px}
-.join input::placeholder{color:var(--muted)}
-.join input:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
-.join button{background:var(--cream);color:var(--ink);border:0;font:inherit;font-weight:700;padding:14px 22px;border-radius:14px;cursor:pointer}
+.join input[type=email]{flex:1 1 260px;min-width:0;background:var(--surface);border:1px solid var(--line);color:var(--cream);font:inherit;padding:14px 18px;border-radius:999px}
+.join input::placeholder{color:var(--muted2)}
+.join button{background:var(--cream-cta);color:var(--ink);border:0;font:inherit;font-weight:700;padding:14px 24px;border-radius:999px;cursor:pointer}
 .join button[disabled]{opacity:.7;cursor:wait}
 .msg{min-height:1.5em;margin:14px 0 0;font-weight:600;color:var(--s2)}
 .msg.err{color:var(--s1)}
-.small{font-size:14px;color:var(--muted);margin:6px 0 0}
+.small{font-size:14px;color:var(--muted2);margin:6px 0 0}
 .vh,.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.langs .more{border-style:dashed;color:var(--muted)}
-.b .tr{margin:5px 0 0;padding-top:5px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.35}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 [data-ms]{display:none}
 html[lang=ms] [data-en]{display:none}
 html[lang=ms] [data-ms]{display:revert}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding-top:28px}.grid{grid-template-columns:1fr}.lead{max-width:none}}
+@media (max-width:880px){
+  .hero,.grid,.flow,.compare{grid-template-columns:1fr}
+  .hero{gap:36px;padding:28px 0 56px}
+  .lead{max-width:none}
+  .nav-link{display:none}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -87,50 +135,122 @@ html[lang=ms] [data-ms]{display:revert}
 <div class="wrap">
 <header>
   <a class="brand" href="./"><img src="logo.svg" alt="">Otonotes</a>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-set="en" aria-pressed="true">EN</button>
-    <button type="button" data-set="ms" aria-pressed="false">BM</button>
+  <div class="nav-r">
+    <a class="nav-link" href="#features"><span data-en>Features</span><span data-ms>Ciri</span></a>
+    <a class="nav-link" href="#dialects"><span data-en>Languages</span><span data-ms>Bahasa</span></a>
+    <a class="nav-link" href="#modes"><span data-en>Private &amp; Accurate</span><span data-ms>Peribadi &amp; Tepat</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button>
+      <button type="button" data-set="ms" aria-pressed="false">BM</button>
+    </div>
   </div>
 </header>
 
 <main>
 <div class="hero">
   <div>
-    <span class="pill"><i></i><span data-en>Coming soon for iPhone</span><span data-ms>Akan datang untuk iPhone</span></span>
+    <span class="pill"><i></i><span data-en>Coming soon for iPhone · Built for Malaysia &amp; beyond</span><span data-ms>Akan datang untuk iPhone · Dibina untuk Malaysia &amp; dunia</span></span>
     <h1><span data-en>Read what people say, as they say it.</span><span data-ms>Baca apa orang cakap, semasa mereka bercakap.</span></h1>
-    <p class="lead"><span data-en>Live captions for meetings, classes and family chats, with subtitles in your own language. Made for Malaysia, ready for the world.</span><span data-ms>Sari kata langsung untuk mesyuarat, kelas dan sembang keluarga, dengan terjemahan dalam bahasa anda. Dibuat untuk Malaysia, sedia untuk dunia.</span></p>
-    <a class="cta" href="#join"><span data-en>Get early news</span><span data-ms>Dapatkan berita awal</span></a>
+    <p class="lead"><span data-en>Live speaker-separated captions, on-device AI meeting minutes, and 1-tap WhatsApp sharing. Understands Bahasa Melayu, Manglish, English, Mandarin, Tamil, and Malaysian dialects automatically.</span><span data-ms>Sari kata langsung mengikut penutur, minit mesyuarat AI pada peranti, dan kongsi ke WhatsApp dalam satu tekan. Faham Bahasa Melayu, Manglish, Inggeris, Mandarin, Tamil dan loghat Malaysia secara automatik.</span></p>
+    <div class="hero-actions">
+      <a class="cta" href="#join"><span data-en>Get early access</span><span data-ms>Sertai senarai awal</span></a>
+      <a class="cta-sec" href="#features"><span data-en>See how it works</span><span data-ms>Lihat cara ia berfungsi</span></a>
+    </div>
+    <div class="trust-row">
+      <span><b>✓</b> <span data-en>Free offline Private mode</span><span data-ms>Mod Peribadi luar talian percuma</span></span>
+      <span><b>✓</b> <span data-en>60 free Accurate minutes</span><span data-ms>60 minit Accurate percuma</span></span>
+      <span><b>✓</b> <span data-en>Zero audio stored on servers</span><span data-ms>Tiada audio disimpan di pelayan</span></span>
+    </div>
   </div>
 
   <div class="phone" aria-hidden="true">
-    <div class="bar"><span class="acc">Accurate</span><span class="chip" id="clock">00:42 <span class="stop"></span></span></div>
+    <div class="island"><span class="island-dot"></span><span>Otonotes</span><span id="clock">00:42</span></div>
+    <div class="bar"><span class="acc">Accurate</span><span class="mic-tag">iPhone Mic</span></div>
+    <div class="wm"><img src="logo.svg" alt=""></div>
     <div class="feed" id="feed"></div>
+    <div class="dock">
+      <div class="dock-btn">⚑</div>
+      <div class="stop-lg"></div>
+      <div class="dock-btn">❚❚</div>
+    </div>
   </div>
 </div>
 
-<section id="how">
-  <h2><span data-en>Tap once. Words appear.</span><span data-ms>Tekan sekali. Perkataan muncul.</span></h2>
-  <p class="sub"><span data-en>Otonotes listens to the room and writes what everyone says, live on your screen. When you stop, the conversation is saved as notes.</span><span data-ms>Otonotes mendengar bilik dan menulis apa yang semua orang cakap, terus di skrin anda. Bila anda berhenti, perbualan disimpan sebagai nota.</span></p>
+<section id="features">
+  <div class="eyebrow"><span data-en>Built for real conversations</span><span data-ms>Dibina untuk perbualan sebenar</span></div>
+  <h2><span data-en>Everything a real meeting needs, nothing in the way.</span><span data-ms>Semua yang mesyuarat perlukan, tanpa gangguan.</span></h2>
+  <p class="sub"><span data-en>Whether it is a noisy office meeting, university lecture, clinic visit, or everyday hearing support, Otonotes captures every word clearly and turns it into notes you actually use.</span><span data-ms>Sama ada mesyuarat pejabat, kuliah universiti, temu janji klinik atau sokongan pendengaran, Otonotes menangkap setiap perkataan dengan jelas.</span></p>
   <div class="grid">
-    <div class="f" style="--c:var(--s1)"><div class="ic">1</div><h3><span data-en>See who said what</span><span data-ms>Tahu siapa cakap apa</span></h3><p><span data-en>Every speaker gets a colour and a name label. Rename "Speaker 1" to "Aisyah" once and it changes everywhere.</span><span data-ms>Setiap penutur dapat warna dan label nama. Tukar "Penutur 1" kepada "Aisyah" sekali, dan ia berubah di semua tempat.</span></p></div>
-    <div class="f" style="--c:var(--s2)"><div class="ic">2</div><h3><span data-en>Private by default</span><span data-ms>Peribadi secara lalai</span></h3><p><span data-en>Captions are made on your phone and keep working without internet. Your recordings stay with you.</span><span data-ms>Sari kata dibuat di telefon anda dan tetap berfungsi tanpa internet. Rakaman anda kekal dengan anda.</span></p></div>
-    <div class="f" style="--c:var(--s3)"><div class="ic">3</div><h3><span data-en>Accurate when it is loud</span><span data-ms>Tepat walaupun bising</span></h3><p><span data-en>Noisy room or fast talk? Switch on Accurate for sharper captions, even in the middle of a conversation.</span><span data-ms>Bilik bising atau orang cakap laju? Hidupkan Accurate untuk sari kata yang lebih tepat, walaupun di tengah perbualan.</span></p></div>
-    <div class="f" style="--c:var(--s4)"><div class="ic">4</div><h3><span data-en>Subtitles in your language</span><span data-ms>Sari kata dalam bahasa anda</span></h3><p><span data-en>Someone speaks Mandarin, Tamil or Korean? You read it in your own language, right under their words.</span><span data-ms>Ada orang cakap Mandarin, Tamil atau Korea? Anda baca dalam bahasa anda sendiri, terus di bawah kata-kata mereka.</span></p></div>
-    <div class="f" style="--c:var(--lav)"><div class="ic">5</div><h3><span data-en>Minutes in a tap</span><span data-ms>Minit dengan satu tekan</span></h3><p><span data-en>Turn a meeting into a draft of minutes, a summary or lecture notes. Or play it back like an audiobook.</span><span data-ms>Jadikan mesyuarat draf minit, ringkasan atau nota kuliah. Atau main semula seperti buku audio.</span></p></div>
-    <div class="f" style="--c:var(--s1)"><div class="ic">6</div><h3><span data-en>Easy to read</span><span data-ms>Mudah dibaca</span></h3><p><span data-en>Very large caption text, high contrast, dark mode and VoiceOver. Made for anyone who would rather read than strain to hear.</span><span data-ms>Teks sari kata sangat besar, kontras tinggi, mod gelap dan VoiceOver. Untuk sesiapa yang lebih suka membaca daripada bersusah payah mendengar.</span></p></div>
+    <div class="f" style="--c:var(--s1)"><div class="badge">01</div><h3><span data-en>Colour-coded speaker bubbles</span><span data-ms>Buih penutur berkod warna</span></h3><p><span data-en>Every voice gets its own stripe and bubble. Rename Speaker 1 to Aisyah once, split mixed lines, and always know who said what.</span><span data-ms>Setiap suara dapat warna tersendiri. Tukar nama sekali dan tahu dengan tepat siapa bercakap apa.</span></p></div>
+    <div class="f" style="--c:var(--s2)"><div class="badge">02</div><h3><span data-en>On-device AI minutes &amp; WhatsApp</span><span data-ms>Minit AI pada peranti &amp; WhatsApp</span></h3><p><span data-en>Turn any conversation into structured Overview, Decisions, and checkable Action Items in four templates, then copy straight into WhatsApp.</span><span data-ms>Tukar perbualan menjadi Ringkasan, Keputusan dan Tindakan bertanda dalam 4 templat, terus salin ke WhatsApp.</span></p></div>
+    <div class="f" style="--c:var(--s3)"><div class="badge">03</div><h3><span data-en>Action Button &amp; Dynamic Island</span><span data-ms>Butang Tindakan &amp; Dynamic Island</span></h3><p><span data-en>Start recording without unlocking your phone via Action Button, Control Center, or Lock Screen widgets with live captions in Dynamic Island.</span><span data-ms>Mula merakam terus dari Butang Tindakan, Pusat Kawalan atau widget Skrin Kunci dengan kapsyen langsung di Dynamic Island.</span></p></div>
+    <div class="f" style="--c:var(--s4)"><div class="badge">04</div><h3><span data-en>Boosted playback &amp; Skip Silence</span><span data-ms>Main balik jelas &amp; Langkau Senyap</span></h3><p><span data-en>Tap any bubble to jump to that exact second. Speech-boosted audio, 1.5x/2x speed, Skip Silence, and flagged Markers make reviewing fast.</span><span data-ms>Tekan mana-mana buih untuk dengar detik itu. Audio diperjelas, kelajuan 1.5x/2x, Langkau Senyap dan Penanda masa.</span></p></div>
+    <div class="f" style="--c:var(--accent)"><div class="badge">05</div><h3><span data-en>On-device translated subtitles</span><span data-ms>Sari kata terjemahan pada peranti</span></h3><p><span data-en>Someone speaks Mandarin, Malay, or English? Read calm translations directly underneath their words without leaving the app.</span><span data-ms>Ada penutur Mandarin, Melayu atau Inggeris? Baca terjemahan terus di bawah teks asal tanpa keluar dari aplikasi.</span></p></div>
+    <div class="f" style="--c:var(--s1)"><div class="badge">06</div><h3><span data-en>Tamper-evident &amp; accessible</span><span data-ms>Telus &amp; mesra aksesibiliti</span></h3><p><span data-en>Edited lines preserve the original recording transcript for peace of mind. Extra-large captions, high contrast, and VoiceOver built in.</span><span data-ms>Suntingan mengekalkan transkrip asal rakaman. Teks besar, kontras tinggi dan VoiceOver terbina dalam.</span></p></div>
+  </div>
+</section>
+
+<section id="dialects">
+  <div class="eyebrow"><span data-en>Automatic language detection</span><span data-ms>Pengesanan bahasa automatik</span></div>
+  <h2><span data-en>Made for the way Malaysians actually talk.</span><span data-ms>Dibina untuk cara rakyat Malaysia sebenar bercakap.</span></h2>
+  <p class="sub"><span data-en>Meetings that start in English, switch to Malay, drop a Manglish phrase, or slip into regional dialects. Never pause to pick a language before speaking. Works seamlessly for standard international English too.</span><span data-ms>Mesyuarat bermula dalam Bahasa Inggeris, bertukar ke Bahasa Melayu, Manglish atau loghat negeri. Tidak perlu pilih bahasa sebelum bercakap.</span></p>
+  <div class="langs">
+    <span>Bahasa Melayu</span>
+    <span>Manglish</span>
+    <span>English</span>
+    <span>中文</span>
+    <span>தமிழ்</span>
+    <span class="dialect">Loghat Utara</span>
+    <span class="dialect">Kelantan</span>
+    <span class="dialect">Terengganu</span>
+    <span class="dialect">Sabah &amp; Sarawak</span>
+    <span class="more" data-en>+ international English</span>
+    <span class="more" data-ms>+ Bahasa Inggeris antarabangsa</span>
   </div>
 </section>
 
 <section>
-  <h2><span data-en>Made for the way Malaysians talk.</span><span data-ms>Dibuat untuk cara orang Malaysia bercakap.</span></h2>
-  <p class="sub"><span data-en>Meetings that start in English and end in Malay. Family chats with a bit of Mandarin. Otonotes follows along, and understands many more languages beyond these.</span><span data-ms>Mesyuarat yang mula dalam Bahasa Inggeris dan habis dalam Bahasa Melayu. Sembang keluarga dengan sedikit Mandarin. Otonotes ikut sekali, dan faham banyak lagi bahasa lain.</span></p>
-  <div class="langs"><span>Bahasa Melayu</span><span>English</span><span>中文</span><span>தமிழ்</span><span class="more" data-en>+ many more</span><span class="more" data-ms>+ banyak lagi</span></div>
+  <div class="eyebrow"><span data-en>Effortless workflow</span><span data-ms>Aliran kerja ringkas</span></div>
+  <h2><span data-en>From spoken word to sent minutes in three steps.</span><span data-ms>Dari perbualan ke minit siap dihantar dalam tiga langkah.</span></h2>
+  <div class="flow">
+    <div class="step"><div class="step-num">Step 01</div><h3><span data-en>Tap once or press Action Button</span><span data-ms>Tekan sekali atau Butang Tindakan</span></h3><p><span data-en>Words animate smoothly into bubbles in under a second while your screen stays awake and auto-saves every 20 seconds.</span><span data-ms>Perkataan muncul lancar dalam buih sambil skrin kekal aktif dan disimpan automatik setiap 20 saat.</span></p></div>
+    <div class="step"><div class="step-num">Step 02</div><h3><span data-en>Stop to review instant stats</span><span data-ms>Berhenti untuk semak ringkasan</span></h3><p><span data-en>Otonotes automatically writes a smart title, shows duration, word count, speakers, and flagged Markers right away.</span><span data-ms>Otonotes menjana tajuk pintar, statistik tempoh, jumlah perkataan, penutur dan penanda secara automatik.</span></p></div>
+    <div class="step"><div class="step-num">Step 03</div><h3><span data-en>Generate minutes &amp; share</span><span data-ms>Jana minit &amp; kongsi segera</span></h3><p><span data-en>Pick Minutes, Summary, Actions, or Study Notes, check off tasks, and copy WhatsApp-ready notes or export a clean PDF.</span><span data-ms>Pilih Minit, Ringkasan, Tindakan atau Nota Kuliah, tanda tugasan dan salin untuk WhatsApp atau PDF.</span></p></div>
+  </div>
+</section>
+
+<section id="modes">
+  <div class="eyebrow"><span data-en>Privacy without compromise</span><span data-ms>Privasi tanpa kompromi</span></div>
+  <h2><span data-en>Private offline, or Accurate cloud. Your call.</span><span data-ms>Peribadi luar talian, atau Accurate awan. Pilihan anda.</span></h2>
+  <p class="sub"><span data-en>Switch modes anytime with one tap at the top of Listen. No lock-in, and you can top up extra hours whenever you have a busy week.</span><span data-ms>Tukar mod bila-bila masa dengan satu tekan. Tiada paksaan langganan, dan anda boleh tambah jam bila perlu.</span></p>
+  <div class="compare">
+    <div class="plan">
+      <span class="plan-tag" data-en>100% On-Device</span><span class="plan-tag" data-ms>100% Pada Peranti</span>
+      <h3><span data-en>Private Mode</span><span data-ms>Mod Peribadi</span></h3>
+      <p class="price"><span data-en>Free &amp; unlimited forever · No account required</span><span data-ms>Percuma &amp; tanpa had · Tidak perlu akaun</span></p>
+      <ul>
+        <li><span data-en>Works completely offline with zero internet</span><span data-ms>Berfungsi sepenuhnya tanpa internet</span></li>
+        <li><span data-en>Audio &amp; transcripts never leave your iPhone</span><span data-ms>Audio &amp; transkrip kekal dalam iPhone anda</span></li>
+        <li><span data-en>On-device AI summaries &amp; smart auto-titles</span><span data-ms>Ringkasan AI pada peranti &amp; tajuk pintar</span></li>
+      </ul>
+    </div>
+    <div class="plan rec">
+      <span class="plan-tag" data-en>Recommended · 60 free minutes included</span><span class="plan-tag" data-ms>Disyorkan · 60 minit percuma disertakan</span>
+      <h3><span data-en>Accurate Mode</span><span data-ms>Mod Accurate</span></h3>
+      <p class="price"><span data-en>60 min free · Premium (10 hrs/mo) or +8h top-ups anytime</span><span data-ms>60 min percuma · Premium (10 jam/bln) atau tambah +8 jam</span></p>
+      <ul>
+        <li><span data-en>Studio-grade BM, Manglish, English &amp; Malaysian dialects</span><span data-ms>Ketepatan tinggi untuk BM, Manglish, Inggeris &amp; loghat</span></li>
+        <li><span data-en>Automatic multi-speaker separation in noisy rooms</span><span data-ms>Pemisahan penutur automatik di bilik bising</span></li>
+        <li><span data-en>Encrypted TLS stream — audio is never stored on servers</span><span data-ms>Strim TLS disulitkan — audio tidak pernah disimpan di pelayan</span></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <section class="end">
   <img src="logo.svg" alt="Otonotes logo">
-  <h2><span data-en>Coming soon to the App Store.</span><span data-ms>Akan datang ke App Store.</span></h2>
-  <p class="sub" style="margin:0 auto 28px"><span data-en>Be the first to know. Leave your email and we will tell you the day it is out.</span><span data-ms>Jadi yang pertama tahu. Tinggalkan emel anda dan kami akan beritahu pada hari ia keluar.</span></p>
+  <h2><span data-en>Launching soon on the App Store.</span><span data-ms>Bakal dilancarkan di App Store.</span></h2>
+  <p class="sub" style="margin:0 auto 28px"><span data-en>Leave your email and we will let you know the moment Otonotes goes live for iPhone.</span><span data-ms>Tinggalkan emel anda dan kami akan maklumkan sebaik sahaja Otonotes dilancarkan untuk iPhone.</span></p>
   <form id="join" class="join" novalidate>
     <label for="email" class="vh"><span data-en>Email</span><span data-ms>Emel</span></label>
     <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
@@ -138,13 +258,13 @@ html[lang=ms] [data-ms]{display:revert}
     <button type="submit"><span data-en>Notify me</span><span data-ms>Beritahu saya</span></button>
   </form>
   <p class="msg" id="msg" role="status" aria-live="polite"></p>
-  <p class="small"><span data-en>We use your email once, to tell you when Otonotes is out. Then we delete the list.</span><span data-ms>Kami guna emel anda sekali sahaja, untuk beritahu bila Otonotes keluar. Selepas itu senarai dipadam.</span></p>
+  <p class="small"><span data-en>One launch email only. No spam, ever.</span><span data-ms>Satu emel pelancaran sahaja. Tiada spam.</span></p>
 </section>
 </main>
 
 <footer>
-  <span>© 2026 Otonotes · <a href="https://www.instagram.com/otonotes.app/" rel="noopener">Instagram</a> · <a href="https://www.threads.com/@suhailqamil" rel="noopener"><span data-en>Follow the build on Threads</span><span data-ms>Ikuti pembinaan di Threads</span></a></span>
-  <span data-en>Please let people know when you are recording them.</span><span data-ms>Sila beritahu orang apabila anda merakam mereka.</span>
+  <span>© 2026 Otonotes · <a href="privacy/"><span data-en>Privacy Policy</span><span data-ms>Dasar Privasi</span></a> · <a href="https://www.instagram.com/otonotes.app/" rel="noopener">Instagram</a> · <a href="https://www.threads.com/@suhailqamil" rel="noopener"><span data-en>Threads</span><span data-ms>Threads</span></a></span>
+  <span data-en>Please let people know when you are recording them.</span><span data-ms>Sila maklumkan orang lain apabila anda merakam perbualan.</span>
 </footer>
 </div>
 
@@ -156,13 +276,12 @@ html[lang=ms] [data-ms]{display:revert}
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
   set(saved||((navigator.language||'').toLowerCase().indexOf('ms')===0?'ms':'en'));
 
-  // [name, colour, spoken, English subtitle, Malay subtitle] (null = same language as the reader)
   var lines=[
-    ['Aisyah','var(--s1)','Okay, kita mula dengan update projek dulu.','Okay, let us start with the project update.',null],
-    ['Daniel','var(--s2)','Sure. The design is done, we start building next week.',null,'Baik. Reka bentuk dah siap, kita mula bina minggu depan.'],
+    ['Aisyah','var(--s1)','Okay guys, kita mula dengan update bajet Q4 dulu lah.','Okay everyone, let us start with the Q4 budget update.',null],
+    ['Daniel','var(--s2)','Sure, design dah settle. We can ship the update this Friday.',null,'Baik, reka bentuk dah siap. Kita boleh lancar Jumaat ini.'],
     ['Mei Ling','var(--s3)','我们下个星期可以开始测试吗？','Can we start testing next week?','Boleh kita mula uji minggu depan?'],
-    ['Priya','var(--s4)','நான் வெள்ளிக்கிழமை அறிக்கை அனுப்புகிறேன்.','I will send the report on Friday.','Saya akan hantar laporan pada hari Jumaat.'],
-    ['Aisyah','var(--s1)','Boleh. Terima kasih semua.','Sure. Thank you, everyone.',null]
+    ['Hafiz','var(--s4)','Boleh, nanti aku hantar minit terus dalam grup WhatsApp.','Sure, I will send the minutes straight into the WhatsApp group.',null],
+    ['Priya','var(--s1)','நான் வெள்ளிக்கிழமை அறிக்கை அனுப்புகிறேன்.','I will send the report on Friday.','Saya akan hantar laporan pada hari Jumaat.']
   ];
   var feed=document.getElementById('feed'),clock=document.getElementById('clock'),sec=42,i=0;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -179,7 +298,7 @@ html[lang=ms] [data-ms]{display:revert}
     var w=l[2].split(/(\s+)/),k=0;
     if(/[\u4e00-\u9fff]/.test(l[2]))w=l[2].split('');
     p.className='typing';
-    var iv=setInterval(function(){p.textContent+=w[k++]||'';if(k>=w.length){clearInterval(iv);p.className='';if(q)q.hidden=false}},110);
+    var iv=setInterval(function(){p.textContent+=w[k++]||'';if(k>=w.length){clearInterval(iv);p.className='';if(q)q.hidden=false}},95);
   }
   for(var n=0;n<(reduce?3:1);n++)add();
   var form=document.getElementById('join'),msg=document.getElementById('msg');
@@ -198,7 +317,7 @@ html[lang=ms] [data-ms]{display:revert}
     .catch(function(){msg.className='msg err';msg.textContent=L.fail})
     .finally(function(){b.disabled=false});
   };
-  if(!reduce){setInterval(add,2600);setInterval(function(){sec++;clock.firstChild.nodeValue=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')+' '},1000)}
+  if(!reduce){setInterval(add,2700);setInterval(function(){sec++;clock.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000)}
 })();
 </script>
 </body>
