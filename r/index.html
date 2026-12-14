@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're invited to Otonotes (+15 mins free)</title>
+<meta name="description" content="Open this invite link in Otonotes to claim 15 mins of extra Accurate transcription free (45 mins total).">
+<meta name="apple-itunes-app" content="app-id=6845540757">
+<meta property="og:title" content="Join me on Otonotes (+15 mins free)">
+<meta property="og:description" content="Tap to open Otonotes with my referral code and get 15 mins extra Accurate transcription free.">
+<meta property="og:image" content="https://otonotes.app/og.png">
+<meta property="og:url" content="https://otonotes.app/r/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0C16">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0D0C16; --surface:#161425; --line:#292640; --line-hi:#3B365A;
+  --cream:#F5F0E7; --cream-cta:#EFE7D8; --ink:#141126;
+  --muted:#BDB7CD; --muted2:#8F89A3; --accent:#DDD3C2; --green:#35C965;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{
+  margin:0; min-height:100svh; display:grid; place-items:center; padding:24px;
+  background:radial-gradient(800px 480px at 80% 0%,rgba(226,76,82,.12),transparent 62%),var(--bg);
+  color:var(--cream);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.card{
+  width:100%; max-width:420px; background:var(--surface); border:1px solid var(--line-hi);
+  border-radius:26px; padding:28px 24px; text-align:center;
+  box-shadow:0 32px 80px rgba(0,0,0,.5);
+}
+.logo{width:56px;height:56px;border-radius:14px;margin-bottom:14px}
+h1{font-size:24px;line-height:1.18;letter-spacing:-.025em;margin:0 0 8px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 20px}
+.code-box{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;margin-bottom:18px;text-align:left;
+}
+.code-label{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--muted2);text-transform:uppercase}
+.code-val{font:700 20px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cream);margin-top:2px}
+.copy-btn{
+  background:var(--surface);color:var(--cream);border:1px solid var(--line-hi);
+  border-radius:999px;padding:8px 14px;font:600 13px/1 inherit;cursor:pointer;
+}
+.copy-btn.ok{color:var(--green);border-color:rgba(53,201,101,.4)}
+.cta{
+  display:block;width:100%;background:var(--cream-cta);color:var(--ink);
+  font-weight:700;font-size:16px;padding:15px 20px;border-radius:999px;
+  text-decoration:none;margin-bottom:10px;
+}
+.cta-sec{
+  display:block;width:100%;background:transparent;color:var(--cream);
+  border:1px solid var(--line-hi);font-weight:600;font-size:15px;
+  padding:13px 20px;border-radius:999px;text-decoration:none;
+}
+.note{font-size:12.5px;color:var(--muted2);margin:16px 0 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="/apple-touch-icon.png" alt="Otonotes">
+  <h1>Get 15 mins free on Otonotes</h1>
+  <p class="sub">Your friend invited you to Otonotes. Download the app and apply this code for 15 mins of extra Accurate transcription (45 mins free total).</p>
+
+  <div id="codeBox" class="code-box hidden">
+    <div>
+      <div class="code-label">Referral code</div>
+      <div id="codeVal" class="code-val"></div>
+    </div>
+    <button id="copyBtn" class="copy-btn" type="button">Copy</button>
+  </div>
+
+  <a id="storeLink" class="cta" href="https://apps.apple.com/app/id6845540757">Download on the App Store</a>
+  <a id="appLink" class="cta-sec" href="otonotes://r">Open in Otonotes</a>
+  <p id="status" class="note">Opening the App Store...</p>
+</main>
+<script>
+(function () {
+  var STORE_URL = "https://apps.apple.com/app/id6845540757";
+  var params = new URLSearchParams(window.location.search);
+  var raw = params.get("code") || "";
+  if (!raw) {
+    var parts = window.location.pathname.split("/").filter(Boolean);
+    if (parts[0] === "r" && parts[1]) raw = parts[1];
+  }
+  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 16);
+
+  var appUrl = code ? ("otonotes://r?code=" + encodeURIComponent(code)) : "otonotes://r";
+  var appLink = document.getElementById("appLink");
+  var storeLink = document.getElementById("storeLink");
+  appLink.href = appUrl;
+  storeLink.href = STORE_URL;
+
+  if (code) {
+    document.getElementById("codeVal").textContent = code;
+    document.getElementById("codeBox").classList.remove("hidden");
+    var copyBtn = document.getElementById("copyBtn");
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(function () {});
+      }
+      copyBtn.textContent = "Copied";
+      copyBtn.classList.add("ok");
+      setTimeout(function () {
+        copyBtn.textContent = "Copy";
+        copyBtn.classList.remove("ok");
+      }, 1800);
+    });
+  }
+
+  // If Universal Links did not open the installed app, this page opened in a browser.
+  // On iOS/iPadOS, send the user straight to the Otonotes App Store page.
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var status = document.getElementById("status");
+  if (isIOS && params.get("noredirect") !== "1") {
+    setTimeout(function () {
+      window.location.replace(STORE_URL);
+    }, 250);
+  } else {
+    status.textContent = "Available on iPhone via the App Store.";
+  }
+})();
+</script>
+</body>
+</html>

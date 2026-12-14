@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otonotes</title>
+<script>
+(function () {
+  var m = window.location.pathname.match(/^\/r\/([A-Za-z0-9]{4,16})\/?$/);
+  if (m) {
+    window.location.replace("/r/?code=" + encodeURIComponent(m[1].toUpperCase()));
+    return;
+  }
+  window.location.replace("/");
+})();
+</script>
+</head>
+<body>
+<p>Redirecting to <a href="https://otonotes.app/">Otonotes</a>...</p>
+</body>
+</html>
