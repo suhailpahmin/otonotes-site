@@ -192,11 +192,16 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;margin:0 0 14px;line-hei
   border:1px solid var(--line-hi);border-radius:28px;overflow:hidden;
 }
 .shield-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  padding:20px 28px;background:rgba(53,201,101,.08);border-bottom:1px solid rgba(53,201,101,.2);
+  padding:24px 28px;background:rgba(53,201,101,.08);border-bottom:1px solid rgba(53,201,101,.2);
+  display:flex;flex-direction:column;gap:16px;
 }
-.shield-bar strong{color:#8CEBB0;font-size:15.5px}
-.shield-bar span{color:var(--muted);font-size:14px}
+.shield-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.shield-head strong{color:#8CEBB0;font-size:16.5px}
+.shield-head span{color:var(--muted);font-size:14px}
+.shield-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shield-pillar{background:rgba(13,12,22,.52);border:1px solid rgba(53,201,101,.22);border-radius:14px;padding:12px 14px}
+.shield-pillar b{display:block;font-size:13.5px;color:var(--cream);margin-bottom:3px}
+.shield-pillar span{display:block;font-size:12.5px;color:var(--muted);line-height:1.42}
 .ledger-cols{display:grid;grid-template-columns:1fr 1fr}
 .ledger-col{padding:30px 28px}
 .ledger-col + .ledger-col{border-left:1px solid var(--line);background:rgba(255,255,255,.018)}
@@ -226,7 +231,7 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;margin:0 0 14px;line-hei
 footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media (max-width:900px){
-  .hero,.hw-band,.ledger-cols,.rail{grid-template-columns:1fr}
+  .hero,.hw-band,.ledger-cols,.rail,.shield-pillars{grid-template-columns:1fr}
   .tile.span-7,.tile.span-5{grid-column:span 12}
   .ledger-col + .ledger-col{border-left:0;border-top:1px solid var(--line)}
   .rail::before{display:none}
@@ -259,16 +264,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
   <div>
     <span class="pill"><span data-en>Coming soon for iPhone · Built for Malaysia &amp; 60+ languages</span><span data-ms>Akan datang untuk iPhone · Malaysia &amp; 60+ bahasa</span></span>
     <h1><span data-en>Read what people say, as they say it.</span><span data-ms>Baca apa orang cakap, semasa mereka bercakap.</span></h1>
-    <p class="lead"><span data-en>Live speaker-separated captions, on-device AI meeting minutes, and 1-tap WhatsApp sharing. Understands Bahasa Melayu, Manglish, English, Mandarin, Tamil, and 60+ global languages automatically.</span><span data-ms>Sari kata langsung mengikut penutur, minit mesyuarat AI pada peranti, dan hantar terus ke WhatsApp. Faham Bahasa Melayu, Manglish, Inggeris, Mandarin, Tamil dan 60+ bahasa dunia secara automatik.</span></p>
+    <p class="lead"><span data-en>Private by design — your recordings and transcripts stay strictly on your iPhone. Get live speaker-separated captions, on-device AI meeting minutes, and 1-tap WhatsApp sharing across Bahasa Melayu, Manglish, English, Mandarin, Tamil, and 60+ languages.</span><span data-ms>Peribadi dari asasnya — rakaman dan transkrip kekal dalam iPhone anda sahaja. Nikmati sari kata langsung mengikut penutur, minit mesyuarat AI pada peranti, dan hantar terus ke WhatsApp untuk Bahasa Melayu, Manglish, Inggeris, Mandarin, Tamil serta 60+ bahasa.</span></p>
     <div class="hero-actions">
       <a class="cta" href="#join"><span data-en>Get early access</span><span data-ms>Sertai senarai awal</span></a>
       <a class="cta-sec" href="#features"><span data-en>See how it works</span><span data-ms>Lihat cara ia berfungsi</span></a>
     </div>
     <div class="trust-row">
+      <span><b>✓</b> <span data-en>We never see or store your audio</span><span data-ms>Kami tidak melihat atau menyimpan audio anda</span></span>
       <span><b>✓</b> <span data-en>No RM800+ gadget needed</span><span data-ms>Tak perlu gajet RM800+</span></span>
       <span><b>✓</b> <span data-en>Free offline Private mode</span><span data-ms>Mod Peribadi luar talian percuma</span></span>
       <span><b>✓</b> <span data-en>60 free Accurate minutes</span><span data-ms>60 minit Accurate percuma</span></span>
-      <span><b>✓</b> <span data-en>Recordings stay on your iPhone</span><span data-ms>Rakaman kekal dalam iPhone anda</span></span>
     </div>
   </div>
 
@@ -319,6 +324,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
         <div class="feat"><span data-en>Free offline Private mode</span><span data-ms>Mod Peribadi luar talian percuma</span></div>
         <div class="oto"><span data-en>✓ Unlimited</span><span data-ms>✓ Tanpa had</span></div>
         <div class="gad"><span data-en>Cloud only</span><span data-ms>Awan sahaja</span></div>
+      </div>
+      <div class="mx-row" role="row">
+        <div class="feat"><span data-en>Who sees your recordings?</span><span data-ms>Siapa melihat rakaman anda?</span></div>
+        <div class="oto"><span data-en>✓ Only you</span><span data-ms>✓ Anda sahaja</span></div>
+        <div class="gad"><span data-en>Vendor cloud</span><span data-ms>Awan vendor</span></div>
       </div>
       <div class="mx-row" role="row">
         <div class="feat"><span data-en>Works with your AirPods &amp; iPhone mic</span><span data-ms>Guna AirPods &amp; mikrofon iPhone</span></div>
@@ -459,8 +469,24 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
 
   <div class="ledger">
     <div class="shield-bar">
-      <strong><span data-en>🔒 Zero server storage for audio &amp; transcripts</span><span data-ms>🔒 Tiada simpanan audio &amp; transkrip di pelayan</span></strong>
-      <span><span data-en>Files stay inside your iPhone's protected local storage—excluded from cloud backups and never used for training.</span><span data-ms>Fail kekal dalam storan tempatan dilindungi iPhone anda—tidak dimuat naik dan tidak digunakan untuk latihan AI.</span></span>
+      <div class="shield-head">
+        <strong><span data-en>🔒 Private by architecture — not just a promise</span><span data-ms>🔒 Peribadi dari segi seni bina — bukan sekadar janji</span></strong>
+        <span><span data-en>Built for confidential meetings, clinics, legal chats, and personal life.</span><span data-ms>Dibina untuk mesyuarat sulit, klinik, perbualan undang-undang dan privasi harian.</span></span>
+      </div>
+      <div class="shield-pillars">
+        <div class="shield-pillar">
+          <b><span data-en>Stored only on your iPhone</span><span data-ms>Disimpan di iPhone anda sahaja</span></b>
+          <span><span data-en>Audio files &amp; transcripts live inside protected local storage, excluded from cloud backups.</span><span data-ms>Fail audio &amp; transkrip kekal dalam storan tempatan dilindungi, tidak dimuat naik ke pelayan.</span></span>
+        </div>
+        <div class="shield-pillar">
+          <b><span data-en>Zero AI training, zero eavesdropping</span><span data-ms>Tiada latihan AI, tiada intipan</span></b>
+          <span><span data-en>We never receive, read, or train on your recordings or transcripts—even in Accurate mode.</span><span data-ms>Kami tidak pernah menerima, membaca atau melatih AI menggunakan rakaman anda.</span></span>
+        </div>
+        <div class="shield-pillar">
+          <b><span data-en>On-device AI minutes &amp; 1-tap wipe</span><span data-ms>Minit AI pada peranti &amp; padam segera</span></b>
+          <span><span data-en>Summaries run locally on iPhone, and you can delete any note or account anytime.</span><span data-ms>Ringkasan dijana terus di iPhone, dan anda boleh padam nota atau akaun bila-bila masa.</span></span>
+        </div>
+      </div>
     </div>
     <div class="ledger-cols">
       <div class="ledger-col">
