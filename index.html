@@ -517,8 +517,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
 <section style="border-top:0;padding-top:24px">
   <div class="end-card">
     <img src="logo.svg" alt="Otonotes logo">
-    <h2><span data-en>Launching soon on the App Store.</span><span data-ms>Bakal dilancarkan di App Store.</span></h2>
-    <p class="sub" style="margin:0 auto 28px"><span data-en>Leave your email and we will let you know the moment Otonotes goes live for iPhone.</span><span data-ms>Tinggalkan emel anda dan kami akan maklumkan sebaik sahaja Otonotes dilancarkan untuk iPhone.</span></p>
+    <h2><span data-en>Join the first Ottos on the App Store.</span><span data-ms>Sertai Ottos terawal di App Store.</span></h2>
+    <p class="sub" style="margin:0 auto 28px"><span data-en>Leave your email and we will notify you the moment Otonotes goes live for iPhone.</span><span data-ms>Tinggalkan emel anda dan kami akan maklumkan sebaik sahaja Otonotes dilancarkan untuk iPhone.</span></p>
     <form id="join" class="join" novalidate>
       <label for="email" class="vh"><span data-en>Email</span><span data-ms>Emel</span></label>
       <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@email.com">
@@ -620,8 +620,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
   renderScene('my');
 
   var form=document.getElementById('join'),msg=document.getElementById('msg');
-  var T={en:{ok:'You are on the list. See you on launch day.',bad:'Please check your email address.',fail:'Something went wrong. Please try again.'},
-         ms:{ok:'Anda dalam senarai. Jumpa pada hari pelancaran.',bad:'Sila semak alamat emel anda.',fail:'Ada masalah. Sila cuba lagi.'}};
+  var T={en:{ok:'Welcome to the Ottos! See you on launch day.',bad:'Please check your email address.',fail:'Something went wrong. Please try again.'},
+         ms:{ok:'Selamat datang ke komuniti Ottos! Jumpa pada hari pelancaran.',bad:'Sila semak alamat emel anda.',fail:'Ada masalah. Sila cuba lagi.'}};
   form.onsubmit=function(e){
     e.preventDefault();var L=T[root.lang==='ms'?'ms':'en'],em=form.email.value.trim(),b=form.querySelector('button');
     msg.className='msg';
