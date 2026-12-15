@@ -23,12 +23,43 @@
   "url": "https://otonotes.app/",
   "image": "https://otonotes.app/og.png",
   "description": "Otonotes turns live speech in Bahasa Melayu, Manglish, English, Mandarin, Tamil, and 60+ languages into speaker-separated bubbles, on-device AI meeting minutes, and 1-tap WhatsApp sharing.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD",
-    "description": "Free offline Private mode (unlimited) and 30 free minutes of Accurate mode (+15 mins with an Otto referral). Otonotes Pro subscription (Monthly or Yearly, 10 hours/month Accurate captions, live translated subtitles, cloud AI draft minutes) and optional 8-hour Accurate top-ups available via in-app purchase."
-  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Free unlimited offline Private mode and 30 free minutes of Accurate mode (+15 mins with an Otto referral)."
+    },
+    {
+      "@type": "Offer",
+      "name": "Otonotes Pro Monthly (USD)",
+      "price": "3.99",
+      "priceCurrency": "USD",
+      "description": "Monthly auto-renewing subscription via Apple In-App Purchase: 10 hours/month of Accurate captions, live translated subtitles, and cloud AI draft minutes. Prices vary by region; Apple shows your local price before purchase."
+    },
+    {
+      "@type": "Offer",
+      "name": "Otonotes Pro Monthly (MYR)",
+      "price": "19.90",
+      "priceCurrency": "MYR",
+      "description": "Monthly auto-renewing subscription via Apple In-App Purchase: 10 hours/month of Accurate captions, live translated subtitles, and cloud AI draft minutes. Prices vary by region; Apple shows your local price before purchase."
+    },
+    {
+      "@type": "Offer",
+      "name": "Otonotes Pro Yearly (USD)",
+      "price": "29.99",
+      "priceCurrency": "USD",
+      "description": "Yearly auto-renewing subscription via Apple In-App Purchase: 10 hours/month of Accurate captions, live translated subtitles, and cloud AI draft minutes. Prices vary by region; Apple shows your local price before purchase."
+    },
+    {
+      "@type": "Offer",
+      "name": "Otonotes Pro Yearly (MYR)",
+      "price": "149.90",
+      "priceCurrency": "MYR",
+      "description": "Yearly auto-renewing subscription via Apple In-App Purchase: 10 hours/month of Accurate captions, live translated subtitles, and cloud AI draft minutes. Prices vary by region; Apple shows your local price before purchase."
+    }
+  ],
   "featureList": [
     "Free unlimited offline Private mode on iPhone",
     "Accurate cloud mode for Bahasa Melayu, Manglish, English, Mandarin, Tamil, and 60+ languages with automatic speaker separation",
@@ -242,6 +273,23 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;margin:0 0 14px;line-hei
 .ledger-col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:15px}
 .ledger-col li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
 
+/* Section 6: Pricing */
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.price-card{
+  background:linear-gradient(180deg,var(--surface2) 0%,var(--surface) 100%);
+  border:1px solid var(--line);border-radius:24px;padding:28px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.price-card.featured{border-color:var(--line-hi);background:linear-gradient(180deg,rgba(36,32,58,.96) 0%,var(--surface) 100%)}
+.price-card h3{margin:0;font-size:22px;letter-spacing:-.02em}
+.price-amounts{display:flex;flex-direction:column;gap:4px}
+.price-main{font-size:clamp(28px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;color:var(--cream);line-height:1.15}
+.price-main span.per{font-size:15px;font-weight:500;color:var(--muted)}
+.price-alt{font-size:16px;font-weight:600;color:var(--accent)}
+.price-card ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:15px}
+.price-card li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+.pricing-note{margin:20px 0 0;font-size:14px;color:var(--muted2);max-width:68ch;line-height:1.55}
+
 /* Final CTA */
 .end-card{
   text-align:center;
@@ -262,7 +310,7 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;margin:0 0 14px;line-hei
 footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 @media (max-width:900px){
-  .hero,.hw-band,.ledger-cols,.rail,.shield-pillars{grid-template-columns:1fr}
+  .hero,.hw-band,.ledger-cols,.rail,.shield-pillars,.pricing-grid{grid-template-columns:1fr}
   .tile.span-7,.tile.span-5{grid-column:span 12}
   .ledger-col + .ledger-col{border-left:0;border-top:1px solid var(--line)}
   .rail::before{display:none}
@@ -283,6 +331,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
     <a class="nav-link" href="#features"><span data-en>Features</span><span data-ms>Ciri</span></a>
     <a class="nav-link" href="#languages"><span data-en>60+ Languages</span><span data-ms>60+ Bahasa</span></a>
     <a class="nav-link" href="#privacy"><span data-en>Privacy</span><span data-ms>Privasi</span></a>
+    <a class="nav-link" href="#pricing"><span data-en>Pricing</span><span data-ms>Harga</span></a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set="en" aria-pressed="true">EN</button>
       <button type="button" data-set="ms" aria-pressed="false">BM</button>
@@ -544,6 +593,49 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
       </div>
     </div>
   </div>
+</section>
+
+<!-- Section 6: Pricing -->
+<section id="pricing">
+  <div class="eyebrow"><span data-en>Simple pricing</span><span data-ms>Harga mudah</span></div>
+  <h2><span data-en>Start free. Upgrade to Otonotes Pro anytime.</span><span data-ms>Mula percuma. Naik taraf ke Otonotes Pro bila-bila masa.</span></h2>
+  <p class="sub"><span data-en>Private offline mode is free and unlimited forever. Accurate mode includes 30 free minutes (+15 minutes with an Otto referral), or subscribe to Otonotes Pro for 10 hours/month.</span><span data-ms>Mod Peribadi luar talian percuma tanpa had. Mod Accurate termasuk 30 minit percuma (+15 minit dengan rujukan Otto), atau langgan Otonotes Pro untuk 10 jam/bulan.</span></p>
+
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div>
+        <span class="plan-tag"><span data-en>Monthly</span><span data-ms>Bulanan</span></span>
+        <h3><span data-en>Otonotes Pro Monthly</span><span data-ms>Otonotes Pro Bulanan</span></h3>
+      </div>
+      <div class="price-amounts">
+        <div class="price-main">USD $3.99 <span class="per"><span data-en>/ month</span><span data-ms>/ bulan</span></span></div>
+        <div class="price-alt">MYR RM19.90 <span data-en>/ month</span><span data-ms>/ bulan</span></div>
+      </div>
+      <ul>
+        <li><span data-en>10 hours/month of Accurate captions across 60+ languages</span><span data-ms>10 jam/bulan sari kata Accurate merentasi 60+ bahasa</span></li>
+        <li><span data-en>Live translated subtitles during recording</span><span data-ms>Sari kata terjemahan langsung semasa merakam</span></li>
+        <li><span data-en>Cloud AI draft meeting minutes</span><span data-ms>Draf minit mesyuarat AI awan</span></li>
+      </ul>
+    </div>
+
+    <div class="price-card featured">
+      <div>
+        <span class="plan-tag"><span data-en>Yearly</span><span data-ms>Tahunan</span></span>
+        <h3><span data-en>Otonotes Pro Yearly</span><span data-ms>Otonotes Pro Tahunan</span></h3>
+      </div>
+      <div class="price-amounts">
+        <div class="price-main">USD $29.99 <span class="per"><span data-en>/ year</span><span data-ms>/ tahun</span></span></div>
+        <div class="price-alt">MYR RM149.90 <span data-en>/ year</span><span data-ms>/ tahun</span></div>
+      </div>
+      <ul>
+        <li><span data-en>Everything in Otonotes Pro Monthly</span><span data-ms>Semua ciri Otonotes Pro Bulanan</span></li>
+        <li><span data-en>10 hours/month of Accurate captions, live translated subtitles, and cloud AI draft minutes</span><span data-ms>10 jam/bulan sari kata Accurate, sari kata terjemahan langsung, dan draf minit AI awan</span></li>
+        <li><span data-en>Billed annually via Apple In-App Purchase</span><span data-ms>Dibilkan setiap tahun melalui Pembelian Dalam Apl Apple</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="pricing-note"><span data-en>Prices vary by region. Apple shows your local price in the App Store before purchase. Subscriptions auto-renew unless cancelled in iPhone Settings at least 24 hours before renewal.</span><span data-ms>Harga berbeza mengikut wilayah. Apple akan memaparkan harga tempatan anda di App Store sebelum pembelian. Langganan diperbaharui secara automatik melainkan dibatalkan dalam Tetapan iPhone sekurang-kurangnya 24 jam sebelum pembaharuan.</span></p>
 </section>
 
 <!-- Final CTA -->
