@@ -317,6 +317,59 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
   .nav-link{display:none}
   .mx-row{grid-template-columns:1fr auto;padding:13px 14px;font-size:13.5px}
 }
+/* Mobile: tap targets (44px), spacing, readable type, no horizontal scroll */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}
+h1,h2,h3,p,li,.pill{overflow-wrap:break-word}
+.brand{min-height:44px}
+.lang button{min-height:44px;min-width:48px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  header{padding:12px 0}
+  .lang{padding:2px}
+  .lang button{padding:0 14px;font-size:14px}
+  .pill{font-size:12.5px;line-height:1.4;padding:7px 13px}
+  h1{font-size:clamp(32px,9.6vw,42px);margin:16px 0 14px}
+  .lead{font-size:17px;margin-bottom:24px}
+  .hero{padding:12px 0 52px;gap:32px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .cta,.cta-sec{justify-content:center;min-height:50px}
+  .trust-row{gap:8px 16px;font-size:14px}
+  .convo{padding:16px 14px 16px;border-radius:22px}
+  .convo-tabs{width:100%}
+  .convo-tabs button{flex:1 1 0;min-height:44px;padding:4px 6px;font-size:12.5px;line-height:1.2}
+  .feed{min-height:340px}
+  .b p{font-size:15px}
+  section{padding:56px 0}
+  .sub{font-size:16.5px;margin-bottom:28px}
+  .hw-stat-wrap{gap:16px}
+  .tile{padding:20px;border-radius:20px}
+  .tile h3{font-size:19px}
+  .mini-wave{flex-wrap:wrap}
+  .island-demo{max-width:none}
+  .lang-primary{gap:8px}
+  .lang-primary span{font-size:16px;padding:10px 16px;border-radius:14px}
+  .lang-global span{font-size:13px;padding:6px 12px}
+  .rail{gap:28px}
+  .shield-bar{padding:20px 18px}
+  .ledger-col{padding:24px 18px}
+  .plan-tag{line-height:1.4}
+  .price-card{padding:22px 20px;border-radius:20px}
+  .end-card{padding:40px 18px;border-radius:24px}
+  .join{flex-direction:column;align-items:stretch}
+  .join input[type=email]{flex:0 0 auto;min-height:50px;font-size:16px}
+  .join button{min-height:50px}
+  footer{flex-direction:column;padding:24px 0 36px;gap:4px}
+  footer > span:first-child{line-height:1.4}
+}
+@media (max-width:360px){
+  .wrap{padding:0 14px}
+  .brand{font-size:18px;gap:10px}
+  .brand img{width:34px;height:34px}
+  .convo-tabs button{font-size:12px;padding:4px 3px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
