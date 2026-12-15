@@ -182,14 +182,12 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;margin:0 0 14px;line-hei
   border:1px solid var(--line-hi);border-radius:24px;overflow:hidden;
 }
 .mx-row{
-  display:grid;grid-template-columns:1.35fr .82fr .82fr;gap:12px;align-items:center;
+  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
   padding:16px 20px;border-top:1px solid var(--line);font-size:14.5px;
 }
 .mx-row:first-child{border-top:0;background:rgba(255,255,255,.025);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2)}
 .mx-row .feat{color:var(--cream);font-weight:500}
-.mx-row .oto{color:var(--green);font-weight:700}
-.mx-row .gad{color:var(--muted2)}
-.mx-row .oto-col{color:var(--cream)}
+.mx-row .oto{color:var(--green);font-weight:700;text-align:right;white-space:nowrap}
 
 /* Section 2: Asymmetric Bento Grid with Mini UI Previews */
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
@@ -317,7 +315,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
   .hero{gap:36px;padding:24px 0 60px}
   .lead{max-width:none}
   .nav-link{display:none}
-  .mx-row{grid-template-columns:1.2fr .9fr .9fr;padding:13px 14px;font-size:13.5px}
+  .mx-row{grid-template-columns:1fr auto;padding:13px 14px;font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -327,7 +325,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
 <header>
   <a class="brand" href="./"><img src="logo.svg" alt="">Otonotes</a>
   <div class="nav-r">
-    <a class="nav-link" href="#no-hardware"><span data-en>Why no gadget</span><span data-ms>Tanpa gajet</span></a>
+    <a class="nav-link" href="#no-hardware"><span data-en>On your iPhone</span><span data-ms>Dalam iPhone anda</span></a>
     <a class="nav-link" href="#features"><span data-en>Features</span><span data-ms>Ciri</span></a>
     <a class="nav-link" href="#languages"><span data-en>60+ Languages</span><span data-ms>60+ Bahasa</span></a>
     <a class="nav-link" href="#privacy"><span data-en>Privacy</span><span data-ms>Privasi</span></a>
@@ -361,7 +359,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
     <div class="convo-head">
       <div class="convo-tabs" role="tablist" aria-label="Conversation examples">
         <button type="button" role="tab" data-scene="global" aria-selected="true"><span data-en>Global</span><span data-ms>Global</span></button>
-        <button type="button" role="tab" data-scene="my" aria-selected="false"><span data-en>Malaysia</span><span data-ms>Malaysia</span></button>
+        <button type="button" role="tab" data-scene="my" aria-selected="false"><span data-en>Malay + English</span><span data-ms>Melayu + Inggeris</span></button>
         <button type="button" role="tab" data-scene="cafe" aria-selected="false"><span data-en>Noisy Cafe</span><span data-ms>Kafe Bising</span></button>
       </div>
       <span class="convo-langs" id="scene-meta">EN · 日本語 · Español · 60+</span>
@@ -371,45 +369,35 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
   </div>
 </div>
 
-<!-- Section 1: Manifesto + Comparison Matrix -->
+<!-- Section 1: On Your iPhone -->
 <section id="no-hardware">
   <div class="hw-band">
     <div>
       <div class="eyebrow"><span data-en>Your iPhone is already enough</span><span data-ms>iPhone anda sudah mencukupi</span></div>
       <h2><span data-en>No separate recorder to buy, carry or charge.</span><span data-ms>Tak perlu beli, bawa atau cas perakam berasingan.</span></h2>
-      <p class="sub" style="margin-bottom:0"><span data-en>Why buy, carry, and charge a separate clip-on AI recorder when the iPhone in your pocket already captures clear speech, shows live captions in real time, and works offline for free?</span><span data-ms>Mengapa perlu beli, bawa dan cas perakam AI fizikal yang berasingan sedangkan iPhone di poket anda sudah boleh rakam suara dengan jelas, papar sari kata langsung, dan berfungsi luar talian secara percuma?</span></p>
+      <p class="sub" style="margin-bottom:0"><span data-en>The iPhone you already carry records clear speech, shows live captions as people talk, and works offline in Private mode.</span><span data-ms>iPhone yang sudah anda bawa boleh merakam suara dengan jelas, memaparkan sari kata langsung semasa orang bercakap, dan berfungsi luar talian dalam Mod Peribadi.</span></p>
     </div>
 
-    <div class="matrix" role="table" aria-label="Comparison">
-      <div class="mx-row" role="row">
-        <div role="columnheader"><span data-en>What matters</span><span data-ms>Perkara penting</span></div>
-        <div role="columnheader" class="oto-col">Otonotes</div>
-        <div role="columnheader"><span data-en>AI Gadgets</span><span data-ms>Gajet AI</span></div>
+    <div class="matrix" role="list" aria-label="What you get on your iPhone">
+      <div class="mx-row">
+        <div><span data-en>What you get on your iPhone</span><span data-ms>Apa yang anda dapat di iPhone anda</span></div>
+        <div>Otonotes</div>
       </div>
-      <div class="mx-row" role="row">
-        <div class="feat"><span data-en>Extra device to buy &amp; charge</span><span data-ms>Peranti tambahan untuk dibeli &amp; dicas</span></div>
+      <div class="mx-row" role="listitem">
+        <div class="feat"><span data-en>Extra device to buy and charge</span><span data-ms>Peranti tambahan untuk dibeli dan dicas</span></div>
         <div class="oto"><span data-en>✓ None</span><span data-ms>✓ Tiada</span></div>
-        <div class="gad"><span data-en>Separate gadget</span><span data-ms>Gajet berasingan</span></div>
       </div>
-      <div class="mx-row" role="row">
-        <div class="feat"><span data-en>Live captions as people talk</span><span data-ms>Sari kata langsung semasa bercakap</span></div>
+      <div class="mx-row" role="listitem">
+        <div class="feat"><span data-en>Live captions as people talk</span><span data-ms>Sari kata langsung semasa orang bercakap</span></div>
         <div class="oto"><span data-en>✓ Real time</span><span data-ms>✓ Masa nyata</span></div>
-        <div class="gad"><span data-en>Wait &amp; sync</span><span data-ms>Tunggu &amp; segerak</span></div>
       </div>
-      <div class="mx-row" role="row">
+      <div class="mx-row" role="listitem">
         <div class="feat"><span data-en>Free offline Private mode</span><span data-ms>Mod Peribadi luar talian percuma</span></div>
         <div class="oto"><span data-en>✓ Unlimited</span><span data-ms>✓ Tanpa had</span></div>
-        <div class="gad"><span data-en>Varies by device</span><span data-ms>Bergantung peranti</span></div>
       </div>
-      <div class="mx-row" role="row">
-        <div class="feat"><span data-en>Who sees your recordings?</span><span data-ms>Siapa melihat rakaman anda?</span></div>
-        <div class="oto"><span data-en>✓ Only you</span><span data-ms>✓ Anda sahaja</span></div>
-        <div class="gad"><span data-en>Vendor cloud</span><span data-ms>Awan vendor</span></div>
-      </div>
-      <div class="mx-row" role="row">
-        <div class="feat"><span data-en>Works with your AirPods &amp; iPhone mic</span><span data-ms>Guna AirPods &amp; mikrofon iPhone</span></div>
+      <div class="mx-row" role="listitem">
+        <div class="feat"><span data-en>Works with your AirPods and iPhone mic</span><span data-ms>Guna AirPods dan mikrofon iPhone</span></div>
         <div class="oto"><span data-en>✓ Built in</span><span data-ms>✓ Terbina dalam</span></div>
-        <div class="gad"><span data-en>Extra hardware</span><span data-ms>Perkakasan asing</span></div>
       </div>
     </div>
   </div>
@@ -491,11 +479,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
 <section id="languages" class="lang-sec">
   <div class="eyebrow"><span data-en>Automatic language detection</span><span data-ms>Pengesanan bahasa automatik</span></div>
   <h2><span data-en>Made for conversations that mix languages.</span><span data-ms>Dibuat untuk perbualan yang bercampur bahasa.</span></h2>
-  <p class="sub"><span data-en>Meetings do not stay in one language. Otonotes handles speech that moves between languages in the same conversation, including English with Malay, Mandarin, Tamil, and Malaysian Manglish, across 60+ languages.</span><span data-ms>Mesyuarat tak kekal dalam satu bahasa. Otonotes boleh mengendalikan perbualan yang bertukar bahasa, termasuk Manglish Malaysia, dalam 60+ bahasa.</span></p>
+  <p class="sub"><span data-en>Meetings do not stay in one language. Otonotes handles speech that moves between languages in the same conversation, for example English with Malay, Mandarin or Tamil, across 60+ languages.</span><span data-ms>Mesyuarat tak kekal dalam satu bahasa. Otonotes boleh mengendalikan perbualan yang bertukar bahasa, contohnya Inggeris dengan Melayu, Mandarin atau Tamil, dalam 60+ bahasa.</span></p>
   <div class="lang-primary">
+    <span>English</span>
     <span>Bahasa Melayu</span>
     <span>Manglish</span>
-    <span>English</span>
     <span>中文 Mandarin</span>
     <span>தமிழ் Tamil</span>
   </div>
@@ -542,8 +530,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
 <!-- Section 5: Unified Privacy Ledger -->
 <section id="privacy">
   <div class="eyebrow"><span data-en>Private by architecture</span><span data-ms>Peribadi dari asasnya</span></div>
-  <h2><span data-en>We never see or store your conversations.</span><span data-ms>Kami tidak pernah melihat atau menyimpan perbualan anda.</span></h2>
-  <p class="sub"><span data-en>Every recording and transcript lives strictly on your iPhone. Switch between free offline Private mode and Accurate mode anytime with one tap.</span><span data-ms>Setiap rakaman dan transkrip disimpan sepenuhnya dalam iPhone anda. Tukar antara mod Peribadi luar talian percuma dan mod Accurate bila-bila masa.</span></p>
+  <h2><span data-en>In Private mode, your conversations never leave your iPhone.</span><span data-ms>Dalam Mod Peribadi, perbualan anda tidak pernah keluar dari iPhone anda.</span></h2>
+  <p class="sub"><span data-en>Private mode records and transcribes on your iPhone with no internet. Choose Accurate mode for a recording when you want higher accuracy, and switch back to Private anytime.</span><span data-ms>Mod Peribadi merakam dan menyalin di iPhone anda tanpa internet. Pilih mod Accurate untuk sesuatu rakaman bila anda mahu ketepatan lebih tinggi, dan tukar balik ke Peribadi bila-bila masa.</span></p>
 
   <div class="ledger">
     <div class="shield-bar">
@@ -554,11 +542,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
       <div class="shield-pillars">
         <div class="shield-pillar">
           <b><span data-en>Stored only on your iPhone</span><span data-ms>Disimpan di iPhone anda sahaja</span></b>
-          <span><span data-en>Audio files &amp; transcripts live inside protected local storage, excluded from cloud backups.</span><span data-ms>Fail audio &amp; transkrip kekal dalam storan tempatan dilindungi, tidak dimuat naik ke pelayan.</span></span>
+          <span><span data-en>In Private mode, audio files and transcripts stay on your iPhone.</span><span data-ms>Dalam Mod Peribadi, fail audio dan transkrip kekal dalam iPhone anda.</span></span>
         </div>
         <div class="shield-pillar">
-          <b><span data-en>Zero AI training, zero eavesdropping</span><span data-ms>Tiada latihan AI, tiada intipan</span></b>
-          <span><span data-en>We never receive, read, or train on your recordings or transcripts, even in Accurate mode.</span><span data-ms>Kami tidak pernah menerima, membaca atau melatih AI menggunakan rakaman anda.</span></span>
+          <b><span data-en>No AI training on your audio</span><span data-ms>Tiada latihan AI menggunakan audio anda</span></b>
+          <span><span data-en>We never train AI on your audio.</span><span data-ms>Kami tidak melatih AI menggunakan audio anda.</span></span>
         </div>
         <div class="shield-pillar">
           <b><span data-en>On-device AI minutes &amp; 1-tap wipe</span><span data-ms>Minit AI pada peranti &amp; padam segera</span></b>
@@ -582,9 +570,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
         <h3><span data-en>Accurate Mode</span><span data-ms>Mod Accurate</span></h3>
         <p class="price"><span data-en>30 mins free · Invite Ottos for +15 mins · Pro (10 hrs/mo) or +8h top-ups</span><span data-ms>30 min percuma · Jemput Ottos untuk +15 min · Pro (10 jam/bln) atau tambah +8 jam</span></p>
         <ul>
-          <li><span data-en>Built for natural code-switching across 60+ languages, including English, Bahasa Melayu, Manglish, Mandarin, Tamil, and more automatically.</span><span data-ms>Dibina untuk pertukaran bahasa semula jadi merentasi 60+ bahasa, termasuk Inggeris, Bahasa Melayu, Manglish, Mandarin, Tamil dan banyak lagi secara automatik.</span></li>
+          <li><span data-en>Built for natural code-switching across 60+ languages, for example English with Malay, Mandarin or Tamil, detected automatically.</span><span data-ms>Dibina untuk pertukaran bahasa semula jadi merentasi 60+ bahasa, contohnya Inggeris dengan Melayu, Mandarin atau Tamil, dikesan secara automatik.</span></li>
           <li><span data-en>Automatic multi-speaker separation even in noisy cafes, offices, and group meetings.</span><span data-ms>Pemisahan penutur automatik walaupun di kafe bising, pejabat dan mesyuarat berkumpulan.</span></li>
-          <li><span data-en>Encrypted TLS live stream only. Audio is never stored on servers after the session.</span><span data-ms>Strim langsung TLS disulitkan sahaja. Audio tidak disimpan di pelayan selepas sesi.</span></li>
+          <li><span data-en>Audio streams over encrypted TLS during an Accurate recording.</span><span data-ms>Audio dihantar melalui TLS yang disulitkan semasa rakaman Accurate.</span></li>
         </ul>
       </div>
     </div>
@@ -636,7 +624,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);
 <section style="border-top:0;padding-top:24px">
   <div class="end-card">
     <img src="logo.svg" alt="Otonotes logo">
-    <h2><span data-en>Join the first Ottos on the App Store.</span><span data-ms>Sertai Ottos terawal di App Store.</span></h2>
+    <h2><span data-en>Join early Ottos on the App Store.</span><span data-ms>Sertai Ottos awal di App Store.</span></h2>
     <p class="sub" style="margin:0 auto 28px"><span data-en>Leave your email and we will notify you the moment Otonotes goes live for iPhone.</span><span data-ms>Tinggalkan emel anda dan kami akan maklumkan sebaik sahaja Otonotes dilancarkan untuk iPhone.</span></p>
     <form id="join" class="join" novalidate>
       <label for="email" class="vh"><span data-en>Email</span><span data-ms>Emel</span></label>
