@@ -1,3 +1,4 @@
+# Search and live-answer bots: allowed
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -13,12 +14,26 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
+# AI training and scraping crawlers: blocked
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+# Default for all other crawlers
 User-agent: *
 Allow: /
 
