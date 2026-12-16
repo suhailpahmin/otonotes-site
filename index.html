@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Otonotes: Offline meeting notes for iPhone</title>
-<meta name="description" content="Otonotes records meetings on your iPhone, works offline, and keeps recordings on your phone. Live speaker-separated captions, meeting minutes, and 60+ languages, including mixed-language conversations.">
+<meta name="description" content="Otonotes records meetings on your iPhone, works offline, and keeps recordings on your phone. Live captions with automatic speaker labels, meeting minutes, and English, Malay, Mandarin and Tamil support, including mixed-language conversations.">
 <meta property="og:title" content="Otonotes: Offline meeting notes for iPhone">
-<meta property="og:description" content="Meeting notes on iPhone. Free offline Private mode, 30 free Accurate minutes, speaker-separated captions, and 60+ languages.">
+<meta property="og:description" content="Meeting notes on iPhone. Free offline Private mode, 30 free Accurate minutes, automatic speaker labels, and English, Malay, Mandarin and Tamil.">
 <meta property="og:image" content="https://otonotes.app/og.png">
 <meta property="og:url" content="https://otonotes.app/">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,10 +22,10 @@
   "applicationCategory": "ProductivityApplication",
   "url": "https://otonotes.app/",
   "image": "https://otonotes.app/og.png",
-  "description": "Otonotes records meetings on your iPhone, works offline, and keeps recordings on your phone. Live speaker-separated captions, meeting minutes, and 60+ languages, including mixed-language conversations.",
+  "description": "Otonotes records meetings on your iPhone, works offline, and keeps recordings on your phone. Live captions with automatic speaker labels, meeting minutes, and English, Malay, Mandarin and Tamil support, including mixed-language conversations.",
   "featureList": [
     "Free unlimited offline Private mode on iPhone",
-    "Accurate cloud mode for 60+ languages, including mixed-language speech, with automatic speaker separation",
+    "Accurate cloud mode for English, Malay, Mandarin and Tamil, with mixed-language recognition and automatic speaker labels (may be imperfect)",
     "On-device AI meeting minutes and summaries",
     "Otto Room nearby multi-mic live captions over encrypted Wi-Fi and Bluetooth",
     "Type to Reply full-screen accessibility card with Flip Screen and Speak Aloud",
@@ -193,9 +193,6 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;margin:0 0 14px;line-hei
   padding:13px 22px;font-size:18px;font-weight:700;color:var(--cream);
   box-shadow:0 10px 26px rgba(0,0,0,.22);
 }
-.lang-global{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;max-width:780px;margin:0 auto}
-.lang-global span{background:rgba(22,20,37,.6);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--muted)}
-.lang-global .count{border-color:rgba(159,216,200,.4);color:var(--s2);font-weight:700}
 
 /* Section 4: Connected Horizontal Rail (open typography, no heavy boxes) */
 .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative;margin-top:16px}
@@ -298,8 +295,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .island-demo{max-width:none}
   .lang-primary{gap:8px}
   .lang-primary span{font-size:16px;padding:10px 16px;border-radius:14px}
-  .lang-global span{font-size:13px;padding:6px 12px}
-  .rail{gap:28px}
+    .rail{gap:28px}
   .shield-bar{padding:20px 18px}
   .ledger-col{padding:24px 18px}
   .plan-tag{line-height:1.4}
@@ -326,7 +322,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <div class="nav-r">
     <a class="nav-link" href="#no-hardware"><span data-en>On your iPhone</span><span data-ms>Dalam iPhone anda</span></a>
     <a class="nav-link" href="#features"><span data-en>Features</span><span data-ms>Ciri</span></a>
-    <a class="nav-link" href="#languages"><span data-en>60+ Languages</span><span data-ms>60+ Bahasa</span></a>
+    <a class="nav-link" href="#languages"><span data-en>Languages</span><span data-ms>Bahasa</span></a>
     <a class="nav-link" href="#privacy"><span data-en>Privacy</span><span data-ms>Privasi</span></a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-set="en" aria-pressed="true">EN</button>
@@ -338,9 +334,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <main>
 <div class="hero">
   <div>
-    <span class="pill"><span data-en>Coming soon for iPhone · Meeting notes in 60+ languages</span><span data-ms>Akan datang untuk iPhone · Nota mesyuarat dalam 60+ bahasa</span></span>
+    <span class="pill"><span data-en>Coming soon for iPhone · Meeting notes in English, Malay, Mandarin &amp; Tamil</span><span data-ms>Akan datang untuk iPhone · Nota mesyuarat dalam Inggeris, Melayu, Mandarin &amp; Tamil</span></span>
     <h1><span data-en>Read what people say, as they say it.</span><span data-ms>Baca apa orang cakap, semasa mereka bercakap.</span></h1>
-    <p class="lead"><span data-en>Record meetings, interviews and lectures on your iPhone. Private mode works offline after a one-time voice model download and recognizes speech on your phone. Get speaker-separated captions and meeting minutes, even when the conversation switches languages.</span><span data-ms>Rakam mesyuarat, temu duga dan kuliah di iPhone anda. Mod Peribadi berfungsi luar talian selepas model suara dimuat turun sekali sahaja, dan mengecam ucapan di telefon anda. Dapatkan sari kata mengikut penutur dan minit mesyuarat, walaupun perbualan bertukar bahasa.</span></p>
+    <p class="lead"><span data-en>Record meetings, interviews and lectures on your iPhone. Private mode works offline after a one-time voice model download and recognizes speech on your phone. Get captions with automatic speaker labels and meeting minutes. Accurate mode is built to follow conversations that switch between English, Malay, Mandarin and Tamil.</span><span data-ms>Rakam mesyuarat, temu duga dan kuliah di iPhone anda. Mod Peribadi berfungsi luar talian selepas model suara dimuat turun sekali sahaja, dan mengecam ucapan di telefon anda. Dapatkan sari kata dengan label penutur automatik dan minit mesyuarat. Mod Accurate dibina untuk mengikuti perbualan yang bertukar antara Inggeris, Melayu, Mandarin dan Tamil.</span></p>
     <div class="hero-actions">
       <a class="cta" href="#join"><span data-en>Get early access</span><span data-ms>Sertai senarai awal</span></a>
       <a class="cta-sec" href="#features"><span data-en>See how it works</span><span data-ms>Lihat cara ia berfungsi</span></a>
@@ -356,11 +352,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   <div class="convo">
     <div class="convo-head">
       <div class="convo-tabs" role="tablist" aria-label="Conversation examples">
-        <button type="button" role="tab" data-scene="global" aria-selected="true"><span data-en>Global</span><span data-ms>Global</span></button>
-        <button type="button" role="tab" data-scene="my" aria-selected="false"><span data-en>Malay + English</span><span data-ms>Melayu + Inggeris</span></button>
-        <button type="button" role="tab" data-scene="cafe" aria-selected="false"><span data-en>Noisy Cafe</span><span data-ms>Kafe Bising</span></button>
+        <button type="button" role="tab" data-scene="my" aria-selected="true"><span data-en>Malay + English</span><span data-ms>Melayu + Inggeris</span></button>
       </div>
-      <span class="convo-langs" id="scene-meta">EN · 日本語 · Español · 60+</span>
+      <span class="convo-langs" id="scene-meta">BM · EN · 中文 · தமிழ்</span>
     </div>
     <div class="wm"><img src="logo.svg" alt=""></div>
     <div class="feed" id="feed"></div>
@@ -404,15 +398,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <!-- Section 2: Asymmetric Bento Grid -->
 <section id="features">
   <div class="eyebrow"><span data-en>Built for real conversations</span><span data-ms>Dibina untuk perbualan sebenar</span></div>
-  <h2><span data-en>Clear in noisy rooms. Effortless after you stop.</span><span data-ms>Jelas di tempat bising. Ringkas selepas berhenti.</span></h2>
+  <h2><span data-en>Live captions now. Effortless notes after you stop.</span><span data-ms>Sari kata langsung. Nota mudah selepas berhenti.</span></h2>
   <p class="sub"><span data-en>Designed for office meetings, university lectures, clinic visits, and everyday deaf &amp; hard-of-hearing captioning.</span><span data-ms>Direka untuk mesyuarat pejabat, kuliah universiti, temu janji klinik dan sokongan pendengaran harian.</span></p>
 
   <div class="bento">
     <div class="tile span-7" style="--c:var(--s1)">
       <div>
         <span class="tile-tag"><span data-en>Noise-Reduced Live Captions</span><span data-ms>Sari Kata Kurang Hingar</span></span>
-        <h3><span data-en>Cuts background roar, keeps human voices &amp; cues.</span><span data-ms>Tapis bunyi latar, kekalkan suara &amp; bunyi manusia.</span></h3>
-        <p><span data-en>Real-time speech noise reduction filters AC hum, traffic, and cafe chatter while keeping distinct speaker bubbles and useful human sounds intact.</span><span data-ms>Pengurangan hingar masa nyata menapis bunyi penghawa dingin, trafik dan kafe sambil mengekalkan buih penutur dan bunyi manusia yang berguna.</span></p>
+        <h3><span data-en>Helps reduce background noise.</span><span data-ms>Membantu mengurangkan bunyi latar.</span></h3>
+        <p><span data-en>Real-time noise reduction helps reduce background sound such as AC hum and traffic. Results depend on the room, the microphone and how people speak, and noisy rooms can still lower accuracy.</span><span data-ms>Pengurangan hingar masa nyata membantu mengurangkan bunyi latar seperti penghawa dingin dan trafik. Hasil bergantung pada bilik, mikrofon dan cara orang bercakap, dan bilik bising masih boleh menjejaskan ketepatan.</span></p>
       </div>
       <div class="mini-ui" aria-hidden="true">
         <div class="mini-wave">
@@ -477,28 +471,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <section id="languages" class="lang-sec">
   <div class="eyebrow"><span data-en>Automatic language detection</span><span data-ms>Pengesanan bahasa automatik</span></div>
   <h2><span data-en>Made for conversations that mix languages.</span><span data-ms>Dibuat untuk perbualan yang bercampur bahasa.</span></h2>
-  <p class="sub"><span data-en>Meetings do not stay in one language. Otonotes handles speech that moves between languages in the same conversation, for example English with Malay, Mandarin or Tamil, across 60+ languages.</span><span data-ms>Mesyuarat tak kekal dalam satu bahasa. Otonotes boleh mengendalikan perbualan yang bertukar bahasa, contohnya Inggeris dengan Melayu, Mandarin atau Tamil, dalam 60+ bahasa.</span></p>
+  <p class="sub"><span data-en>Meetings do not stay in one language. Accurate mode has mixed-language recognition turned on and is tuned mainly for English, Malay, Mandarin and Tamil. Accuracy varies, and the supported language list may change over time.</span><span data-ms>Mesyuarat tak kekal dalam satu bahasa. Mod Accurate mengaktifkan pengecaman campuran bahasa dan ditala terutamanya untuk Inggeris, Melayu, Mandarin dan Tamil. Ketepatan berbeza-beza, dan senarai bahasa boleh berubah dari semasa ke semasa.</span></p>
   <div class="lang-primary">
     <span>English</span>
     <span>Bahasa Melayu</span>
     <span>Manglish</span>
     <span>中文 Mandarin</span>
     <span>தமிழ் Tamil</span>
-  </div>
-  <div class="lang-global">
-    <span>日本語 Japanese</span>
-    <span>한국어 Korean</span>
-    <span>العربية Arabic</span>
-    <span>Bahasa Indonesia</span>
-    <span>Français</span>
-    <span>Español</span>
-    <span>Deutsch</span>
-    <span>हिन्दी Hindi</span>
-    <span>ภาษาไทย Thai</span>
-    <span>Tiếng Việt</span>
-    <span>Tagalog</span>
-    <span class="count" data-en>+ 50 more languages</span>
-    <span class="count" data-ms>+ 50 lagi bahasa</span>
   </div>
 </section>
 
@@ -510,7 +489,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <div class="node" style="--c:var(--s1)">
       <div class="node-num">1</div>
       <h3><span data-en>Tap once or press Action Button</span><span data-ms>Tekan sekali atau Butang Tindakan</span></h3>
-      <p><span data-en>Captions flow smoothly into speaker-coloured bubbles in real time while your screen stays awake and auto-saves locally.</span><span data-ms>Sari kata muncul dalam buih berkod warna secara langsung sambil skrin kekal aktif dan disimpan secara tempatan.</span></p>
+      <p><span data-en>Captions flow into colour-coded bubbles in real time, with automatic speaker labels that can be imperfect while your screen stays awake and auto-saves locally.</span><span data-ms>Sari kata muncul dalam buih berkod warna secara langsung, dengan label penutur automatik yang mungkin tidak sempurna sambil skrin kekal aktif dan disimpan secara tempatan.</span></p>
     </div>
     <div class="node" style="--c:var(--s2)">
       <div class="node-num">2</div>
@@ -564,12 +543,12 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
         </ul>
       </div>
       <div class="ledger-col">
-        <span class="plan-tag" data-en>Best for mixed-language meetings · 30 free mins (+15 with referral)</span><span class="plan-tag" data-ms>Sesuai untuk mesyuarat berbilang bahasa · 30 min percuma (+15 dengan rujukan)</span>
+        <span class="plan-tag" data-en>Built for mixed-language meetings · 30 free mins (+15 with referral)</span><span class="plan-tag" data-ms>Dibina untuk mesyuarat berbilang bahasa · 30 min percuma (+15 dengan rujukan)</span>
         <h3><span data-en>Accurate Mode (cloud transcription)</span><span data-ms>Mod Accurate (transkripsi awan)</span></h3>
         <p class="price"><span data-en>30 mins free · Invite Ottos for +15 mins · Pro (10 hrs/mo) or +8h top-ups</span><span data-ms>30 min percuma · Jemput Ottos untuk +15 min · Pro (10 jam/bln) atau tambah +8 jam</span></p>
         <ul>
-          <li><span data-en>Built for natural code-switching across 60+ languages, for example English with Malay, Mandarin or Tamil, detected automatically.</span><span data-ms>Dibina untuk pertukaran bahasa semula jadi merentasi 60+ bahasa, contohnya Inggeris dengan Melayu, Mandarin atau Tamil, dikesan secara automatik.</span></li>
-          <li><span data-en>Automatic multi-speaker separation even in noisy cafes, offices, and group meetings.</span><span data-ms>Pemisahan penutur automatik walaupun di kafe bising, pejabat dan mesyuarat berkumpulan.</span></li>
+          <li><span data-en>Mixed-language recognition is on, tuned mainly for English, Malay, Mandarin and Tamil. Accuracy varies.</span><span data-ms>Pengecaman campuran bahasa diaktifkan, ditala terutamanya untuk Inggeris, Melayu, Mandarin dan Tamil. Ketepatan berbeza-beza.</span></li>
+          <li><span data-en>Automatic speaker labels. Live labels are less accurate than after-the-fact processing, can mix up speakers, and may be less reliable in noisy or overlapping speech.</span><span data-ms>Label penutur automatik. Label langsung kurang tepat berbanding pemprosesan selepas rakaman, boleh tersilap penutur, dan kurang boleh dipercayai dalam suara bising atau bertindih.</span></li>
           <li><span data-en>During an Accurate recording, live audio leaves your iPhone and is sent to Soniox over an encrypted connection. Soniox handles it under its own terms and privacy policy.</span><span data-ms>Semasa rakaman Accurate, audio langsung keluar dari iPhone anda dan dihantar ke Soniox melalui sambungan disulitkan. Soniox mengendalikannya mengikut terma dan dasar privasinya sendiri.</span></li>
         </ul>
       </div>
@@ -623,22 +602,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
         ['Hafiz','var(--s4)','Boleh, nanti aku hantar minit terus dalam grup WhatsApp.','Sure, I will send the minutes straight into the WhatsApp group.',null],
         ['Priya','var(--s1)','நான் வெள்ளிக்கிழமை அறிக்கை அனுப்புகிறேன்.','I will send the report on Friday.','Saya akan hantar laporan pada hari Jumaat.']
       ]
-    },
-    cafe:{
-      meta:'Noise filtered · BM & EN',
-      lines:[
-        ['Farah','var(--s2)','Sorry bising sikit sini, can you still catch what I said?','Sorry it is a bit noisy here, can you still catch what I said?',null],
-        ['Amir','var(--s4)','Yup, clear gila. (laughs) Even the espresso machine disappeared.',null,'Ya, sangat jelas. (ketawa) Bunyi mesin kopi pun hilang.'],
-        ['Farah','var(--s2)','Nice! Okay so client setuju start Isnin depan, bajet RM12k.','Nice! Okay so the client agreed to start next Monday, budget RM12k.',null]
-      ]
-    },
-    global:{
-      meta:'EN · 日本語 · Español · 60+',
-      lines:[
-        ['Kenji','var(--s3)','来週の月曜日にデザインレビューをしましょう。','Let us do the design review next Monday.','Mari adakan semakan reka bentuk Isnin depan.'],
-        ['Sofia','var(--s1)','Perfecto, envío las notas al grupo ahora mismo.','Perfect, I am sending the notes to the group right now.','Sempurna, saya hantar nota ke grup sekarang juga.'],
-        ['Alex','var(--s4)','Sounds great, action items are already checked off.',null,'Bagus, semua tugasan sudah ditanda siap.']
-      ]
     }
   };
 
@@ -681,7 +644,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     loopIv=setInterval(function(){sec+=20;addLine()},3400);
   }
   tabs.forEach(function(t){t.onclick=function(){renderScene(t.dataset.scene)}});
-  renderScene('global');
+  renderScene('my');
 
   var form=document.getElementById('join'),msg=document.getElementById('msg');
   var T={en:{ok:'Welcome to the Ottos! See you on launch day.',bad:'Please check your email address.',fail:'Something went wrong. Please try again.'},
