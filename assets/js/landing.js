@@ -27,8 +27,6 @@
   setLang(savedLang || defaultLang);
 
   /* Existing waitlist form submission (unchanged endpoint, headers and body) */
-  var form = document.getElementById('join');
-  var msg = document.getElementById('msg');
   var copy = {
     en: {
       ok: 'You are on the list. Welcome to the Ottos.',
@@ -42,7 +40,14 @@
     }
   };
 
-  if (form && msg) {
+  var forms = document.querySelectorAll('form[data-waitlist]');
+  forms.forEach(function (form) {
+    var msg = form.nextElementSibling && form.nextElementSibling.hasAttribute('data-waitlist-msg')
+      ? form.nextElementSibling
+      : document.getElementById('msg');
+
+    if (!msg) return;
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var lang = root.lang === 'ms' ? 'ms' : 'en';
@@ -92,10 +97,61 @@
           if (submitBtn) submitBtn.disabled = false;
         });
     });
+  });
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealNodes = document.querySelectorAll('[data-reveal]');
+
+  /* Scene reveal observer + one-time 0 -> 63 counter in Scene 02 */
+  function countUpOnce(el) {
+    var target = parseInt(el.getAttribute('data-count-to'), 10);
+    if (!target || el.dataset.counted === '1') return;
+    el.dataset.counted = '1';
+    var start = null;
+    var duration = 850;
+    el.textContent = '0';
+
+    function step(ts) {
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = String(Math.round(eased * target));
+      if (t < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        el.textContent = String(target);
+      }
+    }
+
+    window.requestAnimationFrame(step);
+  }
+
+  if (reduceMotion || typeof IntersectionObserver === 'undefined') {
+    revealNodes.forEach(function (node) {
+      node.classList.add('is-visible');
+    });
+  } else {
+    root.classList.add('js-ready');
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var target = entry.target;
+          target.classList.add('is-visible');
+          var counter = target.querySelector('[data-count-to]');
+          if (counter) countUpOnce(counter);
+          observer.unobserve(target);
+        });
+      },
+      { threshold: 0.22 }
+    );
+
+    revealNodes.forEach(function (node) {
+      observer.observe(node);
+    });
   }
 
   /* Scroll progress fallback (--p from 0 to 1) when CSS scroll-driven animations are unavailable */
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var supportsScrollDriven =
     typeof CSS !== 'undefined' &&
     typeof CSS.supports === 'function' &&

@@ -31,6 +31,7 @@
 
 html {
   color-scheme: dark;
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -64,6 +65,11 @@ html[lang="ms"] [data-en] {
   display: none !important;
 }
 
+a {
+  color: var(--text);
+  text-underline-offset: 3px;
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
@@ -88,14 +94,16 @@ input:focus-visible {
   padding: 0 24px;
 }
 
-/* Header */
+/* ==========================================================================
+   SLIM TOP NAV
+   ========================================================================== */
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 40;
-  background: rgba(15, 14, 25, 0.72);
+  background: rgba(15, 14, 25, 0.78);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(46, 42, 69, 0.55);
@@ -105,31 +113,37 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 64px;
-  gap: 16px;
+  min-height: 56px;
+  gap: 12px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-height: 44px;
   color: var(--text);
   text-decoration: none;
   font-weight: 700;
-  font-size: 19px;
+  font-size: 18px;
   letter-spacing: -0.025em;
 }
 
 .brand img {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .lang {
   display: inline-flex;
-  padding: 3px;
+  padding: 2px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--surface-1);
@@ -141,11 +155,11 @@ input:focus-visible {
   border: 0;
   color: var(--text-secondary);
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  min-height: 36px;
-  min-width: 44px;
-  padding: 0 12px;
+  min-height: 34px;
+  min-width: 40px;
+  padding: 0 10px;
   border-radius: var(--radius-pill);
   cursor: pointer;
 }
@@ -155,7 +169,23 @@ input:focus-visible {
   color: var(--cta-ink);
 }
 
-/* Shared brand primitives */
+.nav-join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: var(--cta-bg);
+  color: var(--cta-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   SHARED PRIMITIVES
+   ========================================================================== */
 .rec-dot {
   width: 8px;
   height: 8px;
@@ -174,9 +204,25 @@ input:focus-visible {
   color: var(--text-secondary);
 }
 
+.scene-num {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
 .headline-accent {
   color: var(--accent);
   font-style: italic;
+}
+
+.small-print {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-secondary);
 }
 
 /* CSS phone bezel + labelled placeholder */
@@ -203,7 +249,8 @@ input:focus-visible {
   border: 1px solid rgba(46, 42, 69, 0.85);
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: 18px;
+  overflow: hidden;
 }
 
 .hero-phone .phone-screen {
@@ -213,34 +260,43 @@ input:focus-visible {
 
 .placeholder-slot {
   width: 100%;
-  min-height: 120px;
-  border-radius: 20px;
+  min-height: 92px;
+  border-radius: 18px;
   border: 1px dashed var(--border);
   background: rgba(25, 23, 39, 0.65);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 18px 14px;
+  padding: 14px 10px;
   text-align: center;
 }
 
 .placeholder-id {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  padding: 5px 10px;
+  padding: 5px 9px;
   border-radius: 8px;
   letter-spacing: 0.01em;
+  word-break: break-word;
 }
 
-.placeholder-note {
-  font-size: 12px;
-  color: var(--text-secondary);
+.capture-frame {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  will-change: transform, opacity;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-ready [data-reveal]:not(.is-visible) .capture-frame {
+  opacity: 0;
+  transform: translateY(24px);
 }
 
 /* ==========================================================================
@@ -262,7 +318,7 @@ input:focus-visible {
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 88px 0 40px;
+  padding: 84px 0 40px;
 }
 
 .hero-grid {
@@ -439,24 +495,31 @@ input:focus-visible {
 }
 
 /* ==========================================================================
-   SCENE 03: scroll the meeting
+   STORY SCENES (01, 02, 04 - 11)
    ========================================================================== */
-.scene-03 {
-  --p: 0;
+.story-scene {
   position: relative;
-  padding-top: 96px;
+  padding: 108px 0;
   border-top: 1px solid var(--border);
   background: var(--bg);
 }
 
-.scene-03-intro {
-  max-width: 720px;
-  margin-bottom: 24px;
+.scene-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 56px;
+  align-items: start;
 }
 
+.scene-copy {
+  max-width: 520px;
+  padding-top: 24px;
+}
+
+.story-scene h2,
 .scene-03-intro h2 {
-  margin: 0 0 14px;
-  font-size: clamp(32px, 4.4vw, 52px);
+  margin: 0 0 16px;
+  font-size: clamp(32px, 4.2vw, 50px);
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.035em;
@@ -465,9 +528,261 @@ input:focus-visible {
 
 .scene-support {
   margin: 0;
-  font-size: clamp(17px, 1.8vw, 19px);
+  font-size: clamp(17px, 1.75vw, 19px);
+  line-height: 1.56;
   color: var(--text-secondary);
-  max-width: 54ch;
+  max-width: 48ch;
+}
+
+.scene-visual {
+  position: sticky;
+  top: 104px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Scene 01: Private mode */
+.feature-chip {
+  display: inline-flex;
+  align-items: center;
+  margin: 22px 0 0;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.offline-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.signal-swap {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.glyph-wifi,
+.glyph-plane {
+  grid-area: 1 / 1;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.glyph-wifi {
+  color: var(--text-secondary);
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.glyph-plane {
+  color: var(--text);
+  opacity: 1;
+  transform: scale(1);
+}
+
+html.js-ready #scene-01:not(.is-visible) .glyph-wifi {
+  opacity: 1;
+  transform: scale(1);
+}
+
+html.js-ready #scene-01:not(.is-visible) .glyph-plane {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.offline-bubbles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mini-pill {
+  display: block;
+  width: var(--w, 80%);
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(35, 32, 56, 0.95);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--speaker);
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.mini-pill:nth-child(1) { transition-delay: 0ms; }
+.mini-pill:nth-child(2) { transition-delay: 60ms; }
+.mini-pill:nth-child(3) { transition-delay: 120ms; }
+.mini-pill:nth-child(4) { transition-delay: 180ms; }
+
+html.js-ready #scene-01:not(.is-visible) .mini-pill {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+#scene-01.is-visible .mini-pill {
+  animation: offline-rise 2.4s ease-in-out infinite;
+}
+
+#scene-01.is-visible .mini-pill:nth-child(1) { animation-delay: 0ms; }
+#scene-01.is-visible .mini-pill:nth-child(2) { animation-delay: 60ms; }
+#scene-01.is-visible .mini-pill:nth-child(3) { animation-delay: 120ms; }
+#scene-01.is-visible .mini-pill:nth-child(4) { animation-delay: 180ms; }
+
+@keyframes offline-rise {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.65;
+  }
+}
+
+/* Scene 02: Accurate mode */
+.accurate-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 24px;
+  margin-top: 26px;
+}
+
+.mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.mode-opt {
+  color: var(--text-secondary);
+  transition: color 0.45s ease;
+}
+
+#scene-02.is-visible .mode-accurate,
+html:not(.js-ready) #scene-02 .mode-accurate {
+  color: var(--text);
+}
+
+html.js-ready #scene-02:not(.is-visible) .mode-private {
+  color: var(--text);
+}
+
+.toggle-track {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--toggle-green);
+  padding: 3px;
+  transition: background-color 0.45s ease;
+}
+
+html.js-ready #scene-02:not(.is-visible) .toggle-track {
+  background: var(--border);
+}
+
+.toggle-thumb {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--text);
+  transform: translateX(20px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-ready #scene-02:not(.is-visible) .toggle-thumb {
+  transform: translateX(0);
+}
+
+.lang-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.count-box {
+  display: inline-block;
+  width: 2.3ch;
+  text-align: right;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.count-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.crossfade-screen {
+  position: relative;
+}
+
+.capture-layer {
+  grid-area: 1 / 1;
+  width: 100%;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.capture-from {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.capture-to {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js-ready #scene-02:not(.is-visible) .capture-from {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.js-ready #scene-02:not(.is-visible) .capture-to {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* ==========================================================================
+   SCENE 03: scroll the meeting (from Prompt 2)
+   ========================================================================== */
+.scene-03 {
+  --p: 0;
+  position: relative;
+  padding-top: 108px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.scene-03-intro {
+  max-width: 720px;
+  margin-bottom: 24px;
 }
 
 .scene-03-track {
@@ -481,7 +796,7 @@ input:focus-visible {
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: 84px 0 36px;
+  padding: 80px 0 36px;
 }
 
 .scene-03-stage {
@@ -593,7 +908,6 @@ input:focus-visible {
   color: var(--text);
 }
 
-/* Minutes card */
 .minutes-card {
   background: #141222;
   border: 1px solid var(--border);
@@ -623,6 +937,7 @@ input:focus-visible {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: -0.01em;
+  width: fit-content;
 }
 
 .minutes-head h3 {
@@ -695,7 +1010,539 @@ input:focus-visible {
 }
 
 /* ==========================================================================
-   CSS SCROLL-DRIVEN ANIMATIONS (native @supports path)
+   SCENE 04: Summaries
+   ========================================================================== */
+.style-chips {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.style-chips li {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: border-color 0.45s ease, color 0.45s ease, box-shadow 0.45s ease;
+}
+
+.style-chips li.is-glow {
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 22px rgba(224, 72, 78, 0.34);
+}
+
+html.js-ready #scene-04:not(.is-visible) .style-chips li.is-glow {
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.minutes-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.minutes-block {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.block-1 { transition-delay: 140ms; }
+.block-2 { transition-delay: 240ms; }
+.block-3 { transition-delay: 340ms; }
+
+html.js-ready #scene-04:not(.is-visible) .minutes-block {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.block-bar {
+  display: block;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(189, 183, 204, 0.28);
+}
+
+.block-bar.short {
+  width: 38%;
+  background: rgba(244, 239, 230, 0.52);
+}
+
+.block-bar.mid {
+  width: 72%;
+}
+
+.block-bar.full {
+  width: 100%;
+}
+
+/* ==========================================================================
+   SCENE 05: Ask Oto
+   ========================================================================== */
+.ask-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ask-q,
+.ask-a {
+  padding: 12px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ask-q {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  margin-left: 18px;
+  clip-path: inset(0 0 0 0 round 14px);
+  transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-ready #scene-05:not(.is-visible) .ask-q {
+  clip-path: inset(0 100% 0 0 round 14px);
+}
+
+.ask-a {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--mint);
+  margin-right: 12px;
+  transition: opacity 0.55s ease 0.32s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+}
+
+html.js-ready #scene-05:not(.is-visible) .ask-a {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* ==========================================================================
+   SCENE 06: Otto Room
+   ========================================================================== */
+.room-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 320px;
+}
+
+.coral-ring {
+  grid-area: 1 / 1;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(224, 72, 78, 0.55);
+  box-shadow: 0 0 40px rgba(224, 72, 78, 0.16);
+  opacity: 0.7;
+  transform: scale(1.18);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.9s ease 0.25s;
+}
+
+html.js-ready #scene-06:not(.is-visible) .coral-ring {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.room-row {
+  grid-area: 1 / 1;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 460px;
+  align-items: center;
+}
+
+.phone-tile {
+  aspect-ratio: 9 / 17.5;
+  padding: 7px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, var(--surface-2) 0%, #141222 100%);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+  will-change: transform, opacity;
+}
+
+.tile-center {
+  border-color: rgba(224, 72, 78, 0.55);
+}
+
+.tile-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  background: #11101C;
+  border: 1px solid rgba(46, 42, 69, 0.85);
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  text-align: center;
+}
+
+.tile-screen .placeholder-id {
+  font-size: 10.5px;
+  padding: 4px 6px;
+}
+
+html.js-ready #scene-06:not(.is-visible) .tile-left {
+  opacity: 0;
+  transform: translate(-36px, 14px) rotate(-3deg);
+}
+
+html.js-ready #scene-06:not(.is-visible) .tile-center {
+  opacity: 0;
+  transform: translateY(-32px);
+}
+
+html.js-ready #scene-06:not(.is-visible) .tile-right {
+  opacity: 0;
+  transform: translate(36px, 14px) rotate(3deg);
+}
+
+/* ==========================================================================
+   SCENE 07: One press
+   ========================================================================== */
+.bezel-with-button {
+  overflow: visible;
+}
+
+.bezel-action-btn {
+  position: absolute;
+  left: -5px;
+  top: 22%;
+  width: 5px;
+  height: 36px;
+  border-radius: 3px 0 0 3px;
+  background: var(--cta-bg);
+  box-shadow: 0 0 12px rgba(237, 230, 216, 0.3);
+  transform: translateX(0);
+}
+
+#scene-07.is-visible .bezel-action-btn {
+  animation: action-press 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 both;
+}
+
+@keyframes action-press {
+  0% {
+    transform: translateX(0);
+  }
+  40% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================================================
+   SCENE 08: iCloud sync
+   ========================================================================== */
+.sync-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  max-width: 470px;
+}
+
+.phone-outline {
+  aspect-ratio: 9 / 17.5;
+  padding: 8px;
+  border-radius: 30px;
+  background: var(--surface-1);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+}
+
+.outline-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  background: #11101C;
+  border: 1px solid rgba(46, 42, 69, 0.85);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.audio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sync-bridge {
+  position: relative;
+  height: 76px;
+  display: grid;
+  place-items: center;
+}
+
+.sync-arc-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sync-note {
+  position: absolute;
+  left: 6px;
+  bottom: 12px;
+  width: 24px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--mint);
+  opacity: 0;
+}
+
+#scene-08.is-visible .sync-note {
+  animation: note-arc 2.6s ease-in-out infinite;
+}
+
+#scene-08.is-visible .note-2 { animation-delay: 0.85s; }
+#scene-08.is-visible .note-3 { animation-delay: 1.7s; }
+
+@keyframes note-arc {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+    transform: translate(32px, -36px) scale(1);
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(64px, 0) scale(0.85);
+  }
+}
+
+/* ==========================================================================
+   SCENE 09: Privacy and consent
+   ========================================================================== */
+.consent-rows {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.consent-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  font-size: 15px;
+  color: var(--text);
+}
+
+.consent-row a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.tick-svg {
+  flex: 0 0 auto;
+  color: var(--mint);
+}
+
+.tick-path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.row-1 .tick-path { transition-delay: 80ms; }
+.row-2 .tick-path { transition-delay: 200ms; }
+.row-3 .tick-path { transition-delay: 320ms; }
+.row-4 .tick-path { transition-delay: 440ms; }
+
+html.js-ready #scene-09:not(.is-visible) .tick-path {
+  stroke-dashoffset: 26;
+}
+
+/* ==========================================================================
+   SCENE 10: Free and Pro
+   ========================================================================== */
+.plan-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.plan-card {
+  padding: 24px 22px;
+  border-radius: var(--radius-card);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+
+.plan-card h3 {
+  margin: 0 0 16px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.plan-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.plan-card li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.plan-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+/* ==========================================================================
+   SCENE 11: Close + Footer
+   ========================================================================== */
+.scene-close {
+  text-align: center;
+  background:
+    radial-gradient(640px 320px at 50% 0%, rgba(224, 72, 78, 0.11), transparent 72%),
+    var(--bg);
+}
+
+.close-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 620px;
+}
+
+.close-inner .scene-support {
+  margin-bottom: 28px;
+}
+
+.app-icon-slot {
+  width: 108px;
+  height: 108px;
+  margin: 4px 0 24px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, var(--surface-2) 0%, #15122A 100%);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.app-icon-slot .placeholder-id {
+  font-size: 10px;
+  padding: 2px 6px;
+}
+
+#scene-11.is-visible .icon-wave {
+  animation: icon-pulse-once 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 both;
+}
+
+@keyframes icon-pulse-once {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.close-form {
+  width: 100%;
+  justify-content: center;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0 36px;
+  background: var(--bg);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.footer-inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.footer-inner a:hover {
+  color: var(--text);
+}
+
+/* ==========================================================================
+   CSS SCROLL-DRIVEN ANIMATIONS (Hero & Scene 03 native @supports path)
    ========================================================================== */
 @supports (animation-timeline: view()) and (view-timeline-name: --test) {
   .hero {
@@ -1043,7 +1890,7 @@ html.js-scroll-fallback .minutes-card {
 }
 
 /* ==========================================================================
-   RESPONSIVE
+   RESPONSIVE (including mobile 360 to 430 px)
    ========================================================================== */
 @media (max-width: 900px) {
   .hero {
@@ -1052,12 +1899,13 @@ html.js-scroll-fallback .minutes-card {
 
   .hero-sticky {
     position: static;
-    padding: 92px 0 56px;
+    padding: 84px 0 56px;
   }
 
-  .hero-grid {
+  .hero-grid,
+  .scene-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 
   .hero h1 {
@@ -1065,7 +1913,20 @@ html.js-scroll-fallback .minutes-card {
   }
 
   .hero-visual {
-    min-height: 440px;
+    min-height: 430px;
+  }
+
+  .story-scene {
+    padding: 72px 0;
+  }
+
+  .scene-copy {
+    max-width: none;
+    padding-top: 0;
+  }
+
+  .scene-visual {
+    position: static;
   }
 
   .phone-bezel {
@@ -1087,17 +1948,12 @@ html.js-scroll-fallback .minutes-card {
   }
 
   .scene-03-sticky {
-    padding: 72px 0 18px;
+    padding: 68px 0 18px;
   }
 
   .scene-03-stage {
     grid-template-columns: 1fr;
     gap: 16px;
-  }
-
-  .scene-03-phone-wrap {
-    display: flex;
-    justify-content: center;
   }
 
   .scene-03-phone {
@@ -1116,6 +1972,10 @@ html.js-scroll-fallback .minutes-card {
     min-height: 76px;
     padding: 10px;
   }
+
+  .plan-lists {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1124,8 +1984,13 @@ html.js-scroll-fallback .minutes-card {
   }
 
   .lang button {
-    min-height: 44px;
-    min-width: 48px;
+    min-height: 38px;
+    min-width: 40px;
+  }
+
+  .nav-join {
+    min-height: 38px;
+    padding: 0 14px;
   }
 
   .waitlist-form {
@@ -1145,7 +2010,7 @@ html.js-scroll-fallback .minutes-card {
   }
 
   .meeting-body {
-    min-height: 360px;
+    min-height: 350px;
   }
 
   .caption-bubble {
@@ -1156,12 +2021,59 @@ html.js-scroll-fallback .minutes-card {
   .caption-bubble p {
     font-size: 14.5px;
   }
+
+  .room-row {
+    gap: 8px;
+  }
+
+  .phone-tile {
+    border-radius: 20px;
+    padding: 5px;
+  }
+
+  .tile-screen {
+    border-radius: 15px;
+    padding: 5px;
+  }
+
+  .sync-stage {
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  }
+
+  .phone-outline {
+    border-radius: 22px;
+    padding: 6px;
+  }
+
+  .outline-screen {
+    border-radius: 16px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .wrap {
+    padding: 0 14px;
+  }
+
+  .brand {
+    font-size: 16.5px;
+    gap: 7px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
 }
 
 /* ==========================================================================
    PREFERS REDUCED MOTION
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .wf-breath,
   .hero-phone,
   .wf-bar-1,
@@ -1170,9 +2082,29 @@ html.js-scroll-fallback .minutes-card {
   .wf-rect-caption,
   .panel-progress,
   .caption-bubble,
-  .minutes-card {
+  .minutes-card,
+  .mini-pill,
+  .bezel-action-btn,
+  .sync-note,
+  .icon-wave {
     animation: none !important;
     transform: none !important;
+    transition: none !important;
+  }
+
+  .capture-frame,
+  .capture-layer,
+  .glyph-wifi,
+  .glyph-plane,
+  .toggle-track,
+  .toggle-thumb,
+  .minutes-block,
+  .ask-q,
+  .ask-a,
+  .coral-ring,
+  .phone-tile,
+  .tick-path {
+    transition: none !important;
   }
 
   .hero {
@@ -1183,8 +2115,24 @@ html.js-scroll-fallback .minutes-card {
     position: static;
   }
 
-  .hero-phone {
+  .hero-phone,
+  .caption-bubble,
+  .minutes-card,
+  .capture-frame,
+  .capture-to,
+  .minutes-block,
+  .ask-a,
+  .phone-tile {
     opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ask-q {
+    clip-path: none !important;
+  }
+
+  .tick-path {
+    stroke-dashoffset: 0 !important;
   }
 
   .wf-rect-caption {
@@ -1215,8 +2163,11 @@ html.js-scroll-fallback .minutes-card {
     grid-area: auto;
   }
 
-  .caption-bubble,
-  .minutes-card {
+  .sync-note.note-1 {
     opacity: 1 !important;
+    left: 50%;
+    top: 8px;
+    bottom: auto;
+    transform: translateX(-50%) !important;
   }
 }
