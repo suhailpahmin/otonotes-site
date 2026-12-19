@@ -92,4 +92,4 @@ These elements are rendered in HTML, CSS and inline SVG and do not require studi
 
 - Anything in `/social/`
 - Any screen that shows a price
-- Any screen that shows Google sign-in
+- Screens must match the shipped sign-in options
