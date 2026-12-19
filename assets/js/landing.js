@@ -8,6 +8,12 @@
     langButtons.forEach(function (btn) {
       btn.setAttribute('aria-pressed', String(btn.dataset.set === value));
     });
+    document.querySelectorAll('img[data-alt-en][data-alt-ms]').forEach(function (img) {
+      img.alt = value === 'ms' ? img.dataset.altMs : img.dataset.altEn;
+    });
+    document.querySelectorAll('video[data-label-en][data-label-ms]').forEach(function (video) {
+      video.setAttribute('aria-label', value === 'ms' ? video.dataset.labelMs : video.dataset.labelEn);
+    });
     try {
       localStorage.setItem('lang', value);
     } catch (e) {}
