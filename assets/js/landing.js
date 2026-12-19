@@ -40,8 +40,7 @@
     }
   };
 
-  var forms = document.querySelectorAll('form[data-waitlist]');
-  forms.forEach(function (form) {
+  document.querySelectorAll('form[data-waitlist]').forEach(function (form) {
     var msg = form.nextElementSibling && form.nextElementSibling.hasAttribute('data-waitlist-msg')
       ? form.nextElementSibling
       : document.getElementById('msg');
@@ -100,15 +99,35 @@
   });
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var revealNodes = document.querySelectorAll('[data-reveal]');
+  var scenes = document.querySelectorAll('[data-reveal]');
 
-  /* Scene reveal observer + one-time 0 -> 63 counter in Scene 02 */
+  /* Reduced-motion video controls: pause all videos and wire manual play buttons */
+  document.querySelectorAll('.video-box').forEach(function (box) {
+    var video = box.querySelector('video');
+    var btn = box.querySelector('.video-play-btn');
+    if (!video) return;
+    if (reduceMotion) {
+      video.pause();
+    }
+    if (btn) {
+      btn.addEventListener('click', function () {
+        if (video.paused) {
+          video.play().catch(function () {});
+          btn.setAttribute('aria-pressed', 'true');
+        } else {
+          video.pause();
+          btn.setAttribute('aria-pressed', 'false');
+        }
+      });
+    }
+  });
+
   function countUpOnce(el) {
     var target = parseInt(el.getAttribute('data-count-to'), 10);
     if (!target || el.dataset.counted === '1') return;
     el.dataset.counted = '1';
     var start = null;
-    var duration = 850;
+    var duration = 420;
     el.textContent = '0';
 
     function step(ts) {
@@ -126,37 +145,55 @@
     window.requestAnimationFrame(step);
   }
 
+  /* One IntersectionObserver: adds class "in", manages temporary will-change, plays/pauses videos */
   if (reduceMotion || typeof IntersectionObserver === 'undefined') {
-    revealNodes.forEach(function (node) {
-      node.classList.add('is-visible');
+    scenes.forEach(function (scene) {
+      scene.classList.add('in');
     });
   } else {
     root.classList.add('js-ready');
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
           var target = entry.target;
-          target.classList.add('is-visible');
-          var counter = target.querySelector('[data-count-to]');
-          if (counter) countUpOnce(counter);
-          observer.unobserve(target);
+          var videos = target.querySelectorAll('video');
+
+          if (entry.isIntersecting) {
+            if (!target.classList.contains('in')) {
+              target.classList.add('is-animating');
+              target.classList.add('in');
+              var counter = target.querySelector('[data-count-to]');
+              if (counter) countUpOnce(counter);
+              window.setTimeout(function () {
+                target.classList.remove('is-animating');
+              }, 650);
+            }
+            videos.forEach(function (v) {
+              v.play().catch(function () {});
+            });
+            if (!videos.length) {
+              observer.unobserve(target);
+            }
+          } else {
+            videos.forEach(function (v) {
+              v.pause();
+            });
+          }
         });
       },
-      { threshold: 0.22 }
+      { rootMargin: '0px 0px -15% 0px', threshold: 0.2 }
     );
 
-    revealNodes.forEach(function (node) {
-      observer.observe(node);
+    scenes.forEach(function (scene) {
+      observer.observe(scene);
     });
   }
 
-  /* Scroll progress fallback (--p from 0 to 1) when CSS scroll-driven animations are unavailable */
+  /* Scroll fallback for hero and scene-03 only when CSS scroll-driven animations are unsupported */
   var supportsScrollDriven =
     typeof CSS !== 'undefined' &&
     typeof CSS.supports === 'function' &&
-    CSS.supports('animation-timeline: view()') &&
-    CSS.supports('view-timeline-name: --test');
+    CSS.supports('animation-timeline: view()');
 
   if (reduceMotion || supportsScrollDriven) {
     return;
@@ -195,23 +232,29 @@
   }
 
   var rafPending = false;
+  var scrollStopTimer = null;
 
   function applyScroll() {
     rafPending = false;
     var y = window.scrollY || window.pageYOffset || 0;
 
     if (heroSection) {
-      var hp = clamp01(y / metrics.heroDistance);
-      heroSection.style.setProperty('--p', hp.toFixed(4));
+      heroSection.style.setProperty('--p', clamp01(y / metrics.heroDistance).toFixed(4));
     }
-
     if (scene03Section && scene03Track) {
-      var sp = clamp01((y - metrics.scene03Top) / metrics.scene03Distance);
-      scene03Section.style.setProperty('--p', sp.toFixed(4));
+      scene03Section.style.setProperty('--p', clamp01((y - metrics.scene03Top) / metrics.scene03Distance).toFixed(4));
     }
   }
 
   function onScroll() {
+    if (!root.classList.contains('is-scrolling')) {
+      root.classList.add('is-scrolling');
+    }
+    if (scrollStopTimer) window.clearTimeout(scrollStopTimer);
+    scrollStopTimer = window.setTimeout(function () {
+      root.classList.remove('is-scrolling');
+    }, 150);
+
     if (!rafPending) {
       rafPending = true;
       window.requestAnimationFrame(applyScroll);
