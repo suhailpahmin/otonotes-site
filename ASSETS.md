@@ -22,50 +22,50 @@ All simulator captures should be exported at a `1206 x 2622` aspect ratio and re
 | `assets/img/screens/listen-accurate-tamil-1170.webp` | `1170 x 2544` | WebP | Scene 03 (alternate Tamil capture) | placeholder |
 | `assets/img/screens/listen-accurate-tamil-780.avif` | `780 x 1696` | AVIF | Scene 03 (alternate Tamil capture) | placeholder |
 | `assets/img/screens/listen-accurate-tamil-1170.avif` | `1170 x 2544` | AVIF | Scene 03 (alternate Tamil capture) | placeholder |
-| `assets/img/screens/summary-presets-780.webp` | `780 x 1696` | WebP | Scene 04 (alternate presets capture) | placeholder |
-| `assets/img/screens/summary-presets-1170.webp` | `1170 x 2544` | WebP | Scene 04 (alternate presets capture) | placeholder |
-| `assets/img/screens/summary-presets-780.avif` | `780 x 1696` | AVIF | Scene 04 (alternate presets capture) | placeholder |
-| `assets/img/screens/summary-presets-1170.avif` | `1170 x 2544` | AVIF | Scene 04 (alternate presets capture) | placeholder |
-| `assets/img/screens/summary-minutes-780.webp` | `780 x 1696` | WebP | Scene 04 | placeholder |
-| `assets/img/screens/summary-minutes-1170.webp` | `1170 x 2544` | WebP | Scene 04 | placeholder |
-| `assets/img/screens/summary-minutes-780.avif` | `780 x 1696` | AVIF | Scene 04 | placeholder |
-| `assets/img/screens/summary-minutes-1170.avif` | `1170 x 2544` | AVIF | Scene 04 | placeholder |
-| `assets/img/screens/template-custom-780.webp` | `780 x 1696` | WebP | Scene 04 (alternate custom template capture) | placeholder |
-| `assets/img/screens/template-custom-1170.webp` | `1170 x 2544` | WebP | Scene 04 (alternate custom template capture) | placeholder |
-| `assets/img/screens/template-custom-780.avif` | `780 x 1696` | AVIF | Scene 04 (alternate custom template capture) | placeholder |
-| `assets/img/screens/template-custom-1170.avif` | `1170 x 2544` | AVIF | Scene 04 (alternate custom template capture) | placeholder |
-| `assets/img/screens/ask-oto-answer-780.webp` | `780 x 1696` | WebP | Scene 05 | placeholder |
-| `assets/img/screens/ask-oto-answer-1170.webp` | `1170 x 2544` | WebP | Scene 05 | placeholder |
-| `assets/img/screens/ask-oto-answer-780.avif` | `780 x 1696` | AVIF | Scene 05 | placeholder |
-| `assets/img/screens/ask-oto-answer-1170.avif` | `1170 x 2544` | AVIF | Scene 05 | placeholder |
-| `assets/img/screens/otto-room-host-780.webp` | `780 x 1696` | WebP | Scene 06 | placeholder |
-| `assets/img/screens/otto-room-host-1170.webp` | `1170 x 2544` | WebP | Scene 06 | placeholder |
-| `assets/img/screens/otto-room-host-780.avif` | `780 x 1696` | AVIF | Scene 06 | placeholder |
-| `assets/img/screens/otto-room-host-1170.avif` | `1170 x 2544` | AVIF | Scene 06 | placeholder |
-| `assets/img/screens/otto-room-join-a-780.webp` | `780 x 1696` | WebP | Scene 06 | placeholder |
-| `assets/img/screens/otto-room-join-a-1170.webp` | `1170 x 2544` | WebP | Scene 06 | placeholder |
-| `assets/img/screens/otto-room-join-a-780.avif` | `780 x 1696` | AVIF | Scene 06 | placeholder |
-| `assets/img/screens/otto-room-join-a-1170.avif` | `1170 x 2544` | AVIF | Scene 06 | placeholder |
+| `assets/img/screens/summary-presets-780.webp` | `780 x 1696` | WebP | Scene 04 (alternate presets capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/summary-presets-1170.webp` | `1170 x 2544` | WebP | Scene 04 (alternate presets capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/summary-presets-780.avif` | `780 x 1696` | AVIF | Scene 04 (alternate presets capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/summary-presets-1170.avif` | `1170 x 2544` | AVIF | Scene 04 (alternate presets capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/summary-minutes-780.webp` | `780 x 1696` | WebP | Scene 04 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/summary-minutes-1170.webp` | `1170 x 2544` | WebP | Scene 04 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/summary-minutes-780.avif` | `780 x 1696` | AVIF | Scene 04 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/summary-minutes-1170.avif` | `1170 x 2544` | AVIF | Scene 04 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/template-custom-780.webp` | `780 x 1696` | WebP | Scene 04 (alternate custom template capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/template-custom-1170.webp` | `1170 x 2544` | WebP | Scene 04 (alternate custom template capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/template-custom-780.avif` | `780 x 1696` | AVIF | Scene 04 (alternate custom template capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/template-custom-1170.avif` | `1170 x 2544` | AVIF | Scene 04 (alternate custom template capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/ask-oto-answer-780.webp` | `780 x 1696` | WebP | Scene 05 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/ask-oto-answer-1170.webp` | `1170 x 2544` | WebP | Scene 05 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/ask-oto-answer-780.avif` | `780 x 1696` | AVIF | Scene 05 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/ask-oto-answer-1170.avif` | `1170 x 2544` | AVIF | Scene 05 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/otto-room-host-780.webp` | `780 x 1696` | WebP | Scene 06 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/otto-room-host-1170.webp` | `1170 x 2544` | WebP | Scene 06 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/otto-room-host-780.avif` | `780 x 1696` | AVIF | Scene 06 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/otto-room-host-1170.avif` | `1170 x 2544` | AVIF | Scene 06 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/otto-room-join-a-780.webp` | `780 x 1696` | WebP | Scene 06 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/otto-room-join-a-1170.webp` | `1170 x 2544` | WebP | Scene 06 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/otto-room-join-a-780.avif` | `780 x 1696` | AVIF | Scene 06 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/otto-room-join-a-1170.avif` | `1170 x 2544` | AVIF | Scene 06 | real capture (release/1.0 8829c65) |
 | `assets/img/screens/otto-room-join-b-780.webp` | `780 x 1696` | WebP | Scene 06 | placeholder |
 | `assets/img/screens/otto-room-join-b-1170.webp` | `1170 x 2544` | WebP | Scene 06 | placeholder |
 | `assets/img/screens/otto-room-join-b-780.avif` | `780 x 1696` | AVIF | Scene 06 | placeholder |
 | `assets/img/screens/otto-room-join-b-1170.avif` | `1170 x 2544` | AVIF | Scene 06 | placeholder |
-| `assets/img/screens/lock-live-activity-780.webp` | `780 x 1696` | WebP | Scene 07 | placeholder |
-| `assets/img/screens/lock-live-activity-1170.webp` | `1170 x 2544` | WebP | Scene 07 | placeholder |
-| `assets/img/screens/lock-live-activity-780.avif` | `780 x 1696` | AVIF | Scene 07 | placeholder |
-| `assets/img/screens/lock-live-activity-1170.avif` | `1170 x 2544` | AVIF | Scene 07 | placeholder |
-| `assets/img/screens/settings-icloud-sync-780.webp` | `780 x 1696` | WebP | Scene 08 | placeholder |
-| `assets/img/screens/settings-icloud-sync-1170.webp` | `1170 x 2544` | WebP | Scene 08 | placeholder |
-| `assets/img/screens/settings-icloud-sync-780.avif` | `780 x 1696` | AVIF | Scene 08 | placeholder |
-| `assets/img/screens/settings-icloud-sync-1170.avif` | `1170 x 2544` | AVIF | Scene 08 | placeholder |
-| `assets/img/screens/accurate-consent-sheet-780.webp` | `780 x 1696` | WebP | Scene 09 | placeholder |
-| `assets/img/screens/accurate-consent-sheet-1170.webp` | `1170 x 2544` | WebP | Scene 09 | placeholder |
-| `assets/img/screens/accurate-consent-sheet-780.avif` | `780 x 1696` | AVIF | Scene 09 | placeholder |
-| `assets/img/screens/accurate-consent-sheet-1170.avif` | `1170 x 2544` | AVIF | Scene 09 | placeholder |
-| `assets/img/screens/settings-privacy-row-780.webp` | `780 x 1696` | WebP | Scene 09 (alternate privacy row capture) | placeholder |
-| `assets/img/screens/settings-privacy-row-1170.webp` | `1170 x 2544` | WebP | Scene 09 (alternate privacy row capture) | placeholder |
-| `assets/img/screens/settings-privacy-row-780.avif` | `780 x 1696` | AVIF | Scene 09 (alternate privacy row capture) | placeholder |
-| `assets/img/screens/settings-privacy-row-1170.avif` | `1170 x 2544` | AVIF | Scene 09 (alternate privacy row capture) | placeholder |
+| `assets/img/screens/lock-live-activity-780.webp` | `780 x 1696` | WebP | Scene 07 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/lock-live-activity-1170.webp` | `1170 x 2544` | WebP | Scene 07 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/lock-live-activity-780.avif` | `780 x 1696` | AVIF | Scene 07 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/lock-live-activity-1170.avif` | `1170 x 2544` | AVIF | Scene 07 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/settings-icloud-sync-780.webp` | `780 x 1696` | WebP | Scene 08 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/settings-icloud-sync-1170.webp` | `1170 x 2544` | WebP | Scene 08 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/settings-icloud-sync-780.avif` | `780 x 1696` | AVIF | Scene 08 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/settings-icloud-sync-1170.avif` | `1170 x 2544` | AVIF | Scene 08 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/accurate-consent-sheet-780.webp` | `780 x 1696` | WebP | Scene 09 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/accurate-consent-sheet-1170.webp` | `1170 x 2544` | WebP | Scene 09 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/accurate-consent-sheet-780.avif` | `780 x 1696` | AVIF | Scene 09 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/accurate-consent-sheet-1170.avif` | `1170 x 2544` | AVIF | Scene 09 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/settings-privacy-row-780.webp` | `780 x 1696` | WebP | Scene 09 (alternate privacy row capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/settings-privacy-row-1170.webp` | `1170 x 2544` | WebP | Scene 09 (alternate privacy row capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/settings-privacy-row-780.avif` | `780 x 1696` | AVIF | Scene 09 (alternate privacy row capture) | real capture (release/1.0 8829c65) |
+| `assets/img/screens/settings-privacy-row-1170.avif` | `1170 x 2544` | AVIF | Scene 09 (alternate privacy row capture) | real capture (release/1.0 8829c65) |
 | `assets/img/screens/subtitles-translated-780.webp` | `780 x 1696` | WebP | Optional extra scene (not referenced) | placeholder |
 | `assets/img/screens/subtitles-translated-1170.webp` | `1170 x 2544` | WebP | Optional extra scene (not referenced) | placeholder |
 | `assets/img/screens/subtitles-translated-780.avif` | `780 x 1696` | AVIF | Optional extra scene (not referenced) | placeholder |
@@ -81,7 +81,7 @@ All simulator captures should be exported at a `1206 x 2622` aspect ratio and re
 | `assets/video/loop-otto-room-join.webm` | `780 x 1696` | WebM | Scene 06 | placeholder (supply file) |
 | `assets/img/app-icon-512.png` | `512 x 512` | PNG | Scene 11 | placeholder |
 | `assets/img/app-icon-1024.png` | `1024 x 1024` | PNG | Scene 11 | placeholder |
-| `assets/img/waveform.svg` | `360 x 360` | SVG | Hero | placeholder (replace with traced icon waveform from studio) |
+| `assets/img/waveform.svg` | `360 x 360` | SVG | Hero | traced from Otonotes.icon (voices + meeting layers) |
 | `assets/fonts/fraunces-italic-latin.woff2` | N/A | WOFF2 | Hero accent word | final |
 | `logo.svg` | `1024 x 1024` | SVG | Top nav, favicon | final |
 
