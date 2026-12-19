@@ -77,7 +77,7 @@
         </div>
 
         <div class="hero-visual">
-          <div class="phone-bezel hero-phone" data-placeholder="listen-private-live">
+          <div class="phone-bezel hero-phone">
             <div class="phone-screen capture-box">
               <picture class="screen-picture">
                 <source type="image/avif" srcset="assets/img/screens/listen-private-live-780.avif 780w, assets/img/screens/listen-private-live-1170.avif 1170w" sizes="(max-width: 900px) 68vw, 268px">
@@ -114,7 +114,7 @@
             <svg class="glyph-wifi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/></svg>
             <svg class="glyph-plane" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
           </div>
-          <div class="phone-bezel" data-placeholder="listen-private-live">
+          <div class="phone-bezel">
             <div class="phone-screen capture-box">
               <div class="capture-frame">
                 <picture class="screen-picture">
@@ -156,13 +156,13 @@
         </div>
       </div>
       <div class="scene-visual">
-        <div class="phone-bezel" data-placeholder="listen-accurate-speakers">
+        <div class="phone-bezel">
           <div class="phone-screen capture-box crossfade-screen">
             <div class="capture-layer capture-from" aria-hidden="true">
               <picture class="screen-picture">
                 <source type="image/avif" srcset="assets/img/screens/listen-private-live-780.avif 780w, assets/img/screens/listen-private-live-1170.avif 1170w" sizes="(max-width: 900px) 68vw, 268px">
                 <source type="image/webp" srcset="assets/img/screens/listen-private-live-780.webp 780w, assets/img/screens/listen-private-live-1170.webp 1170w" sizes="(max-width: 900px) 68vw, 268px">
-                <img class="screen-img" src="assets/img/screens/listen-private-live-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="">
+                <img class="screen-img" src="assets/img/screens/listen-private-live-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Otonotes Listen screen with live captions in Private mode">
               </picture>
             </div>
             <div class="capture-layer capture-to">
@@ -222,15 +222,13 @@
             <p class="scene-footnote"><span data-en>Mixed-language meetings, including Tamil, work best in Accurate mode.</span><span data-ms>Mesyuarat berbilang bahasa, termasuk Tamil, paling sesuai dalam Mod Accurate.</span></p>
           </div>
           <div class="scene-03-phone-wrap">
-            <div class="phone-bezel scene-03-phone" data-placeholder="listen-accurate-speakers">
+            <div class="phone-bezel scene-03-phone">
               <div class="phone-screen capture-box">
-                <div class="video-box">
-                  <video muted playsinline loop preload="none" width="780" height="1696" poster="assets/video/loop-live-captions-poster.webp" aria-label="Live captions appearing in real time in Accurate mode" data-label-en="Live captions appearing in real time in Accurate mode" data-label-ms="Sari kata langsung muncul secara masa nyata dalam Mod Accurate">
-                    <source src="assets/video/loop-live-captions.webm" type="video/webm">
-                    <source src="assets/video/loop-live-captions.mp4" type="video/mp4">
-                  </video>
-                  <button type="button" class="video-play-btn" aria-pressed="false"><span data-en>Play</span><span data-ms>Main</span></button>
-                </div>
+                <picture class="screen-picture">
+                  <source type="image/avif" srcset="assets/img/screens/listen-accurate-speakers-780.avif 780w, assets/img/screens/listen-accurate-speakers-1170.avif 1170w" sizes="(max-width: 900px) 68vw, 268px">
+                  <source type="image/webp" srcset="assets/img/screens/listen-accurate-speakers-780.webp 780w, assets/img/screens/listen-accurate-speakers-1170.webp 1170w" sizes="(max-width: 900px) 68vw, 268px">
+                  <img class="screen-img" src="assets/img/screens/listen-accurate-speakers-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Otonotes Listen screen with live captions and speaker labels in Accurate mode" data-alt-en="Otonotes Listen screen with live captions and speaker labels in Accurate mode" data-alt-ms="Skrin Dengar Otonotes dengan sari kata langsung dan label penutur dalam Mod Accurate">
+                </picture>
               </div>
             </div>
           </div>
@@ -258,7 +256,7 @@
         </ul>
       </div>
       <div class="scene-visual">
-        <div class="phone-bezel" data-placeholder="summary-minutes">
+        <div class="phone-bezel">
           <div class="phone-screen capture-box">
             <div class="capture-frame summary-frame">
               <div class="media-stack">
@@ -267,13 +265,6 @@
                   <source type="image/webp" srcset="assets/img/screens/summary-minutes-780.webp 780w, assets/img/screens/summary-minutes-1170.webp 1170w" sizes="(max-width: 900px) 68vw, 268px">
                   <img class="screen-img" src="assets/img/screens/summary-minutes-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Otonotes summary screen showing structured meeting minutes on iPhone" data-alt-en="Otonotes summary screen showing structured meeting minutes on iPhone" data-alt-ms="Skrin ringkasan Otonotes yang memaparkan minit mesyuarat tersusun di iPhone">
                 </picture>
-                <div class="video-box media-video-layer">
-                  <video muted playsinline loop preload="none" width="780" height="1696" poster="assets/video/loop-summary-build-poster.webp" aria-label="Meeting minutes building on iPhone after a recording ends" data-label-en="Meeting minutes building on iPhone after a recording ends" data-label-ms="Minit mesyuarat dibina di iPhone selepas rakaman tamat">
-                    <source src="assets/video/loop-summary-build.webm" type="video/webm">
-                    <source src="assets/video/loop-summary-build.mp4" type="video/mp4">
-                  </video>
-                  <button type="button" class="video-play-btn" aria-pressed="false"><span data-en>Play</span><span data-ms>Main</span></button>
-                </div>
               </div>
               <div class="capture-overlay minutes-blocks" aria-hidden="true">
                 <div class="minutes-block block-1"><span class="block-bar short"></span><span class="block-bar full"></span></div>
@@ -296,7 +287,7 @@
         <p class="scene-support"><span data-en>Ask a question about your saved notes and Oto answers from them, privately on your iPhone.</span><span data-ms>Tanya soalan tentang nota tersimpan anda dan Oto menjawab daripadanya, secara peribadi di iPhone anda.</span></p>
       </div>
       <div class="scene-visual">
-        <div class="phone-bezel" data-placeholder="ask-oto-answer">
+        <div class="phone-bezel">
           <div class="phone-screen capture-box">
             <div class="capture-frame ask-frame">
               <picture class="screen-picture">
@@ -328,7 +319,7 @@
         <div class="room-stage">
           <span class="coral-ring" aria-hidden="true"></span>
           <div class="room-row">
-            <div class="phone-tile tile-left" data-placeholder="otto-room-join-a">
+            <div class="phone-tile tile-left">
               <div class="tile-screen capture-box">
                 <picture class="screen-picture">
                   <source type="image/avif" srcset="assets/img/screens/otto-room-join-a-780.avif 780w, assets/img/screens/otto-room-join-a-1170.avif 1170w" sizes="(max-width: 900px) 30vw, 150px">
@@ -337,7 +328,7 @@
                 </picture>
               </div>
             </div>
-            <div class="phone-tile tile-center" data-placeholder="otto-room-host">
+            <div class="phone-tile tile-center">
               <div class="tile-screen capture-box">
                 <div class="media-stack">
                   <picture class="screen-picture">
@@ -345,23 +336,7 @@
                     <source type="image/webp" srcset="assets/img/screens/otto-room-host-780.webp 780w, assets/img/screens/otto-room-host-1170.webp 1170w" sizes="(max-width: 900px) 30vw, 150px">
                     <img class="screen-img" src="assets/img/screens/otto-room-host-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Otto Room host iPhone screen showing live captions from nearby microphones" data-alt-en="Otto Room host iPhone screen showing live captions from nearby microphones" data-alt-ms="Skrin iPhone hos Otto Room yang memaparkan sari kata langsung daripada mikrofon berdekatan">
                   </picture>
-                  <div class="video-box media-video-layer">
-                    <video muted playsinline loop preload="none" width="780" height="1696" poster="assets/video/loop-otto-room-join-poster.webp" aria-label="Nearby iPhones joining an Otto Room session over Wi-Fi and Bluetooth" data-label-en="Nearby iPhones joining an Otto Room session over Wi-Fi and Bluetooth" data-label-ms="iPhone berdekatan menyertai sesi Otto Room melalui Wi-Fi dan Bluetooth">
-                      <source src="assets/video/loop-otto-room-join.webm" type="video/webm">
-                      <source src="assets/video/loop-otto-room-join.mp4" type="video/mp4">
-                    </video>
-                    <button type="button" class="video-play-btn" aria-pressed="false"><span data-en>Play</span><span data-ms>Main</span></button>
-                  </div>
                 </div>
-              </div>
-            </div>
-            <div class="phone-tile tile-right" data-placeholder="otto-room-join-b">
-              <div class="tile-screen capture-box">
-                <picture class="screen-picture">
-                  <source type="image/avif" srcset="assets/img/screens/otto-room-join-b-780.avif 780w, assets/img/screens/otto-room-join-b-1170.avif 1170w" sizes="(max-width: 900px) 30vw, 150px">
-                  <source type="image/webp" srcset="assets/img/screens/otto-room-join-b-780.webp 780w, assets/img/screens/otto-room-join-b-1170.webp 1170w" sizes="(max-width: 900px) 30vw, 150px">
-                  <img class="screen-img" src="assets/img/screens/otto-room-join-b-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Otto Room second participant iPhone screen sharing live captions" data-alt-en="Otto Room second participant iPhone screen sharing live captions" data-alt-ms="Skrin iPhone peserta kedua Otto Room yang berkongsi sari kata langsung">
-                </picture>
               </div>
             </div>
           </div>
@@ -379,7 +354,7 @@
         <p class="scene-support"><span data-en>Start from the Action Button, Control Center or Lock Screen. A Live Activity shows your recording.</span><span data-ms>Mula dari Butang Tindakan, Pusat Kawalan atau Skrin Kunci. Live Activity menunjukkan rakaman anda.</span></p>
       </div>
       <div class="scene-visual">
-        <div class="phone-bezel bezel-with-button" data-placeholder="lock-live-activity">
+        <div class="phone-bezel bezel-with-button">
           <span class="bezel-action-btn" aria-hidden="true"></span>
           <div class="phone-screen capture-box">
             <div class="capture-frame">
@@ -410,7 +385,7 @@
             <svg class="sync-arc-svg" viewBox="0 0 120 72" width="120" height="72" fill="none"><path d="M8 58 Q60 4 112 58" stroke="#2E2A45" stroke-width="1.5" stroke-dasharray="4 4"/></svg>
             <span class="sync-note note-1"></span><span class="sync-note note-2"></span><span class="sync-note note-3"></span>
           </div>
-          <div class="phone-outline sync-right" data-placeholder="settings-icloud-sync">
+          <div class="phone-outline sync-right">
             <div class="outline-screen capture-box">
               <div class="capture-frame">
                 <picture class="screen-picture">
@@ -441,7 +416,7 @@
         </ul>
       </div>
       <div class="scene-visual">
-        <div class="phone-bezel" data-placeholder="accurate-consent-sheet">
+        <div class="phone-bezel">
           <div class="phone-screen capture-box">
             <div class="capture-frame">
               <picture class="screen-picture">
@@ -462,7 +437,7 @@
       <div class="scene-copy">
         <p class="scene-num">10</p>
         <h2 id="scene-10-heading"><span data-en>Start free. Go Pro for more Accurate time.</span><span data-ms>Mula percuma. Pilih Pro untuk lebih masa Accurate.</span></h2>
-        <p class="scene-support"><span data-en>Private mode is free and unlimited on your iPhone. Pro adds <span data-gate="pro-hours">6 Accurate hours a month</span>, live translated subtitles and Otto Room hosting.</span><span data-ms>Mod Peribadi percuma dan tanpa had di iPhone anda. Pro menambah <span data-gate="pro-hours">6 jam Accurate sebulan</span>, sari kata terjemahan langsung dan hos Otto Room.</span></p>
+        <p class="scene-support"><span data-en>Private mode is free and unlimited on your iPhone. Pro adds <span data-gate="pro-hours">6 Accurate hours a month</span> and Otto Room hosting.</span><span data-ms>Mod Peribadi percuma dan tanpa had di iPhone anda. Pro menambah <span data-gate="pro-hours">6 jam Accurate sebulan</span> dan hos Otto Room.</span></p>
         <p class="small-print"><span data-en>Prices are shown in the app and on the App Store in your local currency.</span><span data-ms>Harga dipaparkan dalam aplikasi dan di App Store dalam mata wang tempatan anda.</span></p>
       </div>
       <div class="scene-visual">
@@ -480,7 +455,6 @@
             <h3>Pro</h3>
             <ul>
               <li data-gate="pro-hours"><span data-en><span data-gate="pro-hours">6 Accurate hours a month</span></span><span data-ms><span data-gate="pro-hours">6 jam Accurate sebulan</span></span></li>
-              <li><span data-en>Live translated subtitles</span><span data-ms>Sari kata terjemahan langsung</span></li>
               <li><span data-en>Otto Room hosting</span><span data-ms>Hos Otto Room</span></li>
               <li><span data-en>63 languages in Accurate mode</span><span data-ms>63 bahasa dalam Mod Accurate</span></li>
             </ul>
@@ -494,7 +468,7 @@
   <section class="story-scene scene-close" id="scene-11" data-reveal aria-labelledby="scene-11-heading">
     <div class="wrap close-inner">
       <p class="scene-num">11</p>
-      <div class="app-icon-slot capture-box" data-placeholder="app-icon">
+      <div class="app-icon-slot capture-box">
         <img class="app-icon-img icon-wave" src="assets/img/app-icon-512.png" srcset="assets/img/app-icon-512.png 1x, assets/img/app-icon-1024.png 2x" width="108" height="108" loading="lazy" decoding="async" alt="Otonotes app icon for iPhone" data-alt-en="Otonotes app icon for iPhone" data-alt-ms="Ikon aplikasi Otonotes untuk iPhone">
       </div>
       <h2 id="scene-11-heading"><span data-en>Join early Ottos.</span><span data-ms>Sertai Ottos awal.</span></h2>
