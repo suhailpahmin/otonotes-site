@@ -77,7 +77,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 /* Media boxes (<picture> and <video> ready, zero CLS) */
 .capture-box, .video-box { background-color: #191727; }
 .screen-picture, .screen-img, .video-box, .video-box video { display: block; width: 100%; height: 100%; }
-.screen-img, .video-box video { object-fit: cover; }
+.screen-img { object-fit: contain; }
+.video-box video { object-fit: cover; }
 .video-box { position: relative; }
 .media-stack { position: relative; display: grid; width: 100%; height: 100%; }
 .media-stack > * { grid-area: 1 / 1; }
@@ -85,12 +86,21 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .video-play-btn { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--border); background: rgba(15, 14, 25, 0.92); color: var(--text); font: 700 13px/1 var(--font-sans); cursor: pointer; z-index: 3; }
 
 /* CSS phone bezel + screen media */
-.phone-bezel { width: min(268px, 31svh, 74vw); aspect-ratio: 780 / 1696; padding: 10px; border-radius: 44px; background: linear-gradient(160deg, var(--surface-2) 0%, #141222 100%); border: 1.5px solid var(--border); box-shadow: 0 34px 80px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(244, 239, 230, 0.1); position: relative; }
-.phone-screen { width: 100%; height: 100%; border-radius: 34px; background: #191727; border: 1px solid rgba(46, 42, 69, 0.85); display: grid; position: relative; overflow: hidden; }
-.capture-frame { position: relative; width: 100%; height: 100%; display: grid; transition: opacity 380ms var(--ease-out), transform 380ms var(--ease-out); }
+.phone-bezel { width: min(268px, 31svh, 74vw); padding: 10px; border-radius: 44px; background: linear-gradient(160deg, var(--surface-2) 0%, #141222 100%); border: 1.5px solid var(--border); box-shadow: 0 34px 80px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(244, 239, 230, 0.1); position: relative; }
+/* Size the aperture, not the padded bezel, to match the source capture. */
+.phone-screen, .tile-screen, .outline-screen {
+  aspect-ratio: 780 / 1696;
+  border: 1px solid rgba(46, 42, 69, 0.85);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  overflow: hidden;
+}
+.phone-screen { border-radius: 34px; position: relative; }
+.capture-frame, .media-stack { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.capture-frame { position: relative; width: 100%; height: 100%; display: grid; transition: opacity 380ms var(--ease-out); }
 .capture-frame > * { grid-area: 1 / 1; }
 .capture-overlay { align-self: end; z-index: 2; padding: 14px; }
-html.js-ready [data-reveal]:not(.in) .capture-frame { opacity: 0; transform: translateY(24px); }
+html.js-ready [data-reveal]:not(.in) .capture-frame { opacity: 0; }
 
 /* Temporary will-change ONLY while animating or scrolling */
 .is-animating .capture-frame, .is-animating .capture-layer, .is-animating .glyph-wifi, .is-animating .glyph-plane, .is-animating .mini-pill, .is-animating .toggle-fill, .is-animating .toggle-thumb, .is-animating .minutes-block, .is-animating .ask-a, .is-animating .coral-ring, .is-animating .phone-tile, .is-animating .bezel-action-btn, .is-animating .icon-wave, .is-scrolling .hero-phone, .is-scrolling .wf-bar, .is-scrolling .wf-rect-caption, .is-scrolling .panel-progress, .is-scrolling .caption-bubble, .is-scrolling .minutes-card { will-change: transform, opacity; }
@@ -171,10 +181,10 @@ html.js-ready #scene-02:not(.in) .toggle-thumb { transform: translateX(0); }
 .count-label { font-size: 14px; color: var(--text-secondary); }
 .crossfade-screen { position: relative; }
 .capture-layer { grid-area: 1 / 1; width: 100%; height: 100%; transition: opacity 380ms var(--ease-out), transform 380ms var(--ease-out); }
-.capture-from { opacity: 0; transform: translateY(-12px); }
-.capture-to { opacity: 1; transform: translateY(0); }
-html.js-ready #scene-02:not(.in) .capture-from { opacity: 1; transform: translateY(0); }
-html.js-ready #scene-02:not(.in) .capture-to { opacity: 0; transform: translateY(24px); }
+.capture-from { opacity: 0; }
+.capture-to { opacity: 1; }
+html.js-ready #scene-02:not(.in) .capture-from { opacity: 1; }
+html.js-ready #scene-02:not(.in) .capture-to { opacity: 0; }
 
 /* 03 Scroll the meeting */
 .scene-03 { --p: 0; position: relative; padding-top: 108px; border-top: 1px solid var(--border); background: var(--bg); }
@@ -236,9 +246,9 @@ html.js-ready #scene-05:not(.in) .ask-a { opacity: 0; transform: translateY(16px
 .coral-ring { grid-area: 1 / 1; width: 220px; height: 220px; border-radius: 50%; border: 1.5px solid rgba(224, 72, 78, 0.55); box-shadow: 0 0 40px rgba(224, 72, 78, 0.16); opacity: 0.72; transform: scale(1.18); transition: transform 450ms var(--ease-out) 120ms, opacity 450ms var(--ease-out) 120ms; }
 html.js-ready #scene-06:not(.in) .coral-ring { opacity: 0; transform: scale(0.5); }
 .room-row { grid-area: 1 / 1; z-index: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 320px; align-items: center; }
-.phone-tile { aspect-ratio: 780 / 1696; padding: 7px; border-radius: 26px; background: linear-gradient(160deg, var(--surface-2) 0%, #141222 100%); border: 1.5px solid var(--border); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48); transition: transform 420ms var(--ease-out), opacity 420ms var(--ease-out); }
+.phone-tile { padding: 7px; border-radius: 26px; background: linear-gradient(160deg, var(--surface-2) 0%, #141222 100%); border: 1.5px solid var(--border); box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48); transition: transform 420ms var(--ease-out), opacity 420ms var(--ease-out); }
 .tile-center { border-color: rgba(244, 239, 230, 0.24); }
-.tile-screen { width: 100%; height: 100%; border-radius: 19px; border: 1px solid rgba(46, 42, 69, 0.85); display: grid; overflow: hidden; }
+.tile-screen { border-radius: 19px; }
 html.js-ready #scene-06:not(.in) .tile-left { opacity: 0; transform: translate(-36px, 14px); }
 html.js-ready #scene-06:not(.in) .tile-center { opacity: 0; transform: translateY(-28px); }
 
@@ -250,8 +260,8 @@ html.js-ready #scene-06:not(.in) .tile-center { opacity: 0; transform: translate
 
 /* 08 iCloud sync */
 .sync-stage { display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); align-items: center; width: 100%; max-width: 470px; }
-.phone-outline { aspect-ratio: 780 / 1696; padding: 8px; border-radius: 30px; background: var(--surface-1); border: 1.5px solid var(--border); box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45); }
-.outline-screen { width: 100%; height: 100%; border-radius: 22px; border: 1px solid rgba(46, 42, 69, 0.85); display: grid; place-items: center; overflow: hidden; }
+.phone-outline { padding: 8px; border-radius: 30px; background: var(--surface-1); border: 1.5px solid var(--border); box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45); }
+.outline-screen { border-radius: 22px; place-items: center; }
 .audio-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--radius-pill); background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; font-weight: 700; }
 .sync-bridge { position: relative; height: 76px; display: grid; place-items: center; }
 .sync-arc-svg { width: 100%; height: auto; overflow: visible; }
@@ -364,10 +374,8 @@ html.js-scroll-fallback .minutes-card { --mc: clamp(0, (var(--p) - 0.8) / 0.14, 
   .phone-bezel { width: min(244px, 68vw); border-radius: 38px; padding: 9px; }
   .phone-screen { border-radius: 30px; }
   .scene-03 { padding-top: 72px; }
-  .scene-03-track { height: 240vh; }
-  .scene-03-sticky { padding: 68px 0 18px; }
   .scene-03-stage { gap: 16px; }
-  .scene-03-phone { width: min(170px, 44vw); aspect-ratio: 780 / 1696; border-radius: 28px; padding: 7px; }
+  .scene-03-phone { width: min(170px, 44vw); border-radius: 28px; padding: 7px; }
   .scene-03-phone .phone-screen { border-radius: 21px; }
 }
 
@@ -395,6 +403,17 @@ html.js-scroll-fallback .minutes-card { --mc: clamp(0, (var(--p) - 0.8) / 0.14, 
   .nav-actions { gap: 6px; }
 }
 
+/* The stacked meeting demo is taller than a phone viewport. Let it scroll
+   naturally, using the same static sequence as the reduced-motion view. */
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .scene-03-track { height: auto !important; }
+  .scene-03-sticky { position: static !important; min-height: auto !important; padding: 28px 0 84px !important; }
+  .panel-track { display: none; }
+  .meeting-body { min-height: auto; gap: 18px; }
+  .bubble-list, .minutes-card { grid-area: auto; }
+  .caption-bubble, .minutes-card { animation: none !important; transform: none !important; opacity: 1 !important; }
+}
+
 /* Reduced motion: final states, 150 ms opacity crossfades only, paused videos with play button */
 @media (prefers-reduced-motion: reduce) {
   * { will-change: auto !important; }
@@ -408,11 +427,6 @@ html.js-scroll-fallback .minutes-card { --mc: clamp(0, (var(--p) - 0.8) / 0.14, 
   .toggle-thumb { transform: translateX(20px) !important; }
   .ask-q { clip-path: none !important; }
   .tick-path { stroke-dashoffset: 0 !important; }
-  .scene-03-track { height: auto !important; }
-  .scene-03-sticky { position: static !important; min-height: auto !important; padding: 28px 0 84px !important; }
-  .panel-track { display: none; }
-  .meeting-body { min-height: auto; gap: 18px; }
-  .bubble-list, .minutes-card { grid-area: auto; }
   .sync-note.note-1 { opacity: 1 !important; left: 50%; top: 8px; bottom: auto; transform: translateX(-50%) !important; }
   .video-play-btn { display: inline-flex; }
 }
