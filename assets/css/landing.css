@@ -138,13 +138,7 @@ section[id], #privacy, #download { scroll-margin-top: 84px; }
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 12px rgba(240, 90, 96, 0.85);
   flex: 0 0 auto;
-  animation: rec-pulse 2s ease-in-out infinite;
-}
-@keyframes rec-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.84); }
 }
 .eyebrow {
   margin: 0 0 12px;
@@ -255,26 +249,6 @@ html.js-ready [data-reveal].in .bento-card:nth-child(4) { transition-delay: 190m
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   gap: 52px;
   align-items: center;
-}
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  margin-bottom: 18px;
-}
-.hero-meta .eyebrow { margin: 0; color: var(--text-secondary); }
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
-  border-radius: var(--radius-pill);
-  background: rgba(24, 22, 40, 0.92);
-  border: 1px solid var(--border);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
 }
 .hero h1 {
   margin: 0 0 20px;
@@ -763,7 +737,7 @@ html.js-ready [data-reveal].in .bento-card:nth-child(4) { transition-delay: 190m
 .distill-path.p3 { stroke: rgba(242, 201, 122, 0.55); animation-delay: -0.6s; }
 .distill-path.p4 { stroke: rgba(169, 200, 245, 0.55); animation-delay: -0.9s; }
 .distill-path.p5 { stroke: rgba(244, 144, 148, 0.55); animation-delay: -1.2s; }
-.distill-pulse { fill: var(--accent); animation: rec-pulse 1.8s ease-in-out infinite; }
+.distill-pulse { fill: var(--accent); }
 @keyframes dash-flow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
 
 .minutes-card {
