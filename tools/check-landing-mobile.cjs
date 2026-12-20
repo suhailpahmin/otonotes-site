@@ -6,6 +6,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const url = process.env.LANDING_URL || 'http://127.0.0.1:8765/';
 const out = process.env.EVIDENCE_DIR;
+const APP_STORE_URL = 'https://apps.apple.com/app/id6845540757';
 
 async function audit(browser, width, height, mobile) {
   const page = await browser.newPage({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile });
@@ -13,31 +14,42 @@ async function audit(browser, width, height, mobile) {
   const check = (condition, message) => { if (!condition) failures.push(message); };
   page.on('pageerror', error => failures.push(error.message));
   page.on('console', message => { if (message.type() === 'error') failures.push(message.text()); });
-  // Never submit to the real waitlist from this test.
-  await page.route('**/rpc/join_waitlist', route => route.abort());
   await page.goto(url, { waitUntil: 'networkidle' });
 
-  const inspect = () => page.evaluate(() => {
+  const inspect = () => page.evaluate((storeUrl) => {
     const box = el => el.getBoundingClientRect();
     const round = n => Math.round(n * 10) / 10;
     const header = box(document.querySelector('.site-header'));
     const controls = [...document.querySelectorAll('.site-header a, .site-header button')].filter(el => el.offsetWidth);
     const phoneFrames = document.querySelectorAll('.phone-bezel').length;
+    const storeLinks = [...document.querySelectorAll(`a[href="${storeUrl}"]`)].length;
+    const waitlistForms = document.querySelectorAll('form[data-waitlist]').length;
+    const bodyText = document.body.innerText || '';
+    const hasEmDash = bodyText.includes('\u2014') || bodyText.includes('\u2013');
+    const bodyFont = getComputedStyle(document.body).fontFamily;
     return {
       language: document.documentElement.lang,
       viewport: innerWidth,
       pageWidth: document.documentElement.scrollWidth,
       phoneFrames,
+      storeLinks,
+      waitlistForms,
+      hasEmDash,
+      bodyFont,
       controls: controls.map(el => {
         const r = box(el);
         return { label: el.textContent.trim(), left: round(r.left), right: round(r.right), width: round(r.width), height: round(r.height) };
       }),
       headerBottom: header.bottom
     };
-  });
+  }, APP_STORE_URL);
 
   const en = await inspect();
   check(en.phoneFrames <= 1, `expected at most 1 phone frame, found ${en.phoneFrames}`);
+  check(en.storeLinks >= 3, `expected at least 3 App Store download links, found ${en.storeLinks}`);
+  check(en.waitlistForms === 0, `expected 0 waitlist forms post-launch, found ${en.waitlistForms}`);
+  check(!en.hasEmDash, 'rendered page text should contain zero em-dashes or en-dashes');
+  check(en.bodyFont.includes('Manrope'), `expected Manrope font, got ${en.bodyFont}`);
 
   if (out && [390, 1440].includes(width)) {
     await page.screenshot({ path: path.join(out, `${width}-01-hero.png`) });
@@ -74,6 +86,7 @@ async function audit(browser, width, height, mobile) {
   await page.waitForTimeout(180);
   const ms = await inspect();
   check(ms.language === 'ms', 'BM toggle should switch the page language');
+  check(!ms.hasEmDash, 'BM rendered text should contain zero em-dashes or en-dashes');
   const msTplTitle = await page.locator('#tpl-card-title').textContent();
   check(msTplTitle.includes('Klien'), `BM toggle should localize active template card, got ${msTplTitle}`);
 
@@ -83,20 +96,6 @@ async function audit(browser, width, height, mobile) {
       check(c.left >= 0 && c.right <= width && c.width >= 44 && c.height >= 44, `${state.language}: ${c.label} out of bounds or undersized (${JSON.stringify(c)})`);
     }
   }
-
-  // Test header Join CTA anchor and waitlist validation
-  const go = page.locator('.nav-join');
-  await (mobile ? go.tap() : go.click());
-  await page.waitForTimeout(400);
-  const form = page.locator('#join');
-  const email = form.locator('input[type=email]');
-  check(new URL(page.url()).hash === '#join', 'header CTA should navigate to the waitlist');
-  const anchor = await form.boundingBox();
-  check(anchor.y >= ms.headerBottom - 1, `fixed header covers waitlist anchor (form y=${anchor.y}, header ends at ${ms.headerBottom})`);
-  await email.fill('invalid');
-  await form.locator('button').click();
-  const invalid = await page.locator('#join').evaluate(el => !el.querySelector('input[type=email]').validity.valid && el.parentElement.querySelector('.form-msg').classList.contains('err'));
-  check(invalid, 'invalid email should show the local validation error');
 
   // Restore EN
   await page.evaluate(() => scrollTo(0, 0));
@@ -155,7 +154,6 @@ async function audit(browser, width, height, mobile) {
     check(order, 'meeting captions and minutes should both be visible in reading order on mobile');
   }
 
-  // Capture section screenshots for visual QA at desktop (1440) and mobile (390)
   if (out && [390, 1440].includes(width)) {
     const sections = [
       ['02-bento', '#features'],
@@ -165,19 +163,19 @@ async function audit(browser, width, height, mobile) {
       ['06-native-ios', '#feature-native-ios'],
       ['07-app-preview', '#app-preview'],
       ['08-plans', '#plans'],
-      ['09-close', '#close']
+      ['09-download', '#download']
     ];
     for (const [slug, sel] of sections) {
       await page.locator(sel).scrollIntoViewIfNeeded();
-      await page.waitForTimeout(650);
+      await page.waitForTimeout(550);
       await page.screenshot({ path: path.join(out, `${width}-${slug}.png`) });
     }
   }
 
   if (out) {
-    await fs.writeFile(path.join(out, `${width}x${height}.json`), JSON.stringify({ en, ms, anchorY: anchor.y, screens, failures }, null, 2));
+    await fs.writeFile(path.join(out, `${width}x${height}.json`), JSON.stringify({ en, ms, screens, failures }, null, 2));
   }
-  console.log(`${width}x${height}: ${failures.length ? failures.join('\n  ') : `${screens.length} app screens, interactive demos, i18n, header, waitlist & layout passed`}`);
+  console.log(`${width}x${height}: ${failures.length ? failures.join('\n  ') : `${screens.length} app screens, App Store CTAs, Manrope, 0 em-dashes, demos, i18n & mobile layout passed`}`);
   await page.close();
   return failures.length;
 }

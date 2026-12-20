@@ -6,10 +6,10 @@
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://otonotes.app/">
 <meta name="apple-itunes-app" content="app-id=6845540757">
-<title>Otonotes: Offline meeting notes for iPhone</title>
-<meta name="description" content="Otonotes records meetings on your iPhone, works offline, and keeps recordings on your phone. Live captions with automatic speaker labels, meeting minutes, and English, Malay and Mandarin support, plus Tamil in Accurate mode, including mixed-language conversations.">
-<meta property="og:title" content="Otonotes: Offline meeting notes for iPhone">
-<meta property="og:description" content="Meeting notes on iPhone. Free offline Private mode, 30 free Accurate minutes, automatic speaker labels, and English, Malay and Mandarin, plus Tamil in Accurate mode.">
+<title>Otonotes: Private offline meeting notes for iPhone</title>
+<meta name="description" content="Otonotes records meetings on your iPhone, works offline, and keeps recordings on your phone. Live captions with automatic speaker labels, on-device AI meeting minutes, Ask Oto, Otto Room, and 63 languages in Accurate mode.">
+<meta property="og:title" content="Otonotes: Private offline meeting notes for iPhone">
+<meta property="og:description" content="Live captions and meeting notes on iPhone. Free unlimited offline Private mode, on-device AI summaries, Ask Oto, Otto Room, and 63 languages in Accurate mode.">
 <meta property="og:image" content="https://otonotes.app/og.png">
 <meta property="og:url" content="https://otonotes.app/">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,11 +29,12 @@
   "description": "Otonotes records meetings on your iPhone, works offline, and keeps recordings on your phone. Live captions with automatic speaker labels, meeting minutes, and English, Malay and Mandarin support, plus Tamil in Accurate mode, including mixed-language conversations.",
   "featureList": [
     "Free unlimited offline Private mode on iPhone",
-    "Accurate cloud mode for English, Malay, Mandarin and Tamil, with mixed-language recognition and automatic speaker labels (may be imperfect)",
-    "On-device AI meeting minutes and summaries",
-    "Otto Room nearby multi-mic live captions over encrypted Wi-Fi and Bluetooth",
-    "Type to Reply full-screen accessibility card with Flip Screen and Speak Aloud",
-    "One-tap WhatsApp sharing and PDF export"
+    "Accurate cloud mode for 63 languages including English, Malay, Mandarin and Tamil, with automatic language detection and speaker labels",
+    "On-device AI meeting minutes with 8 summary styles and custom templates",
+    "Ask Oto private on-device Q&A across saved meeting notes",
+    "Otto Room nearby multi-mic live captions over encrypted local Wi-Fi and Bluetooth",
+    "One-press capture from Action Button, Control Center, Lock Screen and Live Activity",
+    "Private iCloud sync for transcripts, summaries and templates"
   ],
   "publisher": {
     "@type": "Organization",
@@ -42,578 +43,807 @@
   }
 }
 </script>
-<style>
-:root{
-  --bg:#0D0C16; --surface:#161425; --surface2:#1E1B31; --line:#292640; --line-hi:#3B365A;
-  --cream:#fffaf5; --cream-cta:#EFE7D8; --ink:#141126;
-  --muted:#BDB7CD; --muted2:#aba6bc; --accent:#DDD3C2;
-  --red:#ff8584; --green:#35C965; --wa:#25D366;
-  --s1:#F08A8E; --s2:#9FD8C8; --s3:#F2C97A; --s4:#A9C8F5;
-}
-*{box-sizing:border-box}
-html{color-scheme:dark;scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--cream);
-  font:17px/1.58 Manrope,system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--cream);outline-offset:3px;border-radius:10px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-
-/* Strict i18n visibility (never overridden by component rules) */
-html:not([lang=ms]) [data-ms],
-html[lang=ms] [data-en]{display:none!important}
-
-/* Header */
-header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--cream);text-decoration:none}
-.brand img{width:38px;height:38px;border-radius:10px}
-.nav-r{display:flex;align-items:center;gap:18px}
-.nav-link{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500;transition:color .15s}
-.nav-link:hover{color:var(--cream)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
-.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;transition:.15s}
-.lang button[aria-pressed=true]{background:var(--cream-cta);color:var(--ink)}
-
-@font-face{font-family:Manrope;src:url(manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
-h1,h2,h3{text-wrap:balance}
-.hero{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:32px;padding:48px 0 92px;isolation:isolate}
-.hero>*{min-width:0}
-h1{font-size:clamp(52px,6.6vw,86px);font-weight:750;line-height:1.04;letter-spacing:-.065em;margin:0}
-.lead{text-wrap:pretty;font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:41ch;margin:26px 0 32px;line-height:1.55}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--cream);color:var(--ink);font-weight:800;padding:17px 24px;border-radius:18px;text-decoration:none;transition:transform .2s,box-shadow .2s;font-size:clamp(14px,4vw,17px)}
-.cta:hover{transform:translateY(-3px);box-shadow:0 10px 36px #ffb5a333}
-.free{color:var(--muted2);font-size:14px;margin:15px 0 0}
-.stage{position:relative;display:grid;justify-items:center}
-.stage::before,.sound{position:absolute;top:50%;left:50%;translate:-50% -50%;width:148%;max-width:none;z-index:-1}
-.stage::before{content:"";height:125%;background:radial-gradient(ellipse at 38% 48%,#fe615d42,transparent 51%),radial-gradient(ellipse at 65% 50%,#8844fc52,transparent 48%)}
-.phone{width:min(100%,316px);border:6px solid #050409;border-radius:48px;padding:10px 20px 14px;background:linear-gradient(#252137,#13121f 50%);box-shadow:0 0 0 1px #ada8bc,0 0 0 3px #524c61,0 30px 56px #050409aa;font-size:15px;line-height:1.45}
-.phone::after{display:block;content:"";width:36%;height:4px;border-radius:5px;background:white;margin:16px auto 0}
-.status{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;padding:0 6px}
-.status i{width:86px;height:24px;background:black;border-radius:30px;margin-left:15px}
-.phone strong{display:block;text-align:center;font-size:20px;margin-top:24px;letter-spacing:-.04em}
-.audio{height:86px;display:flex;justify-content:space-between;align-items:center;mask-image:linear-gradient(90deg,transparent,black 10% 90%,transparent)}
-.audio i{width:3px;border-radius:4px;background:var(--s1)}
-.audio i:nth-child(n+32){background:#c4a6ff}
-.switch{display:flex;background:#080711;border-radius:14px;padding:3px}
-.switch button{border:0;border-radius:11px;color:var(--muted);background:none;font:inherit;font-size:14px;font-weight:700;flex:1;min-height:44px;cursor:pointer}
-.switch button[aria-pressed=true]{background:#363245;color:white}
-.pages{display:grid;padding:0 2px;min-height:276px}
-.pages>div{grid-area:1/1;display:block}
-.pages [hidden]{visibility:hidden}
-.pages b{display:block;color:var(--s1);margin:18px 0 4px;font-size:13px}
-.pages b:nth-of-type(2){color:var(--s2)}
-.pages b:nth-of-type(3){color:var(--s3)}
-.pages time{float:right;color:var(--muted2);font-size:12px;font-weight:500}
-.pages small{display:block;color:var(--muted);margin-top:4px;font-size:14px}
-@media(min-width:901px){.sound{mask-image:linear-gradient(90deg,transparent 5%,black 22%)}}
-@media(max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr)}
-  .hero{text-align:center;gap:54px;padding:36px 0 64px}
-  .lead{margin:18px auto 24px}
-  h1{font-size:clamp(38px,11.5vw,70px)}
-  .phone{text-align:left}
-  .sound,.stage::before{width:740px}
-  .free{font-size:13px;text-wrap:balance}
-}
-@media(prefers-reduced-motion:no-preference){
-  @keyframes expand{from{transform:scaleY(.08)}}
-  @keyframes unfold{from{opacity:.2;transform:translateY(18px)}}
-  @keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-  .sound{animation:sweep 1.2s ease-out}
-  .audio i,.play .bars i{animation:expand .85s cubic-bezier(.2,.8,.2,1)}
-  .audio i:nth-child(odd){animation-duration:1.35s}
-  .pages>div:not([hidden]),.play .mini-bubble,.play .mini-task,.play .chip,.play>*,.play.end-card img{animation:unfold .65s ease-out backwards}
-  .play>:nth-child(2){animation-delay:.08s}
-  .play>:nth-child(3){animation-delay:.16s}
-  .play>:nth-child(n+4){animation-delay:.24s}
-  @supports(animation-timeline:view()){
-    @keyframes drift{to{transform:translateY(110px) scaleY(1.4)}}
-    .stage{view-timeline:--preview}
-    @keyframes lift{from{transform:translateY(32px) scale(.96)}}
-    .tile{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
-    .sound{animation:sweep 1.2s ease-out,drift linear both;animation-timeline:auto,--preview;animation-range:normal,exit 0% exit 100%}
-  }
-}
-
-/* Section primitives */
-section{padding:84px 0;border-top:1px solid var(--line)}
-.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
-h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;margin:0 0 14px;line-height:1.08}
-.sub{color:var(--muted);font-size:18px;max-width:58ch;margin:0 0 36px}
-
-/* Section 1: No-Hardware Manifesto + Matrix Table (distinct layout) */
-.hw-band{
-  display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center;
-}
-.hw-stat-wrap{display:flex;align-items:baseline;gap:24px;margin:24px 0 0;flex-wrap:wrap}
-.hw-stat .num{font-size:clamp(46px,6vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--cream)}
-.hw-stat.dim .num{font-size:clamp(30px,4vw,42px);color:var(--muted2);text-decoration:line-through;text-decoration-color:rgba(226,76,82,.75)}
-.hw-stat .lbl{display:block;font-size:13.5px;color:var(--muted2);margin-top:6px}
-.matrix{
-  background:linear-gradient(180deg,rgba(28,25,45,.9),rgba(19,17,31,.95));
-  border:1px solid var(--line-hi);border-radius:24px;overflow:hidden;
-}
-.mx-row{
-  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
-  padding:16px 20px;border-top:1px solid var(--line);font-size:14.5px;
-}
-.mx-row:first-child{border-top:0;background:rgba(255,255,255,.025);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted2)}
-.mx-row .feat{color:var(--cream);font-weight:500}
-.mx-row .oto{color:var(--green);font-weight:700;text-align:right;white-space:nowrap}
-
-/* Section 2: Asymmetric Bento Grid with Mini UI Previews */
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
-.tile{
-  background:linear-gradient(180deg,var(--surface2) 0%,var(--surface) 100%);
-  border:1px solid var(--line);border-radius:24px;padding:26px;
-  display:flex;flex-direction:column;justify-content:space-between;gap:20px;
-  position:relative;overflow:hidden;
-}
-.tile.span-7{grid-column:span 7}
-.tile.span-5{grid-column:span 5}
-.tile h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em}
-.tile p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
-.tile-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--c,var(--accent));letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
-
-/* Mini visual inside Bento tiles */
-.mini-ui{background:rgba(13,12,22,.78);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
-.mini-wave{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted2)}
-.bars{display:flex;align-items:center;gap:3px;height:22px}
-.bars i{display:block;width:3px;border-radius:2px;background:var(--s2);height:var(--h)}
-.bars.noise i{background:var(--muted2);opacity:.38}
-.mini-bubble{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:9px 12px;font-size:13.5px}
-.mini-bubble b{display:block;font-size:11px;color:var(--c);margin-bottom:2px}
-.mini-task{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
-.mini-check{color:var(--green);font-weight:700;margin-right:6px}
-.wa-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.35);color:#7EF3A8;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;align-self:flex-start}
-.island-demo{background:#06050B;border:1px solid var(--line-hi);border-radius:999px;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;font-weight:600;max-width:290px}
-.island-demo .rec-dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 10px rgba(226,76,82,.8)}
-.chip-row{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--surface);border:1px solid var(--line-hi);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--cream)}
-.chip.accent{border-color:rgba(221,211,194,.45);color:var(--accent)}
-
-/* Section 3: Languages Showcase (Expressive centered typography + tiered pills) */
-.lang-sec{text-align:center}
-.lang-sec .sub{margin-left:auto;margin-right:auto}
-.lang-primary{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.lang-primary span{
-  background:linear-gradient(180deg,var(--surface2),var(--surface));
-  border:1px solid var(--line-hi);border-radius:16px;
-  padding:13px 22px;font-size:18px;font-weight:700;color:var(--cream);
-  box-shadow:0 10px 26px rgba(0,0,0,.22);
-}
-
-/* Section 4: Connected Horizontal Rail (open typography, no heavy boxes) */
-.rail{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative;margin-top:16px}
-.rail::before{content:"";position:absolute;top:22px;left:24px;right:24px;height:1px;background:linear-gradient(90deg,var(--s1),var(--s2),var(--s3));opacity:.45}
-.node{position:relative;z-index:1}
-.node-num{
-  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
-  background:var(--bg);border:1.5px solid var(--c);color:var(--c);
-  font-weight:800;font-size:15px;margin-bottom:18px;
-}
-.node h3{margin:0 0 8px;font-size:19px}
-.node p{margin:0;color:var(--muted);font-size:15px;line-height:1.58}
-
-/* Section 5: Unified Privacy Ledger (shield banner + split ledger) */
-.ledger{
-  background:linear-gradient(180deg,rgba(26,24,42,.95),rgba(18,16,30,.98));
-  border:1px solid var(--line-hi);border-radius:28px;overflow:hidden;
-}
-.shield-bar{
-  padding:24px 28px;background:rgba(53,201,101,.08);border-bottom:1px solid rgba(53,201,101,.2);
-  display:flex;flex-direction:column;gap:16px;
-}
-.shield-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.shield-head strong{color:#8CEBB0;font-size:16.5px}
-.shield-head span{color:var(--muted);font-size:14px}
-.shield-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.shield-pillar{background:rgba(13,12,22,.52);border:1px solid rgba(53,201,101,.22);border-radius:14px;padding:12px 14px}
-.shield-pillar b{display:block;font-size:13.5px;color:var(--cream);margin-bottom:3px}
-.shield-pillar span{display:block;font-size:12.5px;color:var(--muted);line-height:1.42}
-.ledger-cols{display:grid;grid-template-columns:1fr 1fr}
-.ledger-col{padding:30px 28px}
-.ledger-col + .ledger-col{border-left:1px solid var(--line);background:rgba(255,255,255,.018)}
-.plan-tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--bg);color:var(--accent);border:1px solid var(--line-hi);margin-bottom:12px}
-.ledger-col h3{margin:0 0 6px;font-size:23px}
-.ledger-col .price{color:var(--muted);font-size:15px;margin:0 0 18px}
-.ledger-col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--muted);font-size:15px}
-.ledger-col li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
-
-
-/* Final CTA */
-.end-card{
-  text-align:center;
-  background:radial-gradient(620px 260px at 50% 0%,rgba(226,76,82,.14),transparent 70%),var(--surface);
-  border:1px solid var(--line-hi);border-radius:32px;padding:56px 28px;
-}
-.end-card img{width:74px;height:74px;border-radius:18px;margin-bottom:18px;box-shadow:0 16px 36px rgba(0,0,0,.4)}
-footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted2);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-@media (max-width:900px){
-  .hw-band,.ledger-cols,.rail,.shield-pillars{grid-template-columns:minmax(0,1fr)}
-  .tile.span-7,.tile.span-5{grid-column:span 12}
-  .ledger-col + .ledger-col{border-left:0;border-top:1px solid var(--line)}
-  .rail::before{display:none}
-  .nav-link{display:none}
-  .mx-row .oto{white-space:normal}
-  .mx-row{grid-template-columns:minmax(0,1fr) fit-content(42%);padding:13px 14px;font-size:13.5px}
-}
-/* Mobile: tap targets (44px), spacing, readable type, no horizontal scroll */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-html,body{overflow-x:clip}
-img,svg,video{max-width:100%;height:auto}
-h1,h2,h3,p,li{overflow-wrap:break-word}
-.brand{min-height:44px}
-.lang button{min-height:44px;min-width:48px}
-footer a{display:inline-flex;align-items:center;min-height:44px}
-@media (max-width:600px){
-  .wrap{padding:0 18px}
-  header{padding:12px 0}
-  .lang{padding:2px}
-  .lang button{padding:0 14px;font-size:14px}
-  section{padding:56px 0}
-  .sub{font-size:16.5px;margin-bottom:28px}
-  .hw-stat-wrap{gap:16px}
-  .tile{padding:20px;border-radius:20px}
-  .tile h3{font-size:19px}
-  .mini-wave{flex-wrap:wrap}
-  .island-demo{max-width:none}
-  .lang-primary{gap:8px}
-  .lang-primary span{font-size:16px;padding:10px 16px;border-radius:14px}
-  .rail{gap:28px}
-  .shield-bar{padding:20px 18px}
-  .ledger-col{padding:24px 18px}
-  .end-card .cta{padding:16px 12px}
-  .end-card{padding:40px 18px;border-radius:24px}
-  footer{flex-direction:column;padding:24px 0 36px;gap:4px}
-  footer > span:first-child{line-height:1.4}
-}
-@media (max-width:360px){
-  .wrap{padding:0 14px}
-  .brand{font-size:18px;gap:10px}
-  .brand img{width:34px;height:34px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-</style>
+<style>@font-face{font-family:"Manrope";src:url("manrope.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}:root{--bg:#0D0C16;--surface-1:#181628;--surface-2:#221F38;--border:#2E2A45;--text:#F4EFE6;--text-secondary:#C6C0D6;--cta-bg:#EDE6D8;--cta-ink:#15122A;--accent:#F05A60;--coral:#F49094;--mint:#9FD8C8;--amber:#F2C97A;--sky:#A9C8F5;--font-sans:"Manrope",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;--font-system-script:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;--ease-out:cubic-bezier(0.22,1,0.36,1);--radius-panel:28px;--radius-card:22px;--radius-pill:999px}*,*::before,*::after{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.58 var(--font-sans);-webkit-font-smoothing:antialiased;overflow-x:clip}img,svg,canvas{max-width:100%;height:auto}[lang="zh"],[lang="ta"]{font-family:var(--font-system-script)}html:not([lang="ms"]) [data-ms],html[lang="ms"] [data-en]{display:none !important}a{color:var(--text);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:2px solid var(--text);outline-offset:3px}.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 24px}section[id],#privacy,#download{scroll-margin-top:84px}.site-header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(13,12,22,0.94);border-bottom:1px solid rgba(46,42,69,0.72)}.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--text);text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-0.025em}.brand img{width:30px;height:30px;border-radius:8px}.nav-links{display:inline-flex;align-items:center;gap:6px}.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:600;color:var(--text-secondary);text-decoration:none;border-radius:var(--radius-pill);transition:color 180ms ease,background 180ms ease}.nav-links a:hover{color:var(--text);background:rgba(244,239,230,0.06)}.nav-actions{display:inline-flex;align-items:center;gap:10px}.lang{display:inline-flex;padding:2px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface-1)}.lang button{appearance:none;background:none;border:0;color:var(--text-secondary);font:700 13px/1 var(--font-sans);min-height:44px;min-width:44px;padding:0 11px;border-radius:var(--radius-pill);cursor:pointer;transition:background 180ms ease,color 180ms ease}.lang button[aria-pressed="true"]{background:var(--cta-bg);color:var(--cta-ink)}.nav-download{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 18px;border-radius:var(--radius-pill);background:var(--cta-bg);color:var(--cta-ink);font-size:13.5px;font-weight:800;text-decoration:none;transition:transform 180ms var(--ease-out),box-shadow 180ms ease}.nav-download:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(237,230,216,0.2)}.rec-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(240,90,96,0.85);flex:0 0 auto;animation:rec-pulse 2s ease-in-out infinite}@keyframes rec-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(0.84)}}.eyebrow{margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--coral)}.headline-accent{color:var(--accent);font-weight:800}.small-print{margin:16px 0 0;font-size:13.5px;line-height:1.5;color:var(--text-secondary)}.oto-pill{display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:var(--radius-pill);background:var(--cta-bg);color:var(--cta-ink);font-size:12px;font-weight:800}.section{position:relative;padding:108px 0;border-top:1px solid rgba(46,42,69,0.72);background:var(--bg)}.section-header{max-width:720px;margin-bottom:48px}.section-header h2,.preview-copy h2,.privacy-intro h2,.scene-close h2{margin:0 0 16px;font-size:clamp(30px,4.2vw,50px);font-weight:800;line-height:1.07;letter-spacing:-0.035em}.privacy-intro h2{font-size:clamp(26px,3vw,36px)}.section-lead{margin:0;font-size:clamp(16.5px,1.7vw,19px);line-height:1.58;color:var(--text-secondary);max-width:56ch}.section-header-split{max-width:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}html.js-ready [data-reveal] .bento-card,html.js-ready [data-reveal].feature-spotlight{opacity:0;transform:translateY(20px);transition:opacity 480ms var(--ease-out),transform 480ms var(--ease-out)}html.js-ready [data-reveal].in .bento-card,html.js-ready [data-reveal].in.feature-spotlight{opacity:1;transform:translateY(0)}html.js-ready [data-reveal].in .bento-card:nth-child(2){transition-delay:70ms}html.js-ready [data-reveal].in .bento-card:nth-child(3){transition-delay:130ms}html.js-ready [data-reveal].in .bento-card:nth-child(4){transition-delay:190ms}.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:112px 0 84px;overflow:clip;background:radial-gradient(640px 460px at 88% 12%,rgba(240,90,96,0.16),transparent 65%),radial-gradient(560px 420px at 8% 88%,rgba(114,96,224,0.14),transparent 65%),radial-gradient(420px 320px at 66% 78%,rgba(159,216,200,0.08),transparent 65%),var(--bg)}.hero-grid-bg{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(244,239,230,0.032) 1px,transparent 1px),linear-gradient(to bottom,rgba(244,239,230,0.032) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 62% 38%,black 10%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 62% 38%,black 10%,transparent 78%)}.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,0.98fr);gap:52px;align-items:center}.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:18px}.hero-meta .eyebrow{margin:0;color:var(--text-secondary)}.status-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:var(--radius-pill);background:rgba(24,22,40,0.92);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text)}.hero h1{margin:0 0 20px;font-size:clamp(38px,5.2vw,64px);font-weight:800;line-height:1.04;letter-spacing:-0.04em;max-width:14ch}.hero-support{margin:0 0 28px;font-size:clamp(16.5px,1.7vw,19px);line-height:1.58;color:var(--text-secondary);max-width:48ch}.hero-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.cta-pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--radius-pill);background:var(--cta-bg);color:var(--cta-ink);font:800 15.5px/1 var(--font-sans);text-decoration:none;white-space:nowrap;transition:transform 180ms var(--ease-out),box-shadow 220ms ease}.cta-pill:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(237,230,216,0.24)}.cta-large{min-height:56px;padding:0 28px;font-size:16px}.apple-mark{flex:0 0 auto;margin-top:-1px}.cta-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:var(--radius-pill);border:1px solid var(--border);background:rgba(24,22,40,0.85);color:var(--text);font:700 15px/1 var(--font-sans);text-decoration:none;transition:border-color 180ms ease,background 180ms ease}.cta-ghost:hover{border-color:rgba(244,239,230,0.34);background:var(--surface-2)}.hero-cta-note{margin:14px 0 0;font-size:13.5px;color:var(--text-secondary)}.hero-proof{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 18px}.hero-proof li{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--text-secondary)}.proof-dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}.dot-mint{background:var(--mint)}.dot-coral{background:var(--coral)}.dot-sky{background:var(--sky)}.dot-amber{background:var(--amber)}.hero-stage-wrap{perspective:1200px;padding:18px 0 36px}.hero-3d-stage{--rx:2deg;--ry:-4deg;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform 220ms ease-out}.stage-card{position:relative;background:linear-gradient(165deg,rgba(34,31,56,0.94) 0%,rgba(19,17,34,0.98) 100%);border:1px solid rgba(244,239,230,0.14);border-radius:var(--radius-panel);padding:22px 22px 26px;box-shadow:0 34px 90px rgba(0,0,0,0.56),inset 0 1px 0 rgba(244,239,230,0.12)}.stage-card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.stage-mode-switch{display:inline-flex;padding:3px;border-radius:var(--radius-pill);background:rgba(13,12,22,0.8);border:1px solid var(--border)}.stage-mode-btn{appearance:none;border:0;background:transparent;color:var(--text-secondary);font:700 13px/1 var(--font-sans);min-height:44px;padding:0 14px;border-radius:var(--radius-pill);display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:background 200ms ease,color 200ms ease}.stage-mode-btn .mode-dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:0.55}.stage-mode-btn.is-active{background:var(--surface-2);color:var(--text)}.stage-mode-btn[data-hero-mode="private"].is-active .mode-dot{background:var(--mint);opacity:1}.stage-mode-btn[data-hero-mode="accurate"].is-active .mode-dot{background:var(--accent);opacity:1}.stage-rec-meta{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:var(--radius-pill);background:rgba(13,12,22,0.78);border:1px solid var(--border);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.stage-wave-box{position:relative;height:72px;border-radius:16px;background:rgba(13,12,22,0.74);border:1px solid rgba(46,42,69,0.85);overflow:hidden;margin-bottom:16px;display:grid;place-items:center}.wave-canvas{display:block;width:100%;height:72px}.wave-fallback-bars{display:none;align-items:center;justify-content:center;gap:6px;height:44px}.wave-fallback-bars span{width:5px;border-radius:99px;background:var(--accent);height:18px}.wave-fallback-bars span:nth-child(3n){height:34px;background:var(--coral)}.wave-fallback-bars span:nth-child(2n){height:26px;background:var(--cta-bg)}.hero-captions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.hero-cap{padding:12px 15px;border-radius:16px;background:rgba(13,12,22,0.78);border:1px solid var(--border);border-left:4px solid var(--speaker)}.cap-meta{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:12px;font-weight:700}.cap-speaker{color:var(--speaker)}.cap-lang{padding:1px 7px;border-radius:var(--radius-pill);background:rgba(244,239,230,0.08);color:var(--text);font-size:12px}.cap-time{margin-left:auto;color:var(--text-secondary);font-variant-numeric:tabular-nums;font-weight:500}.hero-cap p{margin:0;font-size:14.5px;line-height:1.44;color:var(--text)}.live-cursor{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:-2px;margin-left:4px;animation:blink-cursor 1s steps(1) infinite}@keyframes blink-cursor{50%{opacity:0}}.float-badge-top{position:relative;z-index:4;display:inline-flex;align-items:center;gap:8px;margin:0 0 -14px 18px;padding:8px 14px;border-radius:var(--radius-pill);background:rgba(24,22,40,0.96);border:1px solid rgba(159,216,200,0.35);box-shadow:0 14px 36px rgba(0,0,0,0.45);font-size:12.5px;font-weight:700;color:var(--mint);transform:translateZ(34px);animation:gentle-float 5.2s ease-in-out infinite}.hero-3d-stage[data-mode="accurate"] .float-badge-top{border-color:rgba(244,144,148,0.44);color:var(--coral)}.signal-icon-pill{display:inline-flex;align-items:center}.hero-3d-stage[data-mode="private"] .icon-spark,.hero-3d-stage[data-mode="private"] .badge-accurate-text,.hero-3d-stage[data-mode="accurate"] .icon-plane,.hero-3d-stage[data-mode="accurate"] .badge-private-text{display:none}.float-minutes-card{position:relative;z-index:4;margin:-18px 0 0 auto;width:min(325px,92%);padding:15px 17px;border-radius:18px;background:rgba(20,18,34,0.96);border:1px solid rgba(244,239,230,0.16);box-shadow:0 24px 56px rgba(0,0,0,0.56);transform:translateZ(44px);animation:gentle-float-alt 6s ease-in-out infinite}.float-minutes-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}.float-minutes-title{font-size:13.5px;font-weight:700}.on-device-tag{margin-left:auto;font-size:12px;font-weight:700;color:var(--mint);padding:2px 8px;border-radius:var(--radius-pill);background:rgba(159,216,200,0.12)}.float-minutes-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.float-minutes-list li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary)}.check-dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}.check-dot.coral{background:var(--coral)}.check-dot.mint{background:var(--mint)}@keyframes gentle-float{0%,100%{transform:translateZ(34px) translateY(0px)}50%{transform:translateZ(34px) translateY(-6px)}}@keyframes gentle-float-alt{0%,100%{transform:translateZ(44px) translateY(0px)}50%{transform:translateZ(44px) translateY(6px)}}.bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}.bento-card{--mx:50%;--my:50%;grid-column:span 6;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:28px;border-radius:var(--radius-panel);background:radial-gradient(420px circle at var(--mx) var(--my),rgba(244,239,230,0.06),transparent 60%),linear-gradient(170deg,var(--surface-2) 0%,var(--surface-1) 100%);border:1px solid var(--border);overflow:hidden;transition:border-color 220ms ease,box-shadow 240ms ease}.bento-card:hover{border-color:rgba(244,239,230,0.22);box-shadow:0 24px 64px rgba(0,0,0,0.42)}.bento-wide{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);align-items:center}.bento-tag{display:inline-flex;align-items:center;padding:5px 12px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:14px}.tag-mint{background:rgba(159,216,200,0.14);color:var(--mint);border:1px solid rgba(159,216,200,0.28)}.tag-sky{background:rgba(169,200,245,0.14);color:var(--sky);border:1px solid rgba(169,200,245,0.28)}.tag-coral{background:rgba(244,144,148,0.14);color:var(--coral);border:1px solid rgba(244,144,148,0.28)}.tag-amber{background:rgba(242,201,122,0.14);color:var(--amber);border:1px solid rgba(242,201,122,0.28)}.bento-copy h3{margin:0 0 12px;font-size:clamp(22px,2.5vw,29px);font-weight:800;line-height:1.15;letter-spacing:-0.028em}.bento-copy p{margin:0;color:var(--text-secondary);font-size:15.5px;line-height:1.58}.inline-counter{color:var(--sky);font-variant-numeric:tabular-nums}.offline-enclave{position:relative;min-height:224px;border-radius:22px;background:radial-gradient(circle at 50% 45%,rgba(159,216,200,0.14),rgba(13,12,22,0.85) 70%);border:1px solid rgba(159,216,200,0.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:22px;overflow:hidden}.enclave-rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.enclave-rings .ring{position:absolute;border-radius:50%;border:1px solid rgba(159,216,200,0.28);animation:enclave-ping 3.8s ease-out infinite}.enclave-rings .r1{width:92px;height:92px}.enclave-rings .r2{width:152px;height:152px;animation-delay:1.2s}.enclave-rings .r3{width:214px;height:214px;animation-delay:2.4s}@keyframes enclave-ping{0%{transform:scale(0.8);opacity:0.7}100%{transform:scale(1.32);opacity:0}}.enclave-core{position:relative;z-index:2;width:90px;height:90px;border-radius:26px;background:linear-gradient(150deg,#25223D,#141224);border:1.5px solid rgba(159,216,200,0.48);color:var(--mint);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,0.45)}.offline-pill-row{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.viz-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:var(--radius-pill);background:rgba(13,12,22,0.88);border:1px solid var(--border);font-size:12.5px;font-weight:600;color:var(--text)}.viz-pill-mint{border-color:rgba(159,216,200,0.35);color:var(--mint)}.lang-orbit-stage{position:relative;height:224px;display:grid;place-items:center;border-radius:20px;background:radial-gradient(circle at 50% 50%,rgba(169,200,245,0.12),rgba(13,12,22,0.72) 72%);border:1px solid rgba(46,42,69,0.9);overflow:hidden}.orbit-ring{position:relative;width:176px;height:176px;border-radius:50%;border:1px dashed rgba(169,200,245,0.35);animation:orbit-spin 22s linear infinite}.orbit-chip{position:absolute;top:50%;left:50%;padding:4px 10px;border-radius:var(--radius-pill);background:#1B1830;border:1px solid rgba(244,239,230,0.18);font-size:12px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,0.38);animation:orbit-counter-spin 22s linear infinite}.orbit-chip.c1{--a:0deg;color:var(--coral)}.orbit-chip.c2{--a:60deg;color:var(--mint)}.orbit-chip.c3{--a:120deg;color:var(--amber)}.orbit-chip.c4{--a:180deg;color:var(--sky)}.orbit-chip.c5{--a:240deg;color:var(--coral)}.orbit-chip.c6{--a:300deg;color:var(--mint)}@keyframes orbit-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes orbit-counter-spin{from{transform:translate(-50%,-50%) rotate(var(--a)) translateX(88px) rotate(calc(-1 * var(--a))) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(var(--a)) translateX(88px) rotate(calc(-1 * var(--a))) rotate(-360deg)}}.orbit-center{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:linear-gradient(150deg,#24213B,#141224);border:1px solid rgba(169,200,245,0.4)}.orbit-num{font-size:28px;font-weight:800;line-height:1;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}.orbit-sub{font-size:12px;font-weight:600;color:var(--text-secondary);margin-top:2px}.nobot-viz{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:224px;padding:20px;border-radius:20px;background:rgba(13,12,22,0.72);border:1px solid rgba(46,42,69,0.9)}.bot-toast-crossed{position:relative;display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:14px;background:rgba(244,144,148,0.08);border:1px solid rgba(244,144,148,0.22);color:var(--text-secondary);font-size:13.5px;opacity:0.7}.bot-icon{flex:0 0 auto;color:var(--coral)}.strike-line{position:absolute;left:12px;right:12px;top:50%;height:2px;background:var(--accent);border-radius:2px;transform:rotate(-1.6deg)}.oto-quiet-toast{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(159,216,200,0.14),rgba(34,31,56,0.92));border:1px solid rgba(159,216,200,0.36);font-size:14px;font-weight:700;color:var(--text)}.oto-mini-bars{display:inline-flex;align-items:center;gap:3px;height:18px}.oto-mini-bars span{width:3px;border-radius:99px;background:var(--mint);animation:mini-eq 1.1s ease-in-out infinite alternate}.oto-mini-bars span:nth-child(1){height:8px}.oto-mini-bars span:nth-child(2){height:18px;background:var(--accent);animation-delay:0.25s}.oto-mini-bars span:nth-child(3){height:12px;animation-delay:0.5s}@keyframes mini-eq{0%{transform:scaleY(0.5)}100%{transform:scaleY(1.1)}}.template-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tpl-chip{appearance:none;min-height:44px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--border);background:rgba(13,12,22,0.72);color:var(--text-secondary);font:600 13px/1 var(--font-sans);cursor:pointer;transition:border-color 180ms ease,background 180ms ease,color 180ms ease}.tpl-chip:hover{color:var(--text);border-color:rgba(244,239,230,0.3)}.tpl-chip.is-active{background:rgba(240,90,96,0.18);border-color:var(--accent);color:var(--text)}.live-template-card{padding:22px;border-radius:20px;background:rgba(13,12,22,0.88);border:1px solid rgba(244,239,230,0.14);box-shadow:0 20px 48px rgba(0,0,0,0.4);transition:opacity 200ms ease,transform 220ms var(--ease-out)}.live-template-card.is-swapping{opacity:0.35;transform:translateY(6px)}.tpl-card-head{display:flex;align-items:center;gap:10px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--border)}.tpl-card-title{font-weight:700;font-size:16px}.tpl-card-badge{margin-left:auto;font-size:12px;font-weight:700;color:var(--amber);padding:3px 9px;border-radius:var(--radius-pill);background:rgba(242,201,122,0.12)}.tpl-sections{display:flex;flex-direction:column;gap:14px}.tpl-sec h4{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-secondary)}.tpl-sec p{margin:0;font-size:14.5px;color:var(--text);line-height:1.5}.tpl-sec ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.tpl-sec li{position:relative;padding:8px 12px 8px 26px;border-radius:10px;background:var(--surface-1);border:1px solid var(--border);font-size:14px;color:var(--text)}.tpl-sec li::before{content:"";position:absolute;left:11px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--mint);transform:translateY(-50%)}.replay-btn{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface-1);color:var(--text);font:700 13.5px/1 var(--font-sans);cursor:pointer}.replay-btn:hover{background:var(--surface-2);border-color:rgba(244,239,230,0.3)}.meeting-panel{background:linear-gradient(175deg,var(--surface-2) 0%,var(--surface-1) 100%);border:1px solid var(--border);border-radius:var(--radius-panel);padding:24px 26px 22px;box-shadow:0 32px 84px rgba(0,0,0,0.48)}.panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--border)}.panel-label{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700}.flow-status-badge{font-size:12.5px;font-weight:700;color:var(--mint);padding:4px 12px;border-radius:var(--radius-pill);background:rgba(159,216,200,0.12);border:1px solid rgba(159,216,200,0.25)}.meeting-body{display:grid;grid-template-columns:minmax(0,1.12fr) 76px minmax(0,0.88fr);gap:12px;align-items:center}.bubble-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.caption-bubble{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:16px;background:rgba(13,12,22,0.78);border:1px solid var(--border);border-left:4px solid var(--speaker);transition:opacity 400ms var(--ease-out),transform 400ms var(--ease-out)}.meeting-panel.is-playing .caption-bubble{opacity:0;transform:translateY(14px)}.meeting-panel.is-playing .caption-bubble.is-shown{opacity:1;transform:translateY(0)}.lang-chip{flex:0 0 auto;min-width:46px;text-align:center;padding:3px 8px;border-radius:var(--radius-pill);background:rgba(35,32,56,0.95);border:1px solid var(--border);color:var(--speaker);font-size:12px;font-weight:700;line-height:1.4}.caption-bubble p{margin:0;font-size:15px;line-height:1.46}.distill-connector{display:grid;place-items:center}.distill-svg{width:76px;height:260px;overflow:visible}.distill-path{stroke:rgba(244,239,230,0.2);stroke-width:1.6;stroke-dasharray:6 6;animation:dash-flow 1.8s linear infinite}.distill-path.p1{stroke:rgba(244,144,148,0.55)}.distill-path.p2{stroke:rgba(159,216,200,0.55);animation-delay:-0.3s}.distill-path.p3{stroke:rgba(242,201,122,0.55);animation-delay:-0.6s}.distill-path.p4{stroke:rgba(169,200,245,0.55);animation-delay:-0.9s}.distill-path.p5{stroke:rgba(244,144,148,0.55);animation-delay:-1.2s}.distill-pulse{fill:var(--accent);animation:rec-pulse 1.8s ease-in-out infinite}@keyframes dash-flow{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}.minutes-card{background:#131122;border:1px solid rgba(244,239,230,0.14);border-radius:var(--radius-card);padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.45);transition:opacity 420ms var(--ease-out),transform 420ms var(--ease-out)}.meeting-panel.is-playing .minutes-card{opacity:0.25;transform:scale(0.97)}.meeting-panel.is-playing .minutes-card.is-shown{opacity:1;transform:scale(1)}.minutes-head{display:flex;align-items:center;gap:10px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--border)}.minutes-head h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-0.025em}.minutes-group + .minutes-group{margin-top:18px}.minutes-group h4{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-secondary)}.minutes-group ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.minutes-group li{position:relative;padding:10px 14px 10px 30px;border-radius:12px;background:var(--surface-1);border:1px solid var(--border);font-size:14.5px}.minutes-group li::before{content:"";position:absolute;left:13px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--mint);transform:translateY(-50%)}.minutes-group:first-of-type li::before{background:var(--coral)}.scene-footnote{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--border);font-size:13.5px;color:var(--text-secondary)}.feature-spotlight{display:grid;grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr);gap:48px;align-items:center;padding:40px 0}.feature-spotlight + .feature-spotlight{margin-top:32px;padding-top:64px;border-top:1px solid rgba(46,42,69,0.65)}.spotlight-reverse .spotlight-copy{order:2}.spotlight-reverse .spotlight-stage{order:1}.feature-kicker{display:inline-block;margin-bottom:12px;font-size:12.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--mint)}.spotlight-copy h3{margin:0 0 14px;font-size:clamp(26px,3.2vw,38px);font-weight:800;line-height:1.1;letter-spacing:-0.03em}.spotlight-copy p{margin:0;color:var(--text-secondary);font-size:16px;line-height:1.6}.prompt-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.prompt-pill{appearance:none;min-height:44px;padding:8px 15px;border-radius:var(--radius-pill);border:1px solid var(--border);background:var(--surface-1);color:var(--text-secondary);font:600 13.5px/1.2 var(--font-sans);cursor:pointer;text-align:left;transition:background 180ms ease,border-color 180ms ease,color 180ms ease}.prompt-pill:hover{color:var(--text);border-color:rgba(244,239,230,0.3)}.prompt-pill.is-active{background:var(--cta-bg);color:var(--cta-ink);border-color:var(--cta-bg)}.ask-canvas{padding:24px;border-radius:var(--radius-panel);background:linear-gradient(165deg,var(--surface-2) 0%,#141224 100%);border:1px solid var(--border);box-shadow:0 28px 72px rgba(0,0,0,0.45);display:flex;flex-direction:column;gap:16px}.ask-canvas-bar{display:flex;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border)}.ask-shield{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--mint)}.ask-bubble-user{align-self:flex-end;max-width:88%;padding:12px 18px;border-radius:18px 18px 4px 18px;background:var(--cta-bg);color:var(--cta-ink);font-size:14.5px;font-weight:700;transition:opacity 180ms ease,transform 200ms var(--ease-out)}.ask-bubble-oto{padding:18px;border-radius:18px 18px 18px 4px;background:rgba(13,12,22,0.85);border:1px solid rgba(159,216,200,0.25);display:flex;flex-direction:column;gap:12px;transition:opacity 220ms ease,transform 240ms var(--ease-out)}.ask-canvas.is-swapping .ask-bubble-user,.ask-canvas.is-swapping .ask-bubble-oto{opacity:0.35;transform:translateY(6px)}.ask-a-head{display:flex;align-items:center;gap:9px}.ask-a-meta{font-size:12.5px;color:var(--text-secondary);font-weight:600}.ask-a-points{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:15px;color:var(--text)}.ask-source-box{padding:12px 14px;border-radius:12px;background:var(--surface-1);border:1px solid var(--border);border-left:3px solid var(--coral)}.ask-source-meta{font-size:12px;font-weight:700;color:var(--coral);margin-bottom:4px}.ask-source-quote{margin:0;font-size:13.5px;color:var(--text-secondary);font-style:italic}.room-mesh-stage{position:relative;min-height:310px;border-radius:var(--radius-panel);background:radial-gradient(circle at 50% 45%,rgba(240,90,96,0.14),#131122 72%);border:1px solid var(--border);overflow:hidden;padding:24px;box-shadow:0 28px 72px rgba(0,0,0,0.45)}.mesh-floor-grid{position:absolute;inset:25% -20% -30%;background-image:linear-gradient(to right,rgba(244,239,230,0.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(244,239,230,0.06) 1px,transparent 1px);background-size:32px 32px;transform:perspective(500px) rotateX(62deg);pointer-events:none}.mesh-links-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mesh-line{animation:dash-flow 2.4s linear infinite}.mesh-line.line-2{animation-delay:-0.8s}.mesh-line.line-3{animation-delay:-1.6s}.mesh-node{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:9px 14px 9px 10px;border-radius:var(--radius-pill);background:rgba(24,22,40,0.94);border:1px solid rgba(244,239,230,0.18);box-shadow:0 14px 32px rgba(0,0,0,0.48);z-index:2}.node-a{left:7%;top:18%;animation:gentle-bob 4.4s ease-in-out infinite}.node-b{right:7%;top:18%;animation:gentle-bob 4.8s ease-in-out infinite -1.5s}.node-c{left:50%;top:53%;transform:translateX(-50%);animation:gentle-bob-center 5.2s ease-in-out infinite -2.6s}@keyframes gentle-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes gentle-bob-center{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}.node-pulse{position:absolute;left:10px;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;animation:node-ripple 2.6s ease-out infinite;pointer-events:none}.node-pulse.coral{color:var(--coral)}.node-pulse.mint{color:var(--mint);animation-delay:0.8s}.node-pulse.sky{color:var(--sky);animation-delay:1.6s}@keyframes node-ripple{0%{transform:scale(0.95);opacity:0.75}100%{transform:scale(2.15);opacity:0}}.node-avatar{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;color:#15122A}.node-avatar.coral{background:var(--coral)}.node-avatar.mint{background:var(--mint)}.node-avatar.sky{background:var(--sky)}.node-info{display:flex;flex-direction:column;line-height:1.2}.node-info strong{font-size:13.5px}.node-info span{font-size:12px;color:var(--text-secondary)}.mesh-caption-bar{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:center;z-index:3}.mesh-enc-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:var(--radius-pill);background:rgba(13,12,22,0.92);border:1px solid rgba(159,216,200,0.3);font-size:12.5px;font-weight:600;color:var(--mint)}.native-chips{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.native-chips li{padding:7px 13px;border-radius:var(--radius-pill);background:var(--surface-1);border:1px solid var(--border);font-size:13px;font-weight:600;color:var(--text)}.native-ios-stage{padding:26px;border-radius:var(--radius-panel);background:linear-gradient(165deg,var(--surface-2) 0%,#141224 100%);border:1px solid var(--border);box-shadow:0 28px 72px rgba(0,0,0,0.45);display:flex;flex-direction:column;gap:18px}.action-trigger-row{display:flex;align-items:center;gap:12px}.tactile-btn-housing{display:inline-flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:14px;background:rgba(13,12,22,0.85);border:1px solid var(--border)}.tactile-key{width:10px;height:28px;border-radius:4px;background:linear-gradient(180deg,#F4EFE6,#B8B0C8);animation:tactile-press 2.8s ease-in-out infinite}@keyframes tactile-press{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(4px);background:var(--accent)}}.tactile-label{font-size:13px;font-weight:700;color:var(--text)}.trigger-arrow{color:var(--text-secondary);font-weight:700}.ios-live-activity{padding:18px 20px;border-radius:24px;background:#0D0C16;border:1px solid rgba(244,239,230,0.16);box-shadow:0 16px 40px rgba(0,0,0,0.55)}.la-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.la-brand{display:flex;align-items:center;gap:12px}.la-brand img{width:34px;height:34px;border-radius:9px}.la-title{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700}.la-sub{font-size:13px;color:var(--text-secondary);font-variant-numeric:tabular-nums}.la-controls{display:inline-flex;align-items:center;gap:8px}.la-btn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}.la-pause{background:#26233C;color:var(--text)}.la-stop{background:var(--accent);color:#fff}.la-wave-strip{height:36px;padding:0 18px;border-radius:12px;background:#171529;display:flex;align-items:center;justify-content:space-between;gap:8px}.la-wave-strip span{width:4px;height:12px;border-radius:99px;background:rgba(244,239,230,0.34);animation:la-bars 1.4s ease-in-out infinite alternate}.la-wave-strip span:nth-child(2n){height:16px;background:rgba(240,90,96,0.88);animation-delay:0.2s}.la-wave-strip span:nth-child(3n){height:14px;background:rgba(159,216,200,0.84);animation-delay:0.45s}.la-wave-strip span:nth-child(4n){height:9px;animation-delay:0.7s}@keyframes la-bars{0%{transform:scaleY(0.45)}100%{transform:scaleY(1.85)}}.icloud-sync-strip{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(13,12,22,0.76);border:1px solid var(--border)}.sync-badge{display:inline-block;padding:6px 10px;border-radius:10px;font-size:12px;font-weight:700}.badge-local{background:rgba(244,144,148,0.14);color:var(--coral)}.badge-cloud{background:rgba(169,200,245,0.14);color:var(--sky)}.sync-flow-track{position:relative;height:4px;border-radius:99px;background:rgba(244,239,230,0.1);overflow:hidden}.sync-dot{position:absolute;top:0;left:-20%;width:24px;height:4px;border-radius:99px;background:var(--sky);animation:sync-slide 2.4s linear infinite}.sync-dot.d2{animation-delay:0.8s}.sync-dot.d3{animation-delay:1.6s}@keyframes sync-slide{from{left:-24%;opacity:0}20%,80%{opacity:1}to{left:105%;opacity:0}}.app-preview-section{background:radial-gradient(760px 420px at 78% 50%,rgba(240,90,96,0.1),transparent 70%),var(--bg)}.preview-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr);gap:56px;align-items:center}.preview-tabs{display:flex;flex-direction:column;gap:10px;margin-top:28px}.preview-tab{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;min-height:54px;padding:13px 18px;border-radius:16px;border:1px solid var(--border);background:var(--surface-1);color:var(--text);font-family:var(--font-sans);text-align:left;cursor:pointer;transition:border-color 180ms ease,background 180ms ease}.preview-tab strong{font-size:15.5px;font-weight:700}.preview-tab > span{font-size:13.5px;color:var(--text-secondary)}.preview-tab:hover{border-color:rgba(244,239,230,0.25);background:var(--surface-2)}.preview-tab.is-active{background:linear-gradient(135deg,rgba(240,90,96,0.16),var(--surface-2));border-color:var(--accent)}.preview-device-col{display:flex;justify-content:center}.single-phone-showcase{position:relative;display:grid;place-items:center}.phone-bezel{width:min(286px,74vw);padding:10px;border-radius:46px;background:linear-gradient(160deg,#2B2744 0%,#141222 100%);border:1.5px solid rgba(244,239,230,0.16);box-shadow:0 36px 90px rgba(0,0,0,0.62),inset 0 1px 0 rgba(244,239,230,0.16)}.phone-screen{aspect-ratio:780 / 1696;border-radius:36px;border:1px solid rgba(46,42,69,0.85);background-color:#191727;display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);overflow:hidden;position:relative}.screen-panel{grid-area:1 / 1;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity 280ms var(--ease-out)}.screen-panel.is-active{opacity:1;pointer-events:auto}.screen-picture,.screen-img{display:block;width:100%;height:100%}.screen-img{object-fit:contain}.privacy-banner{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:40px;align-items:center;padding:36px;border-radius:var(--radius-panel);background:linear-gradient(165deg,var(--surface-2) 0%,var(--surface-1) 100%);border:1px solid var(--border);margin-bottom:84px}.privacy-intro p{margin:0;color:var(--text-secondary);font-size:15.5px;line-height:1.58}.consent-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.consent-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(13,12,22,0.72);border:1px solid var(--border);font-size:14.5px}.consent-row a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}.tick-svg{flex:0 0 auto;color:var(--mint)}.tick-path{stroke-dasharray:26;stroke-dashoffset:0;transition:stroke-dashoffset 380ms var(--ease-out)}.row-2 .tick-path{transition-delay:80ms}.row-3 .tick-path{transition-delay:160ms}.row-4 .tick-path{transition-delay:240ms}html.js-ready #plans:not(.in) .tick-path{stroke-dashoffset:26}.plans-header{margin-bottom:36px}.plan-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.plan-card{padding:30px 28px;border-radius:var(--radius-panel);background:var(--surface-1);border:1px solid var(--border)}.plan-card-pro{background:linear-gradient(160deg,rgba(240,90,96,0.12),var(--surface-1) 58%);border-color:rgba(240,90,96,0.42)}.plan-card-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border)}.plan-card h3{margin:0;font-size:24px;font-weight:800;letter-spacing:-0.025em}.plan-badge{font-size:12px;font-weight:700;padding:4px 11px;border-radius:var(--radius-pill)}.badge-free{background:rgba(159,216,200,0.14);color:var(--mint)}.badge-pro{background:rgba(240,90,96,0.18);color:var(--coral)}.plan-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.plan-card li{position:relative;padding-left:22px;font-size:15px;line-height:1.48;color:var(--text-secondary)}.plan-card li::before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--mint)}.plan-card-pro li::before{background:var(--coral)}.scene-close{text-align:center;background:radial-gradient(640px 320px at 50% 0%,rgba(240,90,96,0.15),transparent 72%),var(--bg)}.close-inner{display:flex;flex-direction:column;align-items:center;max-width:640px}.app-icon-3d{position:relative;margin-bottom:24px;display:grid;place-items:center}.app-icon-slot{width:104px;height:104px;border-radius:26px;background:#15122A;box-shadow:0 24px 56px rgba(0,0,0,0.55),0 0 42px rgba(240,90,96,0.22);overflow:hidden;animation:icon-float 4.6s ease-in-out infinite}@keyframes icon-float{0%,100%{transform:translateY(0px) rotate(0deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}.app-icon-img{display:block;width:100%;height:100%;border-radius:26px}.close-lead{margin-bottom:28px}.close-cta-wrap{display:flex;flex-direction:column;align-items:center}.site-footer{border-top:1px solid var(--border);padding:26px 0 40px;background:var(--bg)}.footer-inner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 28px}.footer-inner a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 8px;font-size:14px;color:var(--text-secondary);text-decoration:none}.footer-inner a:hover{color:var(--text)}@media (max-width:960px){.nav-links{display:none}.hero{padding:98px 0 64px;min-height:auto}.hero-inner,.bento-wide,.feature-spotlight,.preview-layout,.privacy-banner,.plan-lists{grid-template-columns:1fr}.hero-inner{gap:38px}.hero h1{max-width:none}.hero-3d-stage{transform:none !important}.bento-card{grid-column:span 12}.spotlight-reverse .spotlight-copy,.spotlight-reverse .spotlight-stage{order:initial}.meeting-body{grid-template-columns:1fr;gap:18px}.distill-connector{display:none}.section{padding:76px 0}.privacy-banner{padding:26px 22px;margin-bottom:56px}}@media (max-width:600px){.wrap{padding:0 18px}.hero-cta-row{flex-direction:column;align-items:stretch}.cta-pill,.cta-ghost{width:100%}.stage-card{padding:18px 16px 22px}.stage-card-header{flex-wrap:wrap}.float-badge-top{margin-left:8px;font-size:12px}.float-minutes-card{width:100%;margin-top:12px;transform:none;animation:none}.bento-card{padding:22px 18px}.meeting-panel{padding:18px 16px;border-radius:22px}.caption-bubble{padding:11px 13px;gap:10px}.caption-bubble p{font-size:14.5px}.room-mesh-stage{min-height:280px;padding:16px}.mesh-node{padding:6px 10px 6px 7px;gap:7px}.node-avatar{width:28px;height:28px;font-size:12px}.node-pulse{left:7px;width:28px;height:28px}.node-info strong{font-size:12px}.node-info span{font-size:12px}.node-a{left:3%;top:15%}.node-b{right:3%;top:15%}.node-c{left:50%;top:52%}.preview-tabs{flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:20px}.preview-tab{width:auto;min-height:44px;padding:8px 14px;border-radius:var(--radius-pill)}.preview-tab strong{font-size:13.5px}.preview-tab > span{display:none}.icloud-sync-strip{grid-template-columns:1fr;text-align:center}.sync-flow-track{height:4px;width:60%;margin:0 auto}.phone-bezel{width:min(256px,72vw);border-radius:40px;padding:9px}.phone-screen{border-radius:31px}}@media (max-width:400px){.wrap{padding:0 14px}.brand{font-size:16.5px;gap:7px}.nav-actions{gap:6px}.nav-download{padding:0 12px;font-size:13px}.stage-mode-btn{padding:0 10px;font-size:12.5px}.mesh-node{max-width:46%}}@media (max-width:960px),(prefers-reduced-motion:reduce){.replay-btn{display:none}.meeting-panel.is-playing .caption-bubble,.meeting-panel.is-playing .minutes-card{opacity:1 !important;transform:none !important}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:150ms !important}.hero-3d-stage{transform:none !important}.wave-canvas{display:none}.wave-fallback-bars{display:flex}.orbit-ring,.orbit-chip{animation:none !important}.orbit-chip{transform:translate(-50%,-50%) rotate(var(--a)) translateX(88px) rotate(calc(-1 * var(--a))) !important}.tick-path{stroke-dashoffset:0 !important}html.js-ready [data-reveal] .bento-card,html.js-ready [data-reveal].feature-spotlight{opacity:1 !important;transform:none !important}}</style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <a class="brand" href="./"><img src="logo.svg" alt="">Otonotes</a>
-  <div class="nav-r">
-    <a class="nav-link" href="#no-hardware"><span data-en>On your iPhone</span><span data-ms>Dalam iPhone anda</span></a>
-    <a class="nav-link" href="#features"><span data-en>Features</span><span data-ms>Ciri</span></a>
-    <a class="nav-link" href="#languages"><span data-en>Languages</span><span data-ms>Bahasa</span></a>
-    <a class="nav-link" href="#privacy"><span data-en>Privacy</span><span data-ms>Privasi</span></a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-set="en" aria-pressed="true">EN</button>
-      <button type="button" data-set="ms" aria-pressed="false">BM</button>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <img src="logo.svg" alt="" width="30" height="30" decoding="async">
+      <span>Otonotes</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#features"><span data-en>Features</span><span data-ms>Ciri</span></a>
+      <a href="#live-demo"><span data-en>Languages</span><span data-ms>Bahasa</span></a>
+      <a href="#app-preview"><span data-en>App Preview</span><span data-ms>Pratonton</span></a>
+      <a href="#plans"><span data-en>Plans</span><span data-ms>Pelan</span></a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="ms" aria-pressed="false">BM</button>
+      </div>
+      <a class="nav-download" href="https://apps.apple.com/app/id6845540757">
+        <span data-en>Download</span>
+        <span data-ms>Muat turun</span>
+      </a>
     </div>
   </div>
 </header>
 
 <main>
-<div class="hero">
-  <div>
-    <h1><span data-en>Stay in the conversation.</span><span data-ms>Fokus pada perbualan.</span></h1>
-    <p class="lead"><span data-en>Follow live captions on your iPhone. Otonotes turns your meeting into a summary with decisions and next steps.</span><span data-ms>Biar Otonotes catat untuk anda. Ikuti sari kata langsung di iPhone, kemudian kongsi ringkasan, keputusan dan tindakan seterusnya.</span></p>
-    <a class="cta" href="https://apps.apple.com/app/id6845540757"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 1c.1 2.6-2.2 5.1-4.7 5 0-2.5 2-4.7 4.7-5ZM21 17c-.6 1.7-2.6 5.8-5 5.8-1.4 0-2.1-.9-3.9-.9-1.6 0-2.7.9-4 .9C5.3 22.8 2 16.7 2 12.5 2 8.8 4.4 6 7.7 6c1.7 0 3 1.1 4.2 1.1S14.7 6 16.5 6c2.1 0 3.8 1 4.8 2.4-3.9 2.3-3.6 7 .3 8.5Z"/></svg><span data-en>Download on the App Store</span><span data-ms>Muat turun di App Store</span></a>
-    <p class="free"><span data-en>Record offline for free in Private mode. No account needed.</span><span data-ms>Rakam percuma di luar talian tanpa akaun dalam mod Peribadi.</span></p>
-  </div>
-  <div class="stage">
-    <svg class="sound" viewBox="0 0 900 500" aria-hidden="true">
-      <defs><linearGradient id="ink"><stop stop-color="#ff6379" stop-opacity="0"/><stop offset=".23" stop-color="#ff767a"/><stop offset=".45" stop-color="#ffc594"/><stop offset=".68" stop-color="#ed89f7"/><stop offset=".87" stop-color="#9076ff"/><stop offset="1" stop-color="#766cff" stop-opacity="0"/></linearGradient></defs>
-      <g fill="none" stroke="url(#ink)"></g>
-    </svg>
-    <div class="phone">
-      <div class="status" aria-hidden="true">9:41<i></i><svg width="44" height="13" viewBox="0 0 44 13" fill="currentColor"><path d="M1 11V8h3v3zm5 0V6h3v5zm5 0V4h3v7zm5 0V2h3v9z"/><rect x="23" y="2" width="18" height="9" rx="2" stroke="currentColor" fill="none"/><rect x="25" y="4" width="14" height="5" rx="1"/></svg></div>
-      <strong><span data-en>Launch meeting</span><span data-ms>Mesyuarat pelancaran</span></strong>
-      <div class="audio" aria-hidden="true"></div>
-      <div class="switch">
-        <button data-view="transcript" aria-pressed="true"><span data-en>Transcript</span><span data-ms>Transkrip</span></button>
-        <button data-view="notes" aria-pressed="false"><span data-en>Notes</span><span data-ms>Nota</span></button>
-      </div>
-      <div class="pages">
-        <div id="transcript">
-          <b>Aisyah <time>00:04</time></b>
-          Kita launch hari Jumaat, okay?
-          <b>Daniel <time>00:09</time></b>
-          Friday works. I’ll send the final designs by noon tomorrow.
-          <b>Mei Ling <time>00:16</time></b>
-          好的，我来通知团队。
-          <small><span data-en>Okay, I’ll let the team know.</span><span data-ms>Baik, saya akan maklumkan pasukan.</span></small>
+  <!-- HERO: Frameless 3D live voice-to-notes stage -->
+  <section class="hero" id="hero" aria-labelledby="hero-heading">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <div class="hero-meta">
+          <p class="eyebrow"><span data-en>Built for iPhone</span><span data-ms>Direka untuk iPhone</span></p>
+          <span class="status-pill">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span data-en>Available on the App Store</span>
+            <span data-ms>Kini di App Store</span>
+          </span>
         </div>
-        <div id="notes" hidden>
-          <b><span data-en>Decision</span><span data-ms>Keputusan</span></b>
-          <span data-en>The team agreed to launch on Friday.</span><span data-ms>Pasukan bersetuju untuk melancarkan produk pada hari Jumaat.</span>
-          <b><span data-en>Action items</span><span data-ms>Tindakan</span></b>
-          <span data-en>□ Daniel will send the final designs by noon tomorrow.<br><br>□ Mei Ling will notify the team.</span><span data-ms>□ Daniel akan hantar reka bentuk akhir sebelum tengah hari esok.<br><br>□ Mei Ling akan maklumkan pasukan.</span>
+
+        <h1 id="hero-heading">
+          <span data-en>Read what people <span class="headline-accent">say</span>, as they say it.</span>
+          <span data-ms>Baca apa yang orang kata, semasa mereka <span class="headline-accent">bercakap</span>.</span>
+        </h1>
+
+        <p class="hero-support">
+          <span data-en>Live captions, instant AI meeting minutes, and private recall right on your iPhone. Free and unlimited offline in Private mode, with zero awkward bots joining your calls.</span>
+          <span data-ms>Sari kata langsung, minit mesyuarat AI segera dan carian peribadi terus di iPhone anda. Percuma dan tanpa had luar talian dalam Mod Peribadi, tanpa bot menyertai panggilan anda.</span>
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="cta-pill cta-appstore" href="https://apps.apple.com/app/id6845540757">
+            <svg class="apple-mark" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.97 1.01-3.12-.98.04-2.18.65-2.88 1.48-.63.73-1.18 1.9-1.03 3.02 1.1.08 2.22-.56 2.9-1.38"/></svg>
+            <span data-en>Download on the App Store</span>
+            <span data-ms>Muat turun di App Store</span>
+          </a>
+          <a class="cta-ghost" href="#features">
+            <span data-en>Explore features</span>
+            <span data-ms>Lihat ciri</span>
+          </a>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
+        <p class="hero-cta-note">
+          <span data-en>Free to start. Private mode is offline and unlimited on your iPhone.</span>
+          <span data-ms>Percuma untuk mula. Mod Peribadi berfungsi luar talian tanpa had di iPhone anda.</span>
+        </p>
 
-<!-- Section 1: On Your iPhone -->
-<section id="no-hardware">
-  <div class="hw-band">
-    <div>
-      <div class="eyebrow"><span data-en>Your iPhone is already enough</span><span data-ms>iPhone anda sudah mencukupi</span></div>
-      <h2><span data-en>No separate recorder to buy, carry or charge.</span><span data-ms>Tak perlu beli, bawa atau cas perakam berasingan.</span></h2>
-      <p class="sub" style="margin-bottom:0"><span data-en>The iPhone you already carry records clear speech, shows live captions as people talk, and works offline in Private mode.</span><span data-ms>iPhone yang sudah anda bawa boleh merakam suara dengan jelas, memaparkan sari kata langsung semasa orang bercakap, dan berfungsi luar talian dalam Mod Peribadi.</span></p>
-    </div>
-
-    <div class="matrix" role="list" aria-label="What you get on your iPhone">
-      <div class="mx-row" role="listitem">
-        <div><span data-en>What you get on your iPhone</span><span data-ms>Apa yang anda dapat di iPhone anda</span></div>
-        <div>Otonotes</div>
-      </div>
-      <div class="mx-row" role="listitem">
-        <div class="feat"><span data-en>Extra device to buy and charge</span><span data-ms>Peranti tambahan untuk dibeli dan dicas</span></div>
-        <div class="oto"><span data-en>✓ None</span><span data-ms>✓ Tiada</span></div>
-      </div>
-      <div class="mx-row" role="listitem">
-        <div class="feat"><span data-en>Live captions as people talk</span><span data-ms>Sari kata langsung semasa orang bercakap</span></div>
-        <div class="oto"><span data-en>✓ Real time</span><span data-ms>✓ Masa nyata</span></div>
-      </div>
-      <div class="mx-row" role="listitem">
-        <div class="feat"><span data-en>Free offline Private mode</span><span data-ms>Mod Peribadi luar talian percuma</span></div>
-        <div class="oto"><span data-en>✓ Unlimited</span><span data-ms>✓ Tanpa had</span></div>
-      </div>
-      <div class="mx-row" role="listitem">
-        <div class="feat"><span data-en>Works with your AirPods and iPhone mic</span><span data-ms>Guna AirPods dan mikrofon iPhone</span></div>
-        <div class="oto"><span data-en>✓ Built in</span><span data-ms>✓ Terbina dalam</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Section 2: Asymmetric Bento Grid -->
-<section id="features">
-  <div class="eyebrow"><span data-en>Built for real conversations</span><span data-ms>Dibina untuk perbualan sebenar</span></div>
-  <h2><span data-en>Live captions now. Effortless notes after you stop.</span><span data-ms>Sari kata langsung. Nota mudah selepas berhenti.</span></h2>
-  <p class="sub"><span data-en>Designed for office meetings, university lectures, clinic visits, and everyday deaf &amp; hard-of-hearing captioning.</span><span data-ms>Direka untuk mesyuarat pejabat, kuliah universiti, temu janji klinik dan sokongan pendengaran harian.</span></p>
-
-  <div class="bento">
-    <div class="tile span-7" style="--c:var(--s1)">
-      <div>
-        <span class="tile-tag"><span data-en>Noise-Reduced Live Captions</span><span data-ms>Sari Kata Kurang Hingar</span></span>
-        <h3><span data-en>Helps reduce background noise.</span><span data-ms>Membantu mengurangkan bunyi latar.</span></h3>
-        <p><span data-en>Real-time noise reduction helps reduce background sound such as AC hum and traffic. Results depend on the room, the microphone and how people speak, and noisy rooms can still lower accuracy.</span><span data-ms>Pengurangan hingar masa nyata membantu mengurangkan bunyi latar seperti penghawa dingin dan trafik. Hasil bergantung pada bilik, mikrofon dan cara orang bercakap, dan bilik bising masih boleh menjejaskan ketepatan.</span></p>
-      </div>
-      <div class="mini-ui" aria-hidden="true">
-        <div class="mini-wave">
-          <span><span data-en>Room noise suppressed</span><span data-ms>Hingar latar ditapis</span></span>
-          <div class="bars noise"><i style="--h:14px"></i><i style="--h:18px"></i><i style="--h:12px"></i><i style="--h:16px"></i><i style="--h:15px"></i></div>
-          <span>→</span>
-          <div class="bars"><i style="--h:6px"></i><i style="--h:18px"></i><i style="--h:22px"></i><i style="--h:12px"></i><i style="--h:20px"></i><i style="--h:8px"></i></div>
-        </div>
-        <div class="mini-bubble" style="--c:var(--s1)"><b>Aisyah</b><span data-en>Let's confirm the launch checklist before 3pm today.</span><span data-ms>Jom sahkan senarai semak pelancaran sebelum pukul 3 petang.</span></div>
-      </div>
-    </div>
-
-    <div class="tile span-5" style="--c:var(--s2)">
-      <div>
-        <span class="tile-tag"><span data-en>On-Device AI Minutes</span><span data-ms>Minit AI Pada Peranti</span></span>
-        <h3><span data-en>Structured notes straight to WhatsApp.</span><span data-ms>Nota tersusun terus ke WhatsApp.</span></h3>
-        <p><span data-en>Generate Overview, Decisions, and checkable Action Items on your iPhone, then open WhatsApp in one tap to send to any chat or group.</span><span data-ms>Jana Ringkasan, Keputusan dan Tindakan bertanda di iPhone, lalu buka WhatsApp dalam satu tekan untuk hantar ke mana-mana grup.</span></p>
-      </div>
-      <div class="mini-ui" aria-hidden="true">
-        <div class="mini-task"><span><span class="mini-check">☑</span><span data-en>Hafiz: Share Q4 budget by Fri</span><span data-ms>Hafiz: Kongsi bajet Q4 Jumaat ini</span></span></div>
-        <span class="wa-chip"><span data-en>↗ Share to WhatsApp</span><span data-ms>↗ Hantar ke WhatsApp</span></span>
-      </div>
-    </div>
-
-    <div class="tile span-5" style="--c:var(--s3)">
-      <div>
-        <span class="tile-tag"><span data-en>Otto Room · Nearby Multi-Mic</span><span data-ms>Otto Room · Pelbagai Mikrofon</span></span>
-        <h3><span data-en>One meeting, everyone's iPhone mic, real names.</span><span data-ms>Satu mesyuarat, mikrofon setiap iPhone, nama sebenar.</span></h3>
-        <p><span data-en>Host a local Otto Room over encrypted Wi-Fi and Bluetooth so every Otto's iPhone picks up their own voice clearly with avatars, alongside Action Button and Dynamic Island.</span><span data-ms>Buka Otto Room tempatan melalui Wi-Fi dan Bluetooth disulitkan supaya setiap iPhone menangkap suara sendiri dengan jelas bersama avatar, selain Butang Tindakan dan Dynamic Island.</span></p>
-      </div>
-      <div class="mini-ui" aria-hidden="true">
-        <div class="island-demo"><span style="display:inline-flex;align-items:center;gap:8px"><span class="rec-dot"></span>Otto Room · 4 Ottos</span><span style="color:var(--muted);font-variant-numeric:tabular-nums">04:18</span></div>
-        <div class="chip-row">
-          <span class="chip accent">Aisyah</span>
-          <span class="chip">Daniel</span>
-          <span class="chip">Mei Ling</span>
-          <span class="chip">Action Button</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="tile span-7" style="--c:var(--s4)">
-      <div>
-        <span class="tile-tag"><span data-en>Playback, Subtitles &amp; Accessibility</span><span data-ms>Main Balik, Sari Kata &amp; Aksesibiliti</span></span>
-        <h3><span data-en>Tap any line to hear it clearly, or read in your language.</span><span data-ms>Tekan mana-mana baris untuk dengar semula, atau baca dalam bahasa anda.</span></h3>
-        <p><span data-en>Speech-boosted playback with 1.5×/2× speed, Skip Silence, Markers, on-device translated subtitles, Custom Vocabulary, and full-screen Type to Reply with Flip Screen and Speak Aloud for Deaf and hard-of-hearing Ottos.</span><span data-ms>Main balik suara diperjelas dengan kelajuan 1.5×/2×, Langkau Senyap, Penanda, terjemahan pada peranti, Kosa Kata Tersuai, serta Taip untuk Balas skrin penuh dengan Putar Skrin dan Suara untuk komuniti pekak dan kurang pendengaran.</span></p>
-      </div>
-      <div class="mini-ui" aria-hidden="true">
-        <div class="chip-row">
-          <span class="chip accent">Type to Reply</span>
-          <span class="chip">1.5× Speed</span>
-          <span class="chip">Skip Silence</span>
-          <span class="chip">Custom Vocab</span>
-          <span class="chip"><span data-en>Original kept</span><span data-ms>Asal dikekalkan</span></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Section 3: Languages Showcase -->
-<section id="languages" class="lang-sec">
-  <div class="eyebrow"><span data-en>Automatic language detection</span><span data-ms>Pengesanan bahasa automatik</span></div>
-  <h2><span data-en>Made for conversations that mix languages.</span><span data-ms>Dibuat untuk perbualan yang bercampur bahasa.</span></h2>
-  <p class="sub"><span data-en>Meetings do not stay in one language. Accurate mode supports 63 languages, has mixed-language recognition turned on and is tuned mainly for English, Malay, Mandarin and Tamil. Accuracy varies, and the supported language list may change over time.</span><span data-ms>Mesyuarat tak kekal dalam satu bahasa. Mod Accurate menyokong 63 bahasa, mengaktifkan pengecaman campuran bahasa dan ditala terutamanya untuk Inggeris, Melayu, Mandarin dan Tamil. Ketepatan berbeza-beza, dan senarai bahasa boleh berubah dari semasa ke semasa.</span></p>
-  <div class="lang-primary">
-    <span>English</span>
-    <span>Bahasa Melayu</span>
-    <span>Manglish</span>
-    <span>中文 Mandarin</span>
-    <span>தமிழ் Tamil</span>
-  </div>
-</section>
-
-<!-- Section 4: Connected Horizontal Rail -->
-<section>
-  <div class="eyebrow"><span data-en>Three-step flow</span><span data-ms>Aliran tiga langkah</span></div>
-  <h2><span data-en>From spoken conversation to sent minutes in seconds.</span><span data-ms>Dari perbualan ke minit dihantar dalam beberapa saat.</span></h2>
-  <div class="rail">
-    <div class="node" style="--c:var(--s1)">
-      <div class="node-num">1</div>
-      <h3><span data-en>Tap once or press Action Button</span><span data-ms>Tekan sekali atau Butang Tindakan</span></h3>
-      <p><span data-en>Captions flow into colour-coded bubbles in real time, with automatic speaker labels that can be imperfect while your screen stays awake and auto-saves locally.</span><span data-ms>Sari kata muncul dalam buih berkod warna secara langsung, dengan label penutur automatik yang mungkin tidak sempurna sambil skrin kekal aktif dan disimpan secara tempatan.</span></p>
-    </div>
-    <div class="node" style="--c:var(--s2)">
-      <div class="node-num">2</div>
-      <h3><span data-en>Review instant title &amp; minutes</span><span data-ms>Semak tajuk &amp; minit serta-merta</span></h3>
-      <p><span data-en>When you stop, Otonotes generates a smart title, duration, word &amp; speaker stats, and on-device AI summaries in 4 templates.</span><span data-ms>Apabila berhenti, Otonotes menjana tajuk pintar, statistik tempoh, perkataan, penutur dan ringkasan AI pada peranti dalam 4 templat.</span></p>
-    </div>
-    <div class="node" style="--c:var(--s3)">
-      <div class="node-num">3</div>
-      <h3><span data-en>Send straight to WhatsApp or PDF</span><span data-ms>Hantar terus ke WhatsApp atau PDF</span></h3>
-      <p><span data-en>Check off tasks, tap Share to WhatsApp to pick your chat or team group directly, or export a clean formatted PDF.</span><span data-ms>Tanda tugasan, tekan Hantar ke WhatsApp untuk pilih terus kenalan atau grup, atau eksport PDF yang kemas.</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- Section 5: Unified Privacy Ledger -->
-<section id="privacy">
-  <div class="eyebrow"><span data-en>Where your data goes</span><span data-ms>Ke mana data anda pergi</span></div>
-  <h2><span data-en>Choose how your audio is processed.</span><span data-ms>Pilih cara audio anda diproses.</span></h2>
-  <p class="sub"><span data-en>Private mode records and transcribes on your iPhone, offline after a one-time voice model download. If you select a language in Private mode, no audio goes to a speech service. Accurate mode sends that recording's live audio to a third-party speech provider. You can switch back to Private anytime.</span><span data-ms>Mod Peribadi merakam dan menyalin di iPhone anda, luar talian selepas model suara dimuat turun sekali sahaja. Jika anda memilih bahasa dalam mod Peribadi, audio tidak dihantar ke perkhidmatan pertuturan. Mod Accurate menghantar audio langsung rakaman itu ke pembekal pertuturan pihak ketiga. Anda boleh tukar balik ke Peribadi bila-bila masa.</span></p>
-
-  <div class="ledger">
-    <div class="shield-bar">
-      <div class="shield-head">
-        <strong><span data-en>Local processing and cloud services are different things</span><span data-ms>Pemprosesan tempatan dan perkhidmatan awan adalah dua perkara berbeza</span></strong>
-        <span><span data-en>Here is what stays on your iPhone, what goes to the cloud, and what you can switch off.</span><span data-ms>Ini yang kekal di iPhone anda, yang dihantar ke awan, dan yang boleh anda matikan.</span></span>
-      </div>
-      <div class="shield-pillars">
-        <div class="shield-pillar">
-          <b><span data-en>Audio stays on your iPhone</span><span data-ms>Audio kekal di iPhone anda</span></b>
-          <span><span data-en>Audio files stay on your iPhone. By default, transcripts, summaries and templates sync only to your own private iCloud, and you can turn that off in Settings.</span><span data-ms>Fail audio kekal di iPhone anda. Secara lalai, transkrip, ringkasan dan templat hanya disegerak ke iCloud peribadi anda sendiri, dan anda boleh matikannya dalam Tetapan.</span></span>
-        </div>
-        <div class="shield-pillar">
-          <b><span data-en>Speech recognition on your iPhone</span><span data-ms>Pengecaman ucapan di iPhone anda</span></b>
-          <span><span data-en>Pick a language and Private mode recognizes speech on your iPhone. In Auto, if no on-device recognizer is available, iOS may use Apple's speech service. Accurate cloud transcription is optional, per recording, and sends audio to a third-party speech provider.</span><span data-ms>Pilih bahasa dan Mod Peribadi mengecam ucapan di iPhone anda. Dalam Auto, jika tiada pengecam pada peranti, iOS mungkin menggunakan perkhidmatan pertuturan Apple. Transkripsi awan Accurate adalah pilihan, bagi setiap rakaman, dan menghantar audio ke pembekal pertuturan pihak ketiga.</span></span>
-        </div>
-        <div class="shield-pillar">
-          <b><span data-en>AI minutes on your iPhone &amp; easy delete</span><span data-ms>Minit AI di iPhone &amp; padam dengan mudah</span></b>
-          <span><span data-en>Summaries are generated on your iPhone. If iCloud sync is on, transcripts and summaries sync to your private iCloud, and you can turn it off in Settings. Delete any note or account anytime.</span><span data-ms>Ringkasan dijana di iPhone anda. Jika segerak iCloud dihidupkan, transkrip dan ringkasan disegerak ke iCloud peribadi anda, dan anda boleh mematikannya dalam Tetapan. Padam nota atau akaun bila-bila masa.</span></span>
-        </div>
-      </div>
-    </div>
-    <div class="ledger-cols">
-      <div class="ledger-col">
-        <span class="plan-tag" data-en>Free, works offline</span><span class="plan-tag" data-ms>Percuma, berfungsi luar talian</span>
-        <h3><span data-en>Private Mode</span><span data-ms>Mod Peribadi</span></h3>
-        <p class="price"><span data-en>Free &amp; unlimited on your iPhone · No account required</span><span data-ms>Percuma &amp; tanpa had · Tidak perlu akaun</span></p>
-        <ul>
-          <li><span data-en>Works offline after a one-time voice model download. Summaries are generated on your iPhone.</span><span data-ms>Berfungsi luar talian selepas model suara dimuat turun sekali sahaja. Ringkasan dijana di iPhone anda.</span></li>
-          <li><span data-en>Best for single-language notes. Pick your preferred language for on-device recognition and sharper offline results.</span><span data-ms>Sesuai untuk nota satu bahasa. Pilih bahasa pilihan anda untuk pengecaman pada peranti dan hasil luar talian yang lebih tepat.</span></li>
-          <li><span data-en>Honest note: smaller on-device models can still struggle with fast mixed-language speech. Switch to Accurate anytime.</span><span data-ms>Nota jujur: model luar talian pada telefon masih kurang tajam untuk perbualan bercampur bahasa yang laju. Tukar ke Accurate bila-bila masa.</span></li>
+        <ul class="hero-proof" aria-label="Highlights">
+          <li>
+            <span class="proof-dot dot-mint" aria-hidden="true"></span>
+            <span data-en>Free unlimited offline mode</span>
+            <span data-ms>Mod luar talian percuma tanpa had</span>
+          </li>
+          <li>
+            <span class="proof-dot dot-coral" aria-hidden="true"></span>
+            <span data-en>No meeting bots</span>
+            <span data-ms>Tiada bot mesyuarat</span>
+          </li>
+          <li>
+            <span class="proof-dot dot-sky" aria-hidden="true"></span>
+            <span data-en>63 languages, auto-detected</span>
+            <span data-ms>63 bahasa, dikesan automatik</span>
+          </li>
+          <li>
+            <span class="proof-dot dot-amber" aria-hidden="true"></span>
+            <span data-en>On-device AI minutes</span>
+            <span data-ms>Minit AI pada peranti</span>
+          </li>
         </ul>
       </div>
-      <div class="ledger-col">
-        <span class="plan-tag" data-en>Built for mixed-language meetings · 30 free mins (+15 with referral)</span><span class="plan-tag" data-ms>Dibina untuk mesyuarat berbilang bahasa · 30 min percuma (+15 dengan rujukan)</span>
-        <h3><span data-en>Accurate Mode (cloud transcription)</span><span data-ms>Mod Accurate (transkripsi awan)</span></h3>
-        <p class="price"><span data-en>30 mins free · Invite Ottos for +15 mins · Pro: 6 hrs/mo · +8h top-ups never expire</span><span data-ms>30 min percuma · Jemput Ottos untuk +15 min · Pro: 6 jam/bln · Tambah 8 jam, tiada tarikh luput</span></p>
-        <ul>
-          <li><span data-en>63 languages in Accurate mode. Mixed-language recognition is on, tuned mainly for English, Malay, Mandarin and Tamil. Accuracy varies.</span><span data-ms>63 bahasa dalam mod Accurate. Pengecaman campuran bahasa diaktifkan, ditala terutamanya untuk Inggeris, Melayu, Mandarin dan Tamil. Ketepatan berbeza-beza.</span></li>
-          <li><span data-en>Automatic speaker labels. Live labels are less accurate than after-the-fact processing, can mix up speakers, and may be less reliable in noisy or overlapping speech.</span><span data-ms>Label penutur automatik. Label langsung kurang tepat berbanding pemprosesan selepas rakaman, boleh tersilap penutur, dan kurang boleh dipercayai dalam suara bising atau bertindih.</span></li>
-          <li><span data-en>During an Accurate recording, live audio and your Custom Vocabulary terms leave your iPhone and are sent to a third-party speech provider over an encrypted connection. The provider handles it under its own terms and privacy policy.</span><span data-ms>Semasa rakaman Accurate, audio langsung dan istilah Kosa Kata Khas anda keluar dari iPhone anda dan dihantar ke pembekal pertuturan pihak ketiga melalui sambungan disulitkan. Pembekal itu mengendalikannya mengikut terma dan dasar privasinya sendiri.</span></li>
-        </ul>
+
+      <!-- Frameless 3D Interactive Product Stage -->
+      <div class="hero-stage-wrap">
+        <div class="hero-3d-stage" id="hero-3d-stage" data-mode="private">
+          <div class="float-badge float-badge-top" aria-hidden="true">
+            <span class="signal-icon-pill">
+              <svg class="icon-plane" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+              <svg class="icon-spark" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>
+            </span>
+            <span class="badge-private-text"><span data-en>Offline · Audio stays on iPhone</span><span data-ms>Luar talian · Audio kekal di iPhone</span></span>
+            <span class="badge-accurate-text"><span data-en>63 languages · Speaker labels</span><span data-ms>63 bahasa · Label penutur</span></span>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-card-header">
+              <div class="stage-mode-switch" role="group" aria-label="Preview mode">
+                <button type="button" class="stage-mode-btn is-active" data-hero-mode="private" aria-pressed="true">
+                  <span class="mode-dot" aria-hidden="true"></span>
+                  <span data-en>Private</span><span data-ms>Peribadi</span>
+                </button>
+                <button type="button" class="stage-mode-btn" data-hero-mode="accurate" aria-pressed="false">
+                  <span class="mode-dot" aria-hidden="true"></span>
+                  <span>Accurate</span>
+                </button>
+              </div>
+              <div class="stage-rec-meta">
+                <span class="rec-dot" aria-hidden="true"></span>
+                <span class="stage-timer" id="hero-timer">00:24</span>
+              </div>
+            </div>
+
+            <div class="stage-wave-box" aria-hidden="true">
+              <canvas id="hero-wave-canvas" class="wave-canvas" width="460" height="72"></canvas>
+              <div class="wave-fallback-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <ol class="hero-captions" id="hero-captions" aria-label="Live caption preview">
+              <li class="hero-cap" style="--speaker: var(--coral);">
+                <div class="cap-meta">
+                  <span class="cap-speaker"><span data-en>Speaker 1</span><span data-ms>Penutur 1</span></span>
+                  <span class="cap-lang">EN</span>
+                  <span class="cap-time">00:04</span>
+                </div>
+                <p>Let's lock the launch date for next Friday.</p>
+              </li>
+              <li class="hero-cap" style="--speaker: var(--mint);">
+                <div class="cap-meta">
+                  <span class="cap-speaker"><span data-en>Speaker 2</span><span data-ms>Penutur 2</span></span>
+                  <span class="cap-lang">BM</span>
+                  <span class="cap-time">00:11</span>
+                </div>
+                <p lang="ms">Setuju. Aisyah akan hantar dek akhir sebelum Rabu.</p>
+              </li>
+              <li class="hero-cap" style="--speaker: var(--sky);">
+                <div class="cap-meta">
+                  <span class="cap-speaker"><span data-en>Speaker 3</span><span data-ms>Penutur 3</span></span>
+                  <span class="cap-lang" lang="zh">中文</span>
+                  <span class="cap-time">00:19</span>
+                </div>
+                <p lang="zh">好的，我周一发布检查清单。<span class="live-cursor" aria-hidden="true"></span></p>
+              </li>
+            </ol>
+          </div>
+
+          <div class="float-minutes-card" aria-hidden="true">
+            <div class="float-minutes-head">
+              <span class="oto-pill">Oto</span>
+              <span class="float-minutes-title"><span data-en>Instant Minutes</span><span data-ms>Minit Segera</span></span>
+              <span class="on-device-tag"><span data-en>On-device AI</span><span data-ms>AI peranti</span></span>
+            </div>
+            <ul class="float-minutes-list">
+              <li><span class="check-dot coral"></span><span data-en>Launch locked for next Friday</span><span data-ms>Pelancaran dimuktamadkan Jumaat depan</span></li>
+              <li><span class="check-dot mint"></span><span data-en>Aisyah to send final deck by Wed</span><span data-ms>Aisyah hantar dek akhir sebelum Rabu</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Final CTA -->
-<section style="border-top:0;padding-top:24px">
-  <div class="end-card">
-    <img src="logo.svg" alt="Otonotes logo">
-    <h2><span data-en>Ready for your next meeting?</span><span data-ms>Bersedia untuk mesyuarat seterusnya?</span></h2>
-    <p class="sub" style="margin:0 auto 28px"><span data-en>Start with unlimited offline recording in Private mode or try 30 free minutes of Accurate transcription.</span><span data-ms>Rakam tanpa had di luar talian dalam mod Peribadi atau cuba 30 minit transkripsi Accurate percuma.</span></p>
-    <a class="cta" href="https://apps.apple.com/app/id6845540757"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 1c.1 2.6-2.2 5.1-4.7 5 0-2.5 2-4.7 4.7-5ZM21 17c-.6 1.7-2.6 5.8-5 5.8-1.4 0-2.1-.9-3.9-.9-1.6 0-2.7.9-4 .9C5.3 22.8 2 16.7 2 12.5 2 8.8 4.4 6 7.7 6c1.7 0 3 1.1 4.2 1.1S14.7 6 16.5 6c2.1 0 3.8 1 4.8 2.4-3.9 2.3-3.6 7 .3 8.5Z"/></svg><span data-en>Download on the App Store</span><span data-ms>Muat turun di App Store</span></a>
-  </div>
-</section>
+  <!-- SECTION 2: WHY OTONOTES BENTO SHOWCASE -->
+  <section class="section bento-section" id="features" data-reveal aria-labelledby="bento-heading">
+    <div class="wrap">
+      <div class="section-header">
+        <p class="eyebrow"><span data-en>Why Otonotes</span><span data-ms>Mengapa Otonotes</span></p>
+        <h2 id="bento-heading">
+          <span data-en>Everything other note apps get <span class="headline-accent">wrong</span>, fixed.</span>
+          <span data-ms>Segala kelemahan aplikasi nota lain, <span class="headline-accent">diperbaiki</span>.</span>
+        </h2>
+        <p class="section-lead">
+          <span data-en>No cloud paywalls just to record. No awkward bots crashing your calls. No hunting through language dropdowns. Just tap once and stay present.</span>
+          <span data-ms>Tiada sekatan awan hanya untuk merakam. Tiada bot canggung menyertai panggilan. Tiada menu pilihan bahasa. Hanya tekan sekali dan kekal fokus.</span>
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Bento 1 (Wide): Private Mode Offline Vault -->
+        <article class="bento-card bento-wide bento-private" data-tilt-card>
+          <div class="bento-copy">
+            <span class="bento-tag tag-mint"><span data-en>Free &amp; Unlimited</span><span data-ms>Percuma &amp; Tanpa Had</span></span>
+            <h3><span data-en>Private mode runs 100% offline on your iPhone.</span><span data-ms>Mod Peribadi berjalan 100% luar talian di iPhone anda.</span></h3>
+            <p><span data-en>Speech is recognized directly on your iPhone, even on a flight or in a basement boardroom. Your audio never leaves your device.</span><span data-ms>Ucapan dikenal pasti terus di iPhone anda, walaupun di dalam pesawat atau bilik mesyuarat tanpa isyarat. Audio anda tidak pernah meninggalkan peranti anda.</span></p>
+          </div>
+          <div class="bento-viz offline-viz" aria-hidden="true">
+            <div class="offline-enclave">
+              <div class="enclave-rings">
+                <span class="ring r1"></span>
+                <span class="ring r2"></span>
+                <span class="ring r3"></span>
+              </div>
+              <div class="enclave-core">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>iPhone</span>
+              </div>
+              <div class="offline-pill-row">
+                <span class="viz-pill"><span class="rec-dot"></span><span data-en>0 bytes uploaded</span><span data-ms>0 bait dimuat naik</span></span>
+                <span class="viz-pill viz-pill-mint"><span data-en>Airplane-mode ready</span><span data-ms>Sedia mod pesawat</span></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 2: 63 Languages Orbital Visualizer -->
+        <article class="bento-card bento-langs" data-tilt-card>
+          <div class="bento-copy">
+            <span class="bento-tag tag-sky"><span data-en>Accurate Mode</span><span data-ms>Mod Accurate</span></span>
+            <h3><span data-en>Zero language menus. <span class="inline-counter" data-count-to="63">63</span> languages detected automatically.</span><span data-ms>Tiada menu bahasa. <span class="inline-counter" data-count-to="63">63</span> bahasa dikesan automatik.</span></h3>
+            <p><span data-en>Switch to Accurate mode whenever every word counts, with speaker labels and seamless mixed-language captions.</span><span data-ms>Tukar ke Mod Accurate bila setiap perkataan penting, dengan label penutur dan sari kata berbilang bahasa yang lancar.</span></p>
+          </div>
+          <div class="bento-viz orbit-viz" aria-hidden="true">
+            <div class="lang-orbit-stage">
+              <div class="orbit-ring">
+                <span class="orbit-chip c1">EN</span>
+                <span class="orbit-chip c2">BM</span>
+                <span class="orbit-chip c3" lang="zh">中文</span>
+                <span class="orbit-chip c4" lang="ta">தமிழ்</span>
+                <span class="orbit-chip c5">日本語</span>
+                <span class="orbit-chip c6">한국어</span>
+              </div>
+              <div class="orbit-center">
+                <span class="orbit-num" data-count-to="63">63</span>
+                <span class="orbit-sub"><span data-en>languages</span><span data-ms>bahasa</span></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 3: No Awkward Meeting Bots -->
+        <article class="bento-card bento-nobots" data-tilt-card>
+          <div class="bento-copy">
+            <span class="bento-tag tag-coral"><span data-en>Zero Friction</span><span data-ms>Tanpa Gangguan</span></span>
+            <h3><span data-en>No bots crashing your meetings.</span><span data-ms>Tiada bot menceroboh mesyuarat anda.</span></h3>
+            <p><span data-en>Works across in-person tables, cafes, lectures, and calls, quietly capturing from your iPhone with nothing joining your calendar invite.</span><span data-ms>Berfungsi di meja mesyuarat, kafe, kuliah dan panggilan, merakam secara senyap dari iPhone anda tanpa sebarang bot menyertai jemputan kalendar.</span></p>
+          </div>
+          <div class="bento-viz nobot-viz" aria-hidden="true">
+            <div class="bot-toast-crossed">
+              <svg class="bot-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1" fill="currentColor"/><circle cx="14.5" cy="13.5" r="1" fill="currentColor"/></svg>
+              <span class="bot-text"><span data-en>"AI Notetaker Bot" wants to join...</span><span data-ms>"Bot Nota AI" ingin menyertai...</span></span>
+              <span class="strike-line"></span>
+            </div>
+            <div class="oto-quiet-toast">
+              <span class="oto-mini-bars"><span></span><span></span><span></span></span>
+              <span><span data-en>Otonotes · Quietly listening on iPhone</span><span data-ms>Otonotes · Mendengar senyap di iPhone</span></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 4 (Wide): Interactive 8 Summary Styles + Custom Templates -->
+        <article class="bento-card bento-wide bento-summaries" data-tilt-card>
+          <div class="bento-copy">
+            <span class="bento-tag tag-amber"><span data-en>On-Device AI</span><span data-ms>AI Pada Peranti</span></span>
+            <h3><span data-en>Meeting ends. Minutes are already written.</span><span data-ms>Tamat mesyuarat. Minit sudah sedia.</span></h3>
+            <p><span data-en>Pick from 8 built-in summary styles or craft your own template. Every summary is generated privately on your iPhone.</span><span data-ms>Pilih daripada 8 gaya ringkasan terbina dalam atau cipta templat sendiri. Setiap ringkasan dijana secara peribadi di iPhone anda.</span></p>
+            <div class="template-tabs" role="group" aria-label="Summary styles">
+              <button type="button" class="tpl-chip is-active" data-tpl="standup" aria-pressed="true"><span data-en>Standup</span><span data-ms>Standup</span></button>
+              <button type="button" class="tpl-chip" data-tpl="client" aria-pressed="false"><span data-en>Client Call</span><span data-ms>Panggilan Klien</span></button>
+              <button type="button" class="tpl-chip" data-tpl="lecture" aria-pressed="false"><span data-en>Lecture</span><span data-ms>Kuliah</span></button>
+              <button type="button" class="tpl-chip" data-tpl="decision" aria-pressed="false"><span data-en>Decision Log</span><span data-ms>Log Keputusan</span></button>
+              <button type="button" class="tpl-chip" data-tpl="oneonone" aria-pressed="false"><span data-en>1-on-1</span><span data-ms>1-ke-1</span></button>
+              <button type="button" class="tpl-chip" data-tpl="interview" aria-pressed="false"><span data-en>Interview</span><span data-ms>Temu Bual</span></button>
+              <button type="button" class="tpl-chip" data-tpl="sales" aria-pressed="false"><span data-en>Sales Call</span><span data-ms>Panggilan Jualan</span></button>
+              <button type="button" class="tpl-chip" data-tpl="general" aria-pressed="false"><span data-en>General</span><span data-ms>Umum</span></button>
+            </div>
+          </div>
+
+          <div class="bento-viz template-preview-stage">
+            <div class="live-template-card" id="live-template-card" aria-live="polite">
+              <div class="tpl-card-head">
+                <span class="oto-pill">Oto</span>
+                <span class="tpl-card-title" id="tpl-card-title">Standup Minutes</span>
+                <span class="tpl-card-badge"><span data-en>On-device</span><span data-ms>Peranti</span></span>
+              </div>
+              <div class="tpl-sections" id="tpl-sections">
+                <div class="tpl-sec">
+                  <h4>Highlights</h4>
+                  <p>Launch date locked for next Friday; onboarding screens ready for one final review.</p>
+                </div>
+                <div class="tpl-sec">
+                  <h4>Action Items</h4>
+                  <ul>
+                    <li>Aisyah: send final deck before Wednesday</li>
+                    <li>Mei Ling: publish release checklist on Monday</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LIVE MULTILINGUAL FLOW -->
+  <section class="section multilingual-section" id="live-demo" data-reveal aria-labelledby="demo-heading">
+    <div class="wrap">
+      <div class="section-header section-header-split">
+        <div>
+          <p class="eyebrow"><span data-en>Automatic Language Detection</span><span data-ms>Pengesanan Bahasa Automatik</span></p>
+          <h2 id="demo-heading">
+            <span data-en>Speak how you <span class="headline-accent">actually</span> speak.</span>
+            <span data-ms>Bercakap seperti <span class="headline-accent">kebiasaan</span> anda.</span>
+          </h2>
+          <p class="section-lead">
+            <span data-en>Switch between English, Malay, Mandarin, and Tamil mid-meeting without touching a setting. Otonotes follows every speaker and distills the conversation into structured minutes.</span>
+            <span data-ms>Tukar antara Bahasa Inggeris, Melayu, Mandarin dan Tamil di tengah mesyuarat tanpa menyentuh sebarang tetapan. Otonotes menjejaki setiap penutur dan menyusunnya menjadi minit yang jelas.</span>
+          </p>
+        </div>
+        <button type="button" class="replay-btn" id="replay-meeting-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span data-en>Replay live flow</span>
+          <span data-ms>Ulang aliran langsung</span>
+        </button>
+      </div>
+
+      <div class="meeting-panel" id="meeting-flow-panel">
+        <div class="panel-head">
+          <span class="panel-label" id="meeting-panel-label">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span data-en>Live mixed-language meeting · Accurate mode</span>
+            <span data-ms>Mesyuarat berbilang bahasa langsung · Mod Accurate</span>
+          </span>
+          <span class="flow-status-badge" id="flow-status-badge">
+            <span data-en>Auto-detecting languages</span>
+            <span data-ms>Mengesan bahasa automatik</span>
+          </span>
+        </div>
+
+        <div class="meeting-body">
+          <ol class="bubble-list" aria-labelledby="meeting-panel-label">
+            <li class="caption-bubble" data-step="1" style="--speaker: var(--coral);">
+              <span class="lang-chip">EN</span>
+              <p>Okay, let's lock the launch checklist today.</p>
+            </li>
+            <li class="caption-bubble" data-step="2" style="--speaker: var(--mint);">
+              <span class="lang-chip">BM</span>
+              <p lang="ms">Boleh. Saya hantar draf slaid petang ini.</p>
+            </li>
+            <li class="caption-bubble" data-step="3" style="--speaker: var(--amber);">
+              <span class="lang-chip" lang="zh">中文</span>
+              <p lang="zh">我明天把报告发给大家。</p>
+            </li>
+            <li class="caption-bubble" data-step="4" style="--speaker: var(--sky);">
+              <span class="lang-chip" lang="ta">தமிழ்</span>
+              <p lang="ta">நாளைக்கு அறிக்கையை அனுப்புகிறேன்.</p>
+            </li>
+            <li class="caption-bubble" data-step="5" style="--speaker: var(--coral);">
+              <span class="lang-chip">EN</span>
+              <p>Great. Decisions in the notes, please.</p>
+            </li>
+          </ol>
+
+          <div class="distill-connector" aria-hidden="true">
+            <svg class="distill-svg" viewBox="0 0 80 280" width="80" height="280" fill="none">
+              <path class="distill-path p1" d="M4 34 C44 34, 38 140, 76 140"/>
+              <path class="distill-path p2" d="M4 90 C44 90, 38 140, 76 140"/>
+              <path class="distill-path p3" d="M4 140 L76 140"/>
+              <path class="distill-path p4" d="M4 190 C44 190, 38 140, 76 140"/>
+              <path class="distill-path p5" d="M4 246 C44 246, 38 140, 76 140"/>
+              <circle class="distill-pulse" cx="76" cy="140" r="6"/>
+            </svg>
+          </div>
+
+          <article class="minutes-card" aria-labelledby="minutes-heading">
+            <header class="minutes-head">
+              <span class="oto-pill" aria-hidden="true">Oto</span>
+              <h3 id="minutes-heading"><span data-en>Structured Minutes</span><span data-ms>Minit Tersusun</span></h3>
+            </header>
+            <div class="minutes-group">
+              <h4><span data-en>Decisions</span><span data-ms>Keputusan</span></h4>
+              <ul>
+                <li><span data-en>Launch checklist locked</span><span data-ms>Senarai semak pelancaran dimuktamadkan</span></li>
+              </ul>
+            </div>
+            <div class="minutes-group">
+              <h4><span data-en>Action items</span><span data-ms>Item tindakan</span></h4>
+              <ul>
+                <li><span data-en>Send slides draft this afternoon</span><span data-ms>Hantar draf slaid petang ini</span></li>
+                <li><span data-en>Share report tomorrow</span><span data-ms>Kongsi laporan esok</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <p class="scene-footnote">
+          <span data-en>Mixed-language meetings, including Tamil, use Accurate mode.</span>
+          <span data-ms>Mesyuarat berbilang bahasa, termasuk Tamil, menggunakan Mod Accurate.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SIGNATURE SUPERPOWERS -->
+  <section class="section superpowers-section" id="superpowers" aria-labelledby="superpowers-heading">
+    <div class="wrap">
+      <div class="section-header">
+        <p class="eyebrow"><span data-en>Beyond Transcription</span><span data-ms>Lebih Daripada Transkripsi</span></p>
+        <h2 id="superpowers-heading">
+          <span data-en>Built for the way <span class="headline-accent">real</span> meetings happen.</span>
+          <span data-ms>Dibina untuk cara mesyuarat <span class="headline-accent">sebenar</span> berlangsung.</span>
+        </h2>
+      </div>
+
+      <!-- 4A: Ask Oto Interactive Private Q&A -->
+      <div class="feature-spotlight" id="feature-ask-oto" data-reveal>
+        <div class="spotlight-copy">
+          <span class="feature-kicker">01 · Ask Oto</span>
+          <h3><span data-en>Ask anything. Get cited answers from your notes.</span><span data-ms>Tanya apa sahaja. Dapatkan jawapan bersumber dari nota anda.</span></h3>
+          <p><span data-en>Forgot who promised what? Ask Oto across one meeting or your whole library. Answers are written privately on your iPhone with the exact quote and timestamp.</span><span data-ms>Lupa siapa janji apa? Tanya Oto merentasi satu mesyuarat atau seluruh pustaka anda. Jawapan ditulis secara peribadi di iPhone anda lengkap dengan petikan dan cap masa.</span></p>
+          <div class="prompt-pills" role="group" aria-label="Try an Ask Oto question">
+            <button type="button" class="prompt-pill is-active" data-ask="deck" aria-pressed="true">
+              <span data-en>"Who is sending the final deck?"</span>
+              <span data-ms>"Siapa yang menghantar dek akhir?"</span>
+            </button>
+            <button type="button" class="prompt-pill" data-ask="launch" aria-pressed="false">
+              <span data-en>"When is the launch date?"</span>
+              <span data-ms>"Bilakah tarikh pelancaran?"</span>
+            </button>
+            <button type="button" class="prompt-pill" data-ask="actions" aria-pressed="false">
+              <span data-en>"List all action items"</span>
+              <span data-ms>"Senaraikan semua item tindakan"</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="spotlight-stage">
+          <div class="ask-canvas" id="ask-oto-demo" aria-live="polite">
+            <div class="ask-canvas-bar">
+              <span class="ask-shield">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
+                <span data-en>On-device AI · Answers written on this iPhone</span>
+                <span data-ms>AI peranti · Jawapan ditulis di iPhone ini</span>
+              </span>
+            </div>
+            <div class="ask-bubble-user" id="ask-q-text">Who is sending the final deck, and when?</div>
+            <div class="ask-bubble-oto" id="ask-a-card">
+              <div class="ask-a-head">
+                <span class="oto-pill">Oto</span>
+                <span class="ask-a-meta"><span data-en>Grounded in your notes</span><span data-ms>Berdasarkan nota anda</span></span>
+              </div>
+              <ul class="ask-a-points" id="ask-a-points">
+                <li>Aisyah will send the final deck</li>
+                <li>Before Wednesday</li>
+              </ul>
+              <div class="ask-source-box">
+                <div class="ask-source-meta" id="ask-source-meta">Product sync · Aisyah · 0:20</div>
+                <p class="ask-source-quote" id="ask-source-quote">"Setuju. Aisyah akan hantar deck akhir sebelum hari Rabu."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4B: Otto Room Spatial Multi-Mic Mesh -->
+      <div class="feature-spotlight spotlight-reverse" id="feature-otto-room" data-reveal>
+        <div class="spotlight-copy">
+          <span class="feature-kicker">02 · Otto Room</span>
+          <h3><span data-en>One room. Every iPhone becomes a microphone.</span><span data-ms>Satu bilik. Setiap iPhone jadi mikrofon.</span></h3>
+          <p><span data-en>Stop passing one phone across a loud table. Nearby Ottos link up over encrypted local Wi-Fi and Bluetooth. Every person's iPhone picks up their own clear voice and streams live captions with real names.</span><span data-ms>Tak perlu lagi menghulur satu telefon di meja yang bising. Ottos berdekatan bersambung melalui Wi-Fi dan Bluetooth tempatan yang disulitkan. iPhone setiap orang merakam suara sendiri dengan jelas dan berkongsi sari kata langsung dengan nama sebenar.</span></p>
+          <p class="small-print"><span data-en>Anyone can join. Hosting a room is part of Pro.</span><span data-ms>Sesiapa boleh sertai. Menganjurkan bilik termasuk dalam Pro.</span></p>
+        </div>
+
+        <div class="spotlight-stage">
+          <div class="room-mesh-stage" aria-hidden="true">
+            <div class="mesh-floor-grid"></div>
+            <svg class="mesh-links-svg" viewBox="0 0 420 260" width="420" height="260" fill="none">
+              <defs>
+                <linearGradient id="meshGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#F49094" stop-opacity="0.2"/>
+                  <stop offset="50%" stop-color="#F49094" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#9FD8C8" stop-opacity="0.2"/>
+                </linearGradient>
+                <linearGradient id="meshGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9FD8C8" stop-opacity="0.2"/>
+                  <stop offset="50%" stop-color="#A9C8F5" stop-opacity="0.9"/>
+                  <stop offset="100%" stop-color="#F49094" stop-opacity="0.2"/>
+                </linearGradient>
+              </defs>
+              <line class="mesh-line" x1="88" y1="68" x2="210" y2="146" stroke="url(#meshGrad1)" stroke-width="2" stroke-dasharray="6 6"/>
+              <line class="mesh-line line-2" x1="332" y1="68" x2="210" y2="146" stroke="url(#meshGrad2)" stroke-width="2" stroke-dasharray="6 6"/>
+              <line class="mesh-line line-3" x1="88" y1="68" x2="332" y2="68" stroke="rgba(244,239,230,0.22)" stroke-width="1.5" stroke-dasharray="4 6"/>
+            </svg>
+
+            <div class="mesh-node node-a">
+              <span class="node-pulse coral"></span>
+              <span class="node-avatar coral">A</span>
+              <div class="node-info">
+                <strong>Aisyah</strong>
+                <span><span data-en>Host · Mic active</span><span data-ms>Hos · Mik aktif</span></span>
+              </div>
+            </div>
+
+            <div class="mesh-node node-b">
+              <span class="node-pulse mint"></span>
+              <span class="node-avatar mint">F</span>
+              <div class="node-info">
+                <strong>Farhan</strong>
+                <span><span data-en>Joined · Nearby</span><span data-ms>Menyertai · Berdekatan</span></span>
+              </div>
+            </div>
+
+            <div class="mesh-node node-c">
+              <span class="node-pulse sky"></span>
+              <span class="node-avatar sky">M</span>
+              <div class="node-info">
+                <strong>Mei Ling</strong>
+                <span><span data-en>Joined · Nearby</span><span data-ms>Menyertai · Berdekatan</span></span>
+              </div>
+            </div>
+
+            <div class="mesh-caption-bar">
+              <span class="mesh-enc-pill">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span data-en>Encrypted local Wi-Fi &amp; Bluetooth</span>
+                <span data-ms>Wi-Fi &amp; Bluetooth tempatan disulitkan</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4C: Native iOS Craft -->
+      <div class="feature-spotlight" id="feature-native-ios" data-reveal>
+        <div class="spotlight-copy">
+          <span class="feature-kicker">03 · Native iOS Craft</span>
+          <h3><span data-en>One press to capture. Synced to your iCloud.</span><span data-ms>Satu tekan untuk mula. Disegerak ke iCloud anda.</span></h3>
+          <p><span data-en>Start live captions in a split second from your Action Button, Control Center, or Lock Screen. A Live Activity keeps track while your phone stays pocket-ready. Transcripts, summaries, and templates sync to your private iCloud while audio stays on your iPhone.</span><span data-ms>Mulakan sari kata langsung dalam sekelip mata dari Butang Tindakan, Pusat Kawalan atau Skrin Kunci. Live Activity memantau rakaman anda setiap masa. Transkrip, ringkasan dan templat disegerak ke iCloud peribadi anda manakala audio kekal di iPhone.</span></p>
+          <ul class="native-chips">
+            <li><span data-en>Action Button</span><span data-ms>Butang Tindakan</span></li>
+            <li><span data-en>Control Center</span><span data-ms>Pusat Kawalan</span></li>
+            <li><span data-en>Live Activity</span><span data-ms>Live Activity</span></li>
+            <li><span data-en>Private iCloud Sync</span><span data-ms>iCloud Peribadi</span></li>
+          </ul>
+        </div>
+
+        <div class="spotlight-stage">
+          <div class="native-ios-stage" aria-hidden="true">
+            <div class="action-trigger-row">
+              <div class="tactile-btn-housing">
+                <span class="tactile-key"></span>
+                <span class="tactile-label"><span data-en>Action Button Pressed</span><span data-ms>Butang Tindakan Ditekan</span></span>
+              </div>
+              <span class="trigger-arrow">→</span>
+            </div>
+
+            <div class="ios-live-activity">
+              <div class="la-top">
+                <div class="la-brand">
+                  <img src="logo.svg" alt="" width="34" height="34" decoding="async">
+                  <div>
+                    <div class="la-title"><span class="rec-dot"></span> Otonotes · Private</div>
+                    <div class="la-sub">05:12 · <span data-en>Listening...</span><span data-ms>Mendengar...</span></div>
+                  </div>
+                </div>
+                <div class="la-controls">
+                  <span class="la-btn la-pause">❚❚</span>
+                  <span class="la-btn la-stop">■</span>
+                </div>
+              </div>
+              <div class="la-wave-strip">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="icloud-sync-strip">
+              <div class="sync-node">
+                <span class="sync-badge badge-local"><span data-en>Audio · Stays on iPhone</span><span data-ms>Audio · Kekal di iPhone</span></span>
+              </div>
+              <div class="sync-flow-track">
+                <span class="sync-dot d1"></span>
+                <span class="sync-dot d2"></span>
+                <span class="sync-dot d3"></span>
+              </div>
+              <div class="sync-node">
+                <span class="sync-badge badge-cloud"><span data-en>Notes &amp; Summaries → Private iCloud</span><span data-ms>Nota &amp; Ringkasan → iCloud Peribadi</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ONE CLEAN REAL-APP PREVIEW -->
+  <section class="section app-preview-section" id="app-preview" data-reveal aria-labelledby="preview-heading">
+    <div class="wrap preview-layout">
+      <div class="preview-copy">
+        <p class="eyebrow"><span data-en>Real iPhone Screens</span><span data-ms>Skrin iPhone Sebenar</span></p>
+        <h2 id="preview-heading">
+          <span data-en>Clean, fast, unmistakably <span class="headline-accent">native</span>.</span>
+          <span data-ms>Bersih, pantas, direka khas untuk <span class="headline-accent">iPhone</span>.</span>
+        </h2>
+        <p class="section-lead">
+          <span data-en>Tap through actual captures from Otonotes on iPhone. No clutter, no overlays, just crisp typography and instant controls.</span>
+          <span data-ms>Terokai tangkapan skrin sebenar Otonotes di iPhone. Tiada kekusutan, hanya tipografi jelas dan kawalan pantas.</span>
+        </p>
+
+        <div class="preview-tabs" role="group" aria-label="App screens">
+          <button type="button" class="preview-tab is-active" data-screen="listen" aria-pressed="true">
+            <strong><span data-en>Live Captions</span><span data-ms>Sari Kata Langsung</span></strong>
+            <span><span data-en>Private offline mode with speaker cards</span><span data-ms>Mod Peribadi luar talian dengan kad penutur</span></span>
+          </button>
+          <button type="button" class="preview-tab" data-screen="summary" aria-pressed="false">
+            <strong><span data-en>On-Device Minutes</span><span data-ms>Minit Pada Peranti</span></strong>
+            <span><span data-en>Overview, key points, and action items</span><span data-ms>Ringkasan, isi penting dan item tindakan</span></span>
+          </button>
+          <button type="button" class="preview-tab" data-screen="ask" aria-pressed="false">
+            <strong>Ask Oto</strong>
+            <span><span data-en>Private answers with timestamped sources</span><span data-ms>Jawapan peribadi dengan sumber bercap masa</span></span>
+          </button>
+          <button type="button" class="preview-tab" data-screen="room" aria-pressed="false">
+            <strong>Otto Room</strong>
+            <span><span data-en>Multi-mic nearby room over local Wi-Fi</span><span data-ms>Bilik berbilang mik melalui Wi-Fi tempatan</span></span>
+          </button>
+          <button type="button" class="preview-tab" data-screen="lock" aria-pressed="false">
+            <strong><span data-en>Lock Screen Live Activity</span><span data-ms>Live Activity Skrin Kunci</span></strong>
+            <span><span data-en>Pause or stop without unlocking</span><span data-ms>Jeda atau henti tanpa membuka kunci</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-device-col">
+        <div class="single-phone-showcase">
+          <div class="phone-bezel">
+            <div class="phone-screen capture-box">
+              <div class="screen-panel is-active" data-screen-panel="listen">
+                <picture class="screen-picture">
+                  <source type="image/avif" srcset="assets/img/screens/listen-private-live-780.avif 780w, assets/img/screens/listen-private-live-1170.avif 1170w" sizes="(max-width: 900px) 68vw, 276px">
+                  <source type="image/webp" srcset="assets/img/screens/listen-private-live-780.webp 780w, assets/img/screens/listen-private-live-1170.webp 1170w" sizes="(max-width: 900px) 68vw, 276px">
+                  <img class="screen-img" src="assets/img/screens/listen-private-live-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Otonotes Listen screen with live captions in Private mode" data-alt-en="Otonotes Listen screen with live captions in Private mode" data-alt-ms="Skrin Dengar Otonotes dengan sari kata langsung dalam Mod Peribadi">
+                </picture>
+              </div>
+              <div class="screen-panel" data-screen-panel="summary">
+                <picture class="screen-picture">
+                  <source type="image/avif" srcset="assets/img/screens/summary-minutes-780.avif 780w, assets/img/screens/summary-minutes-1170.avif 1170w" sizes="(max-width: 900px) 68vw, 276px">
+                  <source type="image/webp" srcset="assets/img/screens/summary-minutes-780.webp 780w, assets/img/screens/summary-minutes-1170.webp 1170w" sizes="(max-width: 900px) 68vw, 276px">
+                  <img class="screen-img" src="assets/img/screens/summary-minutes-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Otonotes summary screen showing structured meeting minutes on iPhone" data-alt-en="Otonotes summary screen showing structured meeting minutes on iPhone" data-alt-ms="Skrin ringkasan Otonotes yang memaparkan minit mesyuarat tersusun di iPhone">
+                </picture>
+              </div>
+              <div class="screen-panel" data-screen-panel="ask">
+                <picture class="screen-picture">
+                  <source type="image/avif" srcset="assets/img/screens/ask-oto-answer-780.avif 780w, assets/img/screens/ask-oto-answer-1170.avif 1170w" sizes="(max-width: 900px) 68vw, 276px">
+                  <source type="image/webp" srcset="assets/img/screens/ask-oto-answer-780.webp 780w, assets/img/screens/ask-oto-answer-1170.webp 1170w" sizes="(max-width: 900px) 68vw, 276px">
+                  <img class="screen-img" src="assets/img/screens/ask-oto-answer-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Ask Oto screen answering a question from saved meeting notes on iPhone" data-alt-en="Ask Oto screen answering a question from saved meeting notes on iPhone" data-alt-ms="Skrin Ask Oto yang menjawab soalan daripada nota mesyuarat tersimpan di iPhone">
+                </picture>
+              </div>
+              <div class="screen-panel" data-screen-panel="room">
+                <picture class="screen-picture">
+                  <source type="image/avif" srcset="assets/img/screens/otto-room-host-780.avif 780w, assets/img/screens/otto-room-host-1170.avif 1170w" sizes="(max-width: 900px) 68vw, 276px">
+                  <source type="image/webp" srcset="assets/img/screens/otto-room-host-780.webp 780w, assets/img/screens/otto-room-host-1170.webp 1170w" sizes="(max-width: 900px) 68vw, 276px">
+                  <img class="screen-img" src="assets/img/screens/otto-room-host-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="Otto Room host iPhone screen showing nearby multi-mic live captions" data-alt-en="Otto Room host iPhone screen showing nearby multi-mic live captions" data-alt-ms="Skrin iPhone hos Otto Room yang memaparkan sari kata langsung berbilang mikrofon">
+                </picture>
+              </div>
+              <div class="screen-panel" data-screen-panel="lock">
+                <picture class="screen-picture">
+                  <source type="image/avif" srcset="assets/img/screens/lock-live-activity-780.avif 780w, assets/img/screens/lock-live-activity-1170.avif 1170w" sizes="(max-width: 900px) 68vw, 276px">
+                  <source type="image/webp" srcset="assets/img/screens/lock-live-activity-780.webp 780w, assets/img/screens/lock-live-activity-1170.webp 1170w" sizes="(max-width: 900px) 68vw, 276px">
+                  <img class="screen-img" src="assets/img/screens/lock-live-activity-780.webp" width="780" height="1696" loading="lazy" decoding="async" alt="iPhone Lock Screen showing an active Otonotes Live Activity recording" data-alt-en="iPhone Lock Screen showing an active Otonotes Live Activity recording" data-alt-ms="Skrin Kunci iPhone yang memaparkan rakaman Live Activity Otonotes aktif">
+                </picture>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: PRIVACY + SIMPLE PLANS -->
+  <section class="section trust-plans-section" id="plans" data-reveal aria-labelledby="privacy-heading">
+    <div class="wrap">
+      <div class="privacy-banner" id="privacy">
+        <div class="privacy-intro">
+          <p class="eyebrow"><span data-en>Privacy by Design</span><span data-ms>Privasi Secara Rekaan</span></p>
+          <h2 id="privacy-heading"><span data-en>You decide what leaves your phone.</span><span data-ms>Anda tentukan apa yang keluar dari telefon anda.</span></h2>
+          <p><span data-en>Accurate mode asks before sending audio to a third-party speech provider, and you can change your mind anytime in Settings.</span><span data-ms>Mod Accurate meminta izin sebelum menghantar audio kepada penyedia pertuturan pihak ketiga, dan anda boleh ubah fikiran bila-bila masa dalam Tetapan.</span></p>
+        </div>
+        <ul class="consent-rows">
+          <li class="consent-row row-1">
+            <svg class="tick-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path class="tick-path" d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><span data-en>Private mode: audio stays on your iPhone</span><span data-ms>Mod Peribadi: audio kekal di iPhone anda</span></span>
+          </li>
+          <li class="consent-row row-2">
+            <svg class="tick-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path class="tick-path" d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><span data-en>Accurate mode: only when you turn it on</span><span data-ms>Mod Accurate: hanya bila anda hidupkan</span></span>
+          </li>
+          <li class="consent-row row-3">
+            <svg class="tick-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path class="tick-path" d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><span data-en>Delete your account anytime in the app</span><span data-ms>Padam akaun anda bila-bila masa dalam aplikasi</span></span>
+          </li>
+          <li class="consent-row row-4">
+            <svg class="tick-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path class="tick-path" d="M5 12.5l4.2 4.2L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a href="/privacy/"><span data-en>Read the privacy policy</span><span data-ms>Baca dasar privasi</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="plans-block">
+        <div class="section-header plans-header">
+          <p class="eyebrow"><span data-en>Simple Plans</span><span data-ms>Pelan Ringkas</span></p>
+          <h2 id="plans-heading">
+            <span data-en>Start <span class="headline-accent">free</span>. Go Pro for more Accurate time.</span>
+            <span data-ms>Mula <span class="headline-accent">percuma</span>. Pilih Pro untuk lebih masa Accurate.</span>
+          </h2>
+          <p class="section-lead">
+            <span data-en>Private mode is free and unlimited on your iPhone. Pro adds <span data-gate="pro-hours">6 Accurate hours a month</span> and Otto Room hosting.</span>
+            <span data-ms>Mod Peribadi percuma dan tanpa had di iPhone anda. Pro menambah <span data-gate="pro-hours">6 jam Accurate sebulan</span> dan hos Otto Room.</span>
+          </p>
+        </div>
+
+        <div class="plan-lists">
+          <div class="plan-card">
+            <div class="plan-card-head">
+              <h3><span data-en>Private</span><span data-ms>Peribadi</span></h3>
+              <span class="plan-badge badge-free"><span data-en>Free &amp; Unlimited</span><span data-ms>Percuma &amp; Tanpa Had</span></span>
+            </div>
+            <ul>
+              <li><span data-en>Free and unlimited offline captions on your iPhone</span><span data-ms>Sari kata luar talian percuma dan tanpa had di iPhone</span></li>
+              <li><span data-en>On-device AI summaries &amp; custom templates</span><span data-ms>Ringkasan AI pada peranti &amp; templat sendiri</span></li>
+              <li><span data-en>Ask Oto private Q&amp;A across your notes</span><span data-ms>Ask Oto soal jawab peribadi merentasi nota</span></li>
+              <li><span data-en>Join any nearby Otto Room</span><span data-ms>Sertai mana-mana Otto Room berdekatan</span></li>
+              <li><span data-en>Private iCloud sync (optional)</span><span data-ms>Penyegerakan iCloud peribadi (pilihan)</span></li>
+            </ul>
+          </div>
+
+          <div class="plan-card plan-card-pro">
+            <div class="plan-card-head">
+              <h3>Pro</h3>
+              <span class="plan-badge badge-pro"><span data-en>For power meetings</span><span data-ms>Untuk mesyuarat penting</span></span>
+            </div>
+            <ul>
+              <li data-gate="pro-hours"><span data-en><span data-gate="pro-hours">6 Accurate hours a month</span></span><span data-ms><span data-gate="pro-hours">6 jam Accurate sebulan</span></span></li>
+              <li><span data-en>63 languages with automatic detection &amp; speaker labels</span><span data-ms>63 bahasa dengan pengesanan automatik &amp; label penutur</span></li>
+              <li><span data-en>Otto Room hosting for multi-mic meetings</span><span data-ms>Hos Otto Room untuk mesyuarat berbilang mikrofon</span></li>
+              <li><span data-en>Everything in Private mode included</span><span data-ms>Semua ciri dalam Mod Peribadi disertakan</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: FINAL DOWNLOAD CTA -->
+  <section class="section scene-close" id="download" data-reveal aria-labelledby="close-heading">
+    <div class="wrap close-inner">
+      <div class="app-icon-3d">
+        <div class="app-icon-slot capture-box">
+          <img class="app-icon-img" src="assets/img/app-icon-512.png" srcset="assets/img/app-icon-512.png 1x, assets/img/app-icon-1024.png 2x" width="104" height="104" loading="lazy" decoding="async" alt="Otonotes app icon for iPhone" data-alt-en="Otonotes app icon for iPhone" data-alt-ms="Ikon aplikasi Otonotes untuk iPhone">
+        </div>
+      </div>
+
+      <h2 id="close-heading">
+        <span data-en>Download <span class="headline-accent">Otonotes</span> for iPhone.</span>
+        <span data-ms>Muat turun <span class="headline-accent">Otonotes</span> untuk iPhone.</span>
+      </h2>
+      <p class="section-lead close-lead">
+        <span data-en>Start capturing live captions and on-device meeting minutes in seconds. Free and unlimited in Private mode.</span>
+        <span data-ms>Mula merakam sari kata langsung dan minit mesyuarat pada peranti dalam beberapa saat. Percuma dan tanpa had dalam Mod Peribadi.</span>
+      </p>
+
+      <div class="close-cta-wrap">
+        <a class="cta-pill cta-appstore cta-large" href="https://apps.apple.com/app/id6845540757">
+          <svg class="apple-mark" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.83 1.14-1.97 1.01-3.12-.98.04-2.18.65-2.88 1.48-.63.73-1.18 1.9-1.03 3.02 1.1.08 2.22-.56 2.9-1.38"/></svg>
+          <span data-en>Download on the App Store</span>
+          <span data-ms>Muat turun di App Store</span>
+        </a>
+        <p class="small-print">
+          <span data-en>Requires iPhone. Includes 30 free Accurate minutes to try.</span>
+          <span data-ms>Untuk iPhone. Termasuk 30 minit Accurate percuma untuk dicuba.</span>
+        </p>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <span>© 2026 Otonotes · <a href="support/"><span data-en>Support</span><span data-ms>Sokongan</span></a> · <a href="privacy/"><span data-en>Privacy Policy</span><span data-ms>Dasar Privasi</span></a> · <a href="terms/"><span data-en>Terms of Use</span><span data-ms>Terma Penggunaan</span></a> · <a href="https://www.instagram.com/otonotes.app/" rel="noopener">Instagram</a> · <a href="https://www.threads.com/@suhailqamil" rel="noopener">Threads</a></span>
-  <span data-en>Please let people know when you are recording them.</span><span data-ms>Sila maklumkan orang lain apabila anda merakam perbualan.</span>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="/privacy/"><span data-en>Privacy</span><span data-ms>Privasi</span></a>
+    <a href="/terms/"><span data-en>Terms</span><span data-ms>Terma</span></a>
+    <a href="/support/"><span data-en>Support</span><span data-ms>Sokongan</span></a>
+  </div>
 </footer>
-</div>
 
-<script>
-(function(){
-  var root=document.documentElement,btns=document.querySelectorAll('.lang button');
-  function setLang(l){
-    root.lang=l;
-    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
-    try{localStorage.setItem('lang',l)}catch(e){}
-  }
-  btns.forEach(function(b){b.onclick=function(){setLang(b.dataset.set)}});
-  var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-  setLang(saved||((navigator.language||'').toLowerCase().indexOf('ms')===0?'ms':'en'));
-
-  const views = document.querySelectorAll('[data-view]');
-  views.forEach(button => button.onclick = () => {
-    views.forEach(item => {
-      item.setAttribute('aria-pressed',item === button);
-      document.getElementById(item.dataset.view).hidden = item !== button;
-    });
-  });
-
-  // Draw the wave once. Only its container moves during scrolling.
-  const wave = document.querySelector('.sound g');
-  for(let i=0;i<42;i++){
-    const line=document.createElementNS(wave.namespaceURI,'path');
-    line.setAttribute('d',`M0 250 C120 ${245+i*2} 125 ${-170+i*18} 242 245 S350 350 460 240 S620 ${-90+i*10} 680 230 S785 ${630-i*16} 900 240`);
-    wave.append(line);
-  }
-  const audio=document.querySelector('.audio');
-  for(let i=0;i<64;i++){
-    const bar=document.createElement('i');
-    bar.style.height= (6+Math.abs(Math.sin(i*.22)*Math.cos(i*2.1))*48)+'px';
-    audio.append(bar);
-  }
-  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const observer=new IntersectionObserver(entries=>{
-      for(const entry of entries) if(entry.isIntersecting){
-        entry.target.classList.add('play');
-        observer.unobserve(entry.target);
-      }
-    },{threshold:0.12});
-    document.querySelectorAll('.mini-ui,.matrix,.lang-primary,.rail,.end-card').forEach(el=>observer.observe(el));
-  }
-})();
-</script>
+<script src="assets/js/landing.js" defer></script>
 </body>
 </html>
