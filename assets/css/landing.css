@@ -131,6 +131,22 @@ section[id], #privacy, #download { scroll-margin-top: 84px; }
   transition: transform 180ms var(--ease-out), box-shadow 180ms ease;
 }
 .nav-download:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(237, 230, 216, 0.2); }
+.nav-download.cta-coming-soon,
+.cta-pill.cta-coming-soon {
+  background: rgba(237, 230, 216, 0.14);
+  color: var(--text);
+  border: 1px solid rgba(237, 230, 216, 0.28);
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
+  text-align: center;
+  line-height: 1.15;
+}
+.nav-download.cta-coming-soon:hover,
+.cta-pill.cta-coming-soon:hover {
+  transform: none;
+  box-shadow: none;
+}
 
 /* Shared Typography & Pills */
 .rec-dot {
@@ -1085,6 +1101,7 @@ html.js-ready #plans:not(.in) .tick-path { stroke-dashoffset: 26; }
   .brand { font-size: 16.5px; gap: 7px; }
   .nav-actions { gap: 6px; }
   .nav-download { padding: 0 12px; font-size: 13px; }
+  .cta-pill { padding: 12px 18px; font-size: 14.5px; white-space: normal; text-align: center; }
   .stage-mode-btn { padding: 0 10px; font-size: 12.5px; }
   .mesh-node { max-width: 46%; }
 }

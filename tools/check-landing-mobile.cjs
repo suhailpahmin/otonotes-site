@@ -23,6 +23,7 @@ async function audit(browser, width, height, mobile) {
     const controls = [...document.querySelectorAll('.site-header a, .site-header button')].filter(el => el.offsetWidth);
     const phoneFrames = document.querySelectorAll('.phone-bezel').length;
     const storeLinks = [...document.querySelectorAll(`a[href="${storeUrl}"]`)].length;
+    const comingSoonPills = document.querySelectorAll('.cta-coming-soon').length;
     const waitlistForms = document.querySelectorAll('form[data-waitlist]').length;
     const bodyText = document.body.innerText || '';
     const hasEmDash = bodyText.includes('\u2014') || bodyText.includes('\u2013');
@@ -33,6 +34,7 @@ async function audit(browser, width, height, mobile) {
       pageWidth: document.documentElement.scrollWidth,
       phoneFrames,
       storeLinks,
+      comingSoonPills,
       waitlistForms,
       hasEmDash,
       bodyFont,
@@ -46,7 +48,10 @@ async function audit(browser, width, height, mobile) {
 
   const en = await inspect();
   check(en.phoneFrames <= 1, `expected at most 1 phone frame, found ${en.phoneFrames}`);
-  check(en.storeLinks >= 3, `expected at least 3 App Store download links, found ${en.storeLinks}`);
+  // Launch check (uncomment when App Store links are live):
+  // check(en.storeLinks >= 3, `expected at least 3 App Store download links, found ${en.storeLinks}`);
+  check(en.storeLinks === 0, `expected 0 active App Store links while coming soon, found ${en.storeLinks}`);
+  check(en.comingSoonPills >= 3, `expected at least 3 Coming Soon pills, found ${en.comingSoonPills}`);
   check(en.waitlistForms === 0, `expected 0 waitlist forms post-launch, found ${en.waitlistForms}`);
   check(!en.hasEmDash, 'rendered page text should contain zero em-dashes or en-dashes');
   check(en.bodyFont.includes('Manrope'), `expected Manrope font, got ${en.bodyFont}`);
