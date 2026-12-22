@@ -1046,6 +1046,7 @@ html.js-ready #plans:not(.in) .tick-path { stroke-dashoffset: 26; }
 .footer-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 28px; }
 .footer-inner a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 8px; font-size: 14px; color: var(--text-secondary); text-decoration: none; }
 .footer-inner a:hover { color: var(--text); }
+.footer-maker { flex-basis: 100%; margin: 0; text-align: center; font-size: 14px; color: var(--text-secondary); }
 
 /* =========================================================
    RESPONSIVE BREAKPOINTS (320px to 1440px+)
