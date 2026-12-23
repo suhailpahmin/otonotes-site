@@ -72,15 +72,21 @@ async function audit(browser, width, height, mobile) {
   const clientTab = page.locator('.tpl-chip[data-tpl="sales"]');
   await clientTab.scrollIntoViewIfNeeded();
   await (mobile ? clientTab.tap() : clientTab.click());
-  await page.waitForTimeout(240);
+  await page.waitForFunction(() => document.querySelector('#tpl-card-title').textContent.includes('Sales'), null, { timeout: 5000 }).catch(() => {});
   const tplTitle = await page.locator('#tpl-card-title').textContent();
   check(tplTitle.includes('Sales'), `template switcher failed, title=${tplTitle}`);
 
   // Test interactive Ask Oto prompt pills
   const launchAsk = page.locator('[data-ask="launch"]');
   await launchAsk.scrollIntoViewIfNeeded();
+  const askSwitched = () => page.waitForFunction(() => document.querySelector('#ask-q-text').textContent.toLowerCase().includes('launch'), null, { timeout: 2000 }).then(() => true, () => false);
   await (mobile ? launchAsk.tap() : launchAsk.click());
-  await page.waitForTimeout(240);
+  if (!(await askSwitched())) {
+    // The first tap can land while the section is still scrolling or revealing; retry once.
+    await launchAsk.scrollIntoViewIfNeeded();
+    await (mobile ? launchAsk.tap() : launchAsk.click());
+    await askSwitched();
+  }
   const askQ = await page.locator('#ask-q-text').textContent();
   check(askQ.toLowerCase().includes('launch'), `Ask Oto prompt switch failed, q=${askQ}`);
 
@@ -88,7 +94,7 @@ async function audit(browser, width, height, mobile) {
   await page.evaluate(() => scrollTo(0, 0));
   const bm = page.locator('button[data-set=ms]');
   await (mobile ? bm.tap() : bm.click());
-  await page.waitForTimeout(180);
+  await page.waitForFunction(() => document.documentElement.lang === 'ms' && document.querySelector('#tpl-card-title').textContent.includes('Jualan'), null, { timeout: 5000 }).catch(() => {});
   const ms = await inspect();
   check(ms.language === 'ms', 'BM toggle should switch the page language');
   check(!ms.hasEmDash, 'BM rendered text should contain zero em-dashes or en-dashes');
