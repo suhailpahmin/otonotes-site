@@ -156,140 +156,88 @@
   }
 
   /* =========================================================
-     3. INTERACTIVE 8 SUMMARY TEMPLATES SWITCHER (EN + BM)
+     3. INTERACTIVE SUMMARY STYLES SWITCHER (4 free + 4 Pro) (EN + BM)
      ========================================================= */
   var templateData = {
-    standup: {
-      en: {
-        title: 'Standup Minutes',
-        s1Title: 'Highlights',
-        s1Text: 'Launch date locked for next Friday; onboarding screens ready for one final review.',
-        s2Title: 'Action Items',
-        s2List: ['Aisyah: send final deck before Wednesday', 'Mei Ling: publish release checklist on Monday']
-      },
-      ms: {
-        title: 'Minit Standup',
-        s1Title: 'Sorotan',
-        s1Text: 'Tarikh pelancaran dimuktamadkan Jumaat depan; skrin pengenalan sedia untuk semakan terakhir.',
-        s2Title: 'Item Tindakan',
-        s2List: ['Aisyah: hantar dek akhir sebelum Rabu', 'Mei Ling: terbitkan senarai semak pada Isnin']
-      }
+    minutes: {
+      en: { title: 'Minutes', sections: [
+          { h: 'Decisions', t: 'Launch checklist locked.' },
+          { h: 'Action Items', l: ['Aisyah sends the final deck by Wednesday'] }
+        ] },
+      ms: { title: 'Minit', sections: [
+          { h: 'Decisions', t: 'Senarai semak pelancaran dimuktamadkan.' },
+          { h: 'Action Items', l: ['Aisyah hantar dek akhir sebelum Rabu'] }
+        ] }
     },
-    client: {
-      en: {
-        title: 'Client Call Brief',
-        s1Title: 'Client Priorities',
-        s1Text: 'Team wants bilingual captions for regional calls and strict on-device audio privacy.',
-        s2Title: 'Follow-ups',
-        s2List: ['Share rollout timeline with procurement', 'Schedule pilot onboarding for Tuesday']
-      },
-      ms: {
-        title: 'Ringkasan Panggilan Klien',
-        s1Title: 'Keutamaan Klien',
-        s1Text: 'Pasukan mahu sari kata dwibahasa untuk panggilan serantau dan privasi audio pada peranti.',
-        s2Title: 'Susulan',
-        s2List: ['Kongsi garis masa pelancaran dengan perolehan', 'Jadualkan sesi rintis pada Selasa']
-      }
+    summary: {
+      en: { title: 'Summary', sections: [
+          { h: 'Overview', t: 'The team agreed the launch plan and who owns each part.' }
+        ] },
+      ms: { title: 'Ringkasan', sections: [
+          { h: 'Overview', t: 'Pasukan bersetuju dengan pelan pelancaran dan siapa pegang setiap bahagian.' }
+        ] }
     },
-    lecture: {
-      en: {
-        title: 'Lecture Notes',
-        s1Title: 'Core Concept',
-        s1Text: 'On-device neural engines cut latency while keeping sensitive speech off external servers.',
-        s2Title: 'Key Takeaways',
-        s2List: ['Compare local vs cloud accuracy tradeoffs', 'Review chapters 4 and 5 before Friday seminar']
-      },
-      ms: {
-        title: 'Nota Kuliah',
-        s1Title: 'Konsep Utama',
-        s1Text: 'Enjin neural pada peranti mengurangkan kependaman sambil mengekalkan ucapan sensitif secara peribadi.',
-        s2Title: 'Isi Penting',
-        s2List: ['Bandingkan ketepatan tempatan vs awan', 'Ulang kaji bab 4 dan 5 sebelum seminar Jumaat']
-      }
+    actions: {
+      en: { title: 'Actions', sections: [
+          { h: 'Action Items', l: ['Aisyah: final deck by Wednesday', 'Daniel: report tomorrow'] }
+        ] },
+      ms: { title: 'Tindakan', sections: [
+          { h: 'Action Items', l: ['Aisyah: dek akhir sebelum Rabu', 'Daniel: laporan esok'] }
+        ] }
     },
-    decision: {
-      en: {
-        title: 'Decision Log',
-        s1Title: 'Approved Decisions',
-        s1Text: 'Private mode ships free and unlimited on iPhone; Accurate mode remains strictly opt-in.',
-        s2Title: 'Owners',
-        s2List: ['Design: finalize consent sheet copy', 'QA: sign off release candidate on Thursday']
-      },
-      ms: {
-        title: 'Log Keputusan',
-        s1Title: 'Keputusan Diluluskan',
-        s1Text: 'Mod Peribadi percuma dan tanpa had di iPhone; Mod Accurate kekal atas pilihan pengguna.',
-        s2Title: 'Pemilik',
-        s2List: ['Reka bentuk: muktamadkan teks helaian izin', 'QA: sahkan versi keluaran pada Khamis']
-      }
+    minitbm: {
+      en: { title: 'Minit BM', sections: [
+          { h: 'Keputusan', t: 'Tarikh pelancaran dipersetujui.' },
+          { h: 'Tindakan', l: ['Daniel kongsi laporan esok'] }
+        ] },
+      ms: { title: 'Minit BM', sections: [
+          { h: 'Keputusan', t: 'Tarikh pelancaran dipersetujui.' },
+          { h: 'Tindakan', l: ['Daniel kongsi laporan esok'] }
+        ] }
     },
-    oneonone: {
-      en: {
-        title: '1-on-1 Check-in',
-        s1Title: 'Discussion',
-        s1Text: 'Strong momentum on Q4 milestones; agreed to protect two focus mornings each week.',
-        s2Title: 'Next Steps',
-        s2List: ['Pair on architecture review Wednesday', 'Revisit roadmap priorities next Friday']
-      },
-      ms: {
-        title: 'Semakan 1-ke-1',
-        s1Title: 'Perbincangan',
-        s1Text: 'Momentum kukuh untuk sasaran suku tahun; bersetuju menjaga dua pagi fokus setiap minggu.',
-        s2Title: 'Langkah Seterusnya',
-        s2List: ['Sesi semakan seni bina pada Rabu', 'Semak semula keutamaan pelan Jumaat depan']
-      }
-    },
-    interview: {
-      en: {
-        title: 'Interview Summary',
-        s1Title: 'Strengths Observed',
-        s1Text: 'Deep Swift concurrency experience and strong instinct for tactile iOS interactions.',
-        s2Title: 'Panel Follow-up',
-        s2List: ['Collect scorecards by 5 PM today', 'Confirm final loop availability with candidate']
-      },
-      ms: {
-        title: 'Ringkasan Temu Bual',
-        s1Title: 'Kelebihan Dilihat',
-        s1Text: 'Pengalaman mendalam dalam Swift dan naluri kuat terhadap interaksi iOS yang lancar.',
-        s2Title: 'Susulan Panel',
-        s2List: ['Kumpul penilaian sebelum jam 5 petang', 'Sahkan masa pusingan akhir bersama calon']
-      }
+    study: {
+      en: { title: 'Study', sections: [
+          { h: 'Core Concepts', l: ['Supply and demand'] },
+          { h: 'Review Questions', l: ['What moves the price?'] }
+        ] },
+      ms: { title: 'Kajian', sections: [
+          { h: 'Core Concepts', l: ['Permintaan dan penawaran'] },
+          { h: 'Review Questions', l: ['Apa yang mengubah harga?'] }
+        ] }
     },
     sales: {
-      en: {
-        title: 'Sales Call Recap',
-        s1Title: 'Opportunity Signal',
-        s1Text: 'Legal team approved offline recording workflow; team wants multi-mic rooms for workshops.',
-        s2Title: 'Next Actions',
-        s2List: ['Send security one-pager after call', 'Follow up on seat count next Monday']
-      },
-      ms: {
-        title: 'Ringkasan Panggilan Jualan',
-        s1Title: 'Isyarat Peluang',
-        s1Text: 'Pasukan undang-undang meluluskan rakaman luar talian; mahu bilik berbilang mik untuk bengkel.',
-        s2Title: 'Tindakan Seterusnya',
-        s2List: ['Hantar ringkasan keselamatan selepas panggilan', 'Susulan jumlah pengguna Isnin depan']
-      }
+      en: { title: 'Sales Call', sections: [
+          { h: 'Client Needs & Objections', l: ['A shorter report'] },
+          { h: 'Action Items', l: ['Send a sample on Monday'] }
+        ] },
+      ms: { title: 'Panggilan Jualan', sections: [
+          { h: 'Client Needs & Objections', l: ['Laporan lebih ringkas'] },
+          { h: 'Action Items', l: ['Hantar sampel pada Isnin'] }
+        ] }
     },
-    general: {
-      en: {
-        title: 'General Summary',
-        s1Title: 'Overview',
-        s1Text: 'Team aligned on product sync timelines, deck owners, and test sign-off schedule.',
-        s2Title: 'Key Points',
-        s2List: ['One review round for onboarding screens', 'Final QA test schedule confirmed with design']
-      },
-      ms: {
-        title: 'Ringkasan Umum',
-        s1Title: 'Gambaran Keseluruhan',
-        s1Text: 'Pasukan sehaluan mengenai garis masa penyelarasan produk, pemilik dek dan jadual ujian.',
-        s2Title: 'Isi Penting',
-        s2List: ['Satu pusingan semakan untuk skrin pengenalan', 'Jadual ujian QA disahkan bersama reka bentuk']
-      }
+    interview: {
+      en: { title: 'Interview', sections: [
+          { h: 'Candidate Highlights', l: ['Clear examples'] },
+          { h: 'Action Items', l: ['Check references'] }
+        ] },
+      ms: { title: 'Temu Duga', sections: [
+          { h: 'Candidate Highlights', l: ['Contoh yang jelas'] },
+          { h: 'Action Items', l: ['Semak rujukan'] }
+        ] }
+    },
+    oneonone: {
+      en: { title: '1-on-1', sections: [
+          { h: 'Wins & Blockers', l: ['Workload this month'] },
+          { h: 'Action Items', l: ['Review on Friday'] }
+        ] },
+      ms: { title: '1-ke-1', sections: [
+          { h: 'Wins & Blockers', l: ['Beban kerja bulan ini'] },
+          { h: 'Action Items', l: ['Semak pada Jumaat'] }
+        ] }
     }
   };
 
-  var activeTemplateKey = 'standup';
+  var activeTemplateKey = 'minutes';
   var tplCard = document.getElementById('live-template-card');
   var tplTitleEl = document.getElementById('tpl-card-title');
   var tplSectionsEl = document.getElementById('tpl-sections');
@@ -304,30 +252,28 @@
       tplTitleEl.textContent = entry.title;
       tplSectionsEl.innerHTML = '';
 
-      var sec1 = document.createElement('div');
-      sec1.className = 'tpl-sec';
-      var h1 = document.createElement('h4');
-      h1.textContent = entry.s1Title;
-      var p1 = document.createElement('p');
-      p1.textContent = entry.s1Text;
-      sec1.appendChild(h1);
-      sec1.appendChild(p1);
-
-      var sec2 = document.createElement('div');
-      sec2.className = 'tpl-sec';
-      var h2 = document.createElement('h4');
-      h2.textContent = entry.s2Title;
-      var ul = document.createElement('ul');
-      entry.s2List.forEach(function (item) {
-        var li = document.createElement('li');
-        li.textContent = item;
-        ul.appendChild(li);
+      entry.sections.forEach(function (section) {
+        var sec = document.createElement('div');
+        sec.className = 'tpl-sec';
+        var h = document.createElement('h4');
+        h.textContent = section.h;
+        sec.appendChild(h);
+        if (section.t) {
+          var p = document.createElement('p');
+          p.textContent = section.t;
+          sec.appendChild(p);
+        }
+        if (section.l) {
+          var ul = document.createElement('ul');
+          section.l.forEach(function (item) {
+            var li = document.createElement('li');
+            li.textContent = item;
+            ul.appendChild(li);
+          });
+          sec.appendChild(ul);
+        }
+        tplSectionsEl.appendChild(sec);
       });
-      sec2.appendChild(h2);
-      sec2.appendChild(ul);
-
-      tplSectionsEl.appendChild(sec1);
-      tplSectionsEl.appendChild(sec2);
     }
 
     if (animate && !reduceMotion) {

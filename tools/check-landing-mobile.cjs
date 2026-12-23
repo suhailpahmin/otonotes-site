@@ -69,12 +69,12 @@ async function audit(browser, width, height, mobile) {
   await (mobile ? privateBtn.tap() : privateBtn.click());
 
   // Test interactive Summary Template switcher
-  const clientTab = page.locator('.tpl-chip[data-tpl="client"]');
+  const clientTab = page.locator('.tpl-chip[data-tpl="sales"]');
   await clientTab.scrollIntoViewIfNeeded();
   await (mobile ? clientTab.tap() : clientTab.click());
   await page.waitForTimeout(240);
   const tplTitle = await page.locator('#tpl-card-title').textContent();
-  check(tplTitle.includes('Client'), `template switcher failed, title=${tplTitle}`);
+  check(tplTitle.includes('Sales'), `template switcher failed, title=${tplTitle}`);
 
   // Test interactive Ask Oto prompt pills
   const launchAsk = page.locator('[data-ask="launch"]');
@@ -93,7 +93,7 @@ async function audit(browser, width, height, mobile) {
   check(ms.language === 'ms', 'BM toggle should switch the page language');
   check(!ms.hasEmDash, 'BM rendered text should contain zero em-dashes or en-dashes');
   const msTplTitle = await page.locator('#tpl-card-title').textContent();
-  check(msTplTitle.includes('Klien'), `BM toggle should localize active template card, got ${msTplTitle}`);
+  check(msTplTitle.includes('Jualan'), `BM toggle should localize active template card, got ${msTplTitle}`);
 
   for (const state of [en, ms]) {
     check(state.pageWidth <= width, `${state.language}: document is ${state.pageWidth}px wide (viewport ${width}px)`);
