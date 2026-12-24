@@ -24,6 +24,12 @@ async function audit(browser, width, height, mobile) {
     const phoneFrames = document.querySelectorAll('.phone-bezel').length;
     const storeLinks = [...document.querySelectorAll(`a[href="${storeUrl}"]`)].length;
     const comingSoonPills = document.querySelectorAll('.cta-coming-soon').length;
+    const badges = [...document.querySelectorAll(`a.appstore-badge[href="${storeUrl}"] img`)].map(img => {
+      const r = img.getBoundingClientRect();
+      return { src: img.getAttribute('src'), width: round(r.width), height: round(r.height), loaded: img.complete && img.naturalWidth > 0 };
+    });
+    const bannerMeta = document.querySelector('meta[name="apple-itunes-app"]')?.content || '';
+    const downloadUrlInJsonLd = [...document.querySelectorAll('script[type="application/ld+json"]')].some(el => el.textContent.includes('downloadUrl'));
     const waitlistForms = document.querySelectorAll('form[data-waitlist]').length;
     const bodyText = document.body.innerText || '';
     const hasEmDash = bodyText.includes('\u2014') || bodyText.includes('\u2013');
@@ -35,8 +41,12 @@ async function audit(browser, width, height, mobile) {
       phoneFrames,
       storeLinks,
       comingSoonPills,
+      badges,
+      bannerMeta,
+      downloadUrlInJsonLd,
       waitlistForms,
       hasEmDash,
+      bodyText,
       bodyFont,
       controls: controls.map(el => {
         const r = box(el);
@@ -48,12 +58,20 @@ async function audit(browser, width, height, mobile) {
 
   const en = await inspect();
   check(en.phoneFrames <= 1, `expected at most 1 phone frame, found ${en.phoneFrames}`);
-  // Launch check (uncomment when App Store links are live):
-  // check(en.storeLinks >= 3, `expected at least 3 App Store download links, found ${en.storeLinks}`);
-  check(en.storeLinks === 0, `expected 0 active App Store links while coming soon, found ${en.storeLinks}`);
-  check(en.comingSoonPills >= 3, `expected at least 3 Coming Soon pills, found ${en.comingSoonPills}`);
+  // Pre-order phase. On release day swap the badge for Apple's download badge and the "Pre-order" labels for "Download".
+  check(en.storeLinks >= 3, `expected at least 3 App Store pre-order links (header, hero, closing), found ${en.storeLinks}`);
+  check(en.comingSoonPills === 0, `expected 0 Coming Soon pills during pre-order, found ${en.comingSoonPills}`);
+  check(en.badges.length === 2, `expected 2 official pre-order badges (hero, closing), found ${en.badges.length}`);
+  for (const b of en.badges) {
+    check(b.loaded && b.src.endsWith('pre-order-on-the-app-store-en.svg'), `badge artwork should be Apple's pre-order file and load, got ${JSON.stringify(b)}`);
+    check(b.height >= 40, `badge must be at least 40px high on screen, got ${b.height}`);
+  }
+  check(en.bannerMeta === 'app-id=6845540757', `Smart App Banner meta should be active, got "${en.bannerMeta}"`);
+  check(!en.downloadUrlInJsonLd, 'JSON-LD downloadUrl must stay commented until release');
   check(en.waitlistForms === 0, `expected 0 waitlist forms post-launch, found ${en.waitlistForms}`);
   check(!en.hasEmDash, 'rendered page text should contain zero em-dashes or en-dashes');
+  check(!/coming soon/i.test(en.bodyText), 'EN page text should not say "Coming soon" during pre-order');
+  check(en.bodyText.includes('Expected 25 January 2027'), 'EN page should show the expected date');
   check(en.bodyFont.includes('Manrope'), `expected Manrope font, got ${en.bodyFont}`);
 
   if (out && [390, 1440].includes(width)) {
@@ -98,6 +116,8 @@ async function audit(browser, width, height, mobile) {
   const ms = await inspect();
   check(ms.language === 'ms', 'BM toggle should switch the page language');
   check(!ms.hasEmDash, 'BM rendered text should contain zero em-dashes or en-dashes');
+  check(!/akan datang/i.test(ms.bodyText), 'BM page text should not say "Akan datang" during pre-order');
+  check(ms.bodyText.includes('Dijangka 25 Januari 2027') && ms.bodyText.includes('Prapesan'), 'BM page should show Dijangka date and Prapesan');
   const msTplTitle = await page.locator('#tpl-card-title').textContent();
   check(msTplTitle.includes('Jualan'), `BM toggle should localize active template card, got ${msTplTitle}`);
 
