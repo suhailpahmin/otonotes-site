@@ -58,20 +58,20 @@ async function audit(browser, width, height, mobile) {
 
   const en = await inspect();
   check(en.phoneFrames <= 1, `expected at most 1 phone frame, found ${en.phoneFrames}`);
-  // Pre-order phase. On release day swap the badge for Apple's download badge and the "Pre-order" labels for "Download".
-  check(en.storeLinks >= 3, `expected at least 3 App Store pre-order links (header, hero, closing), found ${en.storeLinks}`);
-  check(en.comingSoonPills === 0, `expected 0 Coming Soon pills during pre-order, found ${en.comingSoonPills}`);
-  check(en.badges.length === 2, `expected 2 official pre-order badges (hero, closing), found ${en.badges.length}`);
+  // Release version: Apple's download badge and "Download" labels. No pre-order wording.
+  check(en.storeLinks >= 3, `expected at least 3 App Store links (header, hero, closing), found ${en.storeLinks}`);
+  check(en.comingSoonPills === 0, `expected 0 Coming Soon pills after release, found ${en.comingSoonPills}`);
+  check(en.badges.length === 2, `expected 2 official download badges (hero, closing), found ${en.badges.length}`);
   for (const b of en.badges) {
-    check(b.loaded && b.src.endsWith('pre-order-on-the-app-store-en.svg'), `badge artwork should be Apple's pre-order file and load, got ${JSON.stringify(b)}`);
+    check(b.loaded && b.src.endsWith('download-on-the-app-store-en.svg'), `badge artwork should be Apple's download file and load, got ${JSON.stringify(b)}`);
     check(b.height >= 40, `badge must be at least 40px high on screen, got ${b.height}`);
   }
   check(en.bannerMeta === 'app-id=6845540757', `Smart App Banner meta should be active, got "${en.bannerMeta}"`);
-  check(!en.downloadUrlInJsonLd, 'JSON-LD downloadUrl must stay commented until release');
+  check(en.downloadUrlInJsonLd, 'JSON-LD downloadUrl must be present after release');
   check(en.waitlistForms === 0, `expected 0 waitlist forms post-launch, found ${en.waitlistForms}`);
   check(!en.hasEmDash, 'rendered page text should contain zero em-dashes or en-dashes');
-  check(!/coming soon/i.test(en.bodyText), 'EN page text should not say "Coming soon" during pre-order');
-  check(en.bodyText.includes('Expected 25 January 2027'), 'EN page should show the expected date');
+  check(!/coming soon/i.test(en.bodyText), 'EN page text should not say "Coming soon"');
+  check(!/pre-?order|expected 25 january/i.test(en.bodyText), 'EN page text must not mention pre-order or the expected date');
   check(en.bodyFont.includes('Manrope'), `expected Manrope font, got ${en.bodyFont}`);
 
   if (out && [390, 1440].includes(width)) {
@@ -116,8 +116,8 @@ async function audit(browser, width, height, mobile) {
   const ms = await inspect();
   check(ms.language === 'ms', 'BM toggle should switch the page language');
   check(!ms.hasEmDash, 'BM rendered text should contain zero em-dashes or en-dashes');
-  check(!/akan datang/i.test(ms.bodyText), 'BM page text should not say "Akan datang" during pre-order');
-  check(ms.bodyText.includes('Dijangka 25 Januari 2027') && ms.bodyText.includes('Prapesan'), 'BM page should show Dijangka date and Prapesan');
+  check(!/akan datang/i.test(ms.bodyText), 'BM page text should not say "Akan datang"');
+  check(!/prapesan|dijangka/i.test(ms.bodyText) && ms.bodyText.includes('Muat turun'), 'BM page text must not say Prapesan or Dijangka and should say Muat turun');
   const msTplTitle = await page.locator('#tpl-card-title').textContent();
   check(msTplTitle.includes('Jualan'), `BM toggle should localize active template card, got ${msTplTitle}`);
 
