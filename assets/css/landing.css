@@ -1522,19 +1522,19 @@ html.js-ready #plans:not(.in) .tick-path { stroke-dashoffset: 26; }
   margin-bottom: 22px;
 }
 .mac-icon-squircle {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #15122A;
-  border: 1px solid rgba(244, 239, 230, 0.18);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(244, 239, 230, 0.2);
+  width: 58px;
+  height: 58px;
   flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .mac-icon-squircle img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.48));
 }
 .mac-lockup-text {
   display: flex;
@@ -1704,17 +1704,19 @@ html.js-ready #plans:not(.in) .tick-path { stroke-dashoffset: 26; }
   gap: 10px;
 }
 .mac-popover-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  overflow: hidden;
-  border: 1px solid rgba(244, 239, 230, 0.16);
+  width: 38px;
+  height: 38px;
   flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .mac-popover-icon img {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
 }
 .mac-popover-title {
   font-size: 13px;
