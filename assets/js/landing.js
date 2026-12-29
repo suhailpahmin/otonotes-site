@@ -385,8 +385,8 @@
   var replaySpeedBtn = document.getElementById('replay-speed-btn');
   var replaySkipBtn = document.getElementById('replay-skip-btn');
   var replayPlaying = false;
-  var replaySpeedIdx = 1;
-  var replaySpeeds = ['1x', '1.5x', '2x'];
+  var replaySpeedIdx = 2;
+  var replaySpeeds = ['1x', '1.25x', '1.5x', '2x'];
   var replayTimer = null;
 
   function setReplayPlayState(playing) {
