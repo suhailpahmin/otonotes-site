@@ -5,6 +5,27 @@
   var currentLang = 'en';
 
   /* =========================================================
+     0. SUBTLE HEADER SCROLL PROGRESS
+     ========================================================= */
+  var scrollBar = document.querySelector('.scroll-progress');
+  if (scrollBar && !reduceMotion) {
+    var scrollTicking = false;
+    function updateScrollProgress() {
+      scrollTicking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      scrollBar.style.setProperty('--scroll-p', p.toFixed(4));
+    }
+    window.addEventListener('scroll', function () {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateScrollProgress);
+      }
+    }, { passive: true });
+    updateScrollProgress();
+  }
+
+  /* =========================================================
      1. BILINGUAL (EN / BM) SWITCHER
      ========================================================= */
   function setLang(lang) {
@@ -33,18 +54,29 @@
      2. HERO 3D TILT, MODE SWITCHER, TIMER & 2D WAVEFORM CANVAS
      ========================================================= */
   var heroStage = document.getElementById('hero-3d-stage');
+  var heroCaptions = document.getElementById('hero-captions');
   var heroModeBtns = document.querySelectorAll('[data-hero-mode]');
   var heroMode = 'private';
 
   heroModeBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      heroMode = btn.dataset.heroMode === 'accurate' ? 'accurate' : 'private';
-      if (heroStage) heroStage.dataset.mode = heroMode;
+      var nextMode = btn.dataset.heroMode === 'accurate' ? 'accurate' : 'private';
+      if (nextMode === heroMode) return;
+      heroMode = nextMode;
       heroModeBtns.forEach(function (b) {
         var active = b.dataset.heroMode === heroMode;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
+      if (heroCaptions && !reduceMotion) {
+        heroCaptions.classList.add('is-swapping');
+        window.setTimeout(function () {
+          if (heroStage) heroStage.dataset.mode = heroMode;
+          heroCaptions.classList.remove('is-swapping');
+        }, 120);
+      } else if (heroStage) {
+        heroStage.dataset.mode = heroMode;
+      }
     });
   });
 
@@ -84,7 +116,7 @@
     });
   }
 
-  /* Lightweight 2D acoustic wave canvas (~30fps, deferred after first paint for LH 100) */
+  /* Lightweight 2D acoustic wave canvas (~30fps, deferred after first paint) */
   var canvas = document.getElementById('hero-wave-canvas');
   if (canvas && !reduceMotion) {
     var ctx = canvas.getContext('2d');
@@ -300,7 +332,138 @@
   });
 
   /* =========================================================
-     4. INTERACTIVE ASK OTO DEMO (EN + BM)
+     4. LIVE MULTILINGUAL FLOW + TRANSLATED SUBTITLES TOGGLE
+     ========================================================= */
+  var meetingPanel = document.getElementById('meeting-flow-panel');
+  var replayBtn = document.getElementById('replay-meeting-btn');
+  var subtitleToggle = document.getElementById('subtitle-toggle-btn');
+  var meetingTimers = [];
+
+  if (subtitleToggle && meetingPanel) {
+    subtitleToggle.addEventListener('click', function () {
+      var isOn = subtitleToggle.getAttribute('aria-pressed') === 'true';
+      subtitleToggle.setAttribute('aria-pressed', String(!isOn));
+      meetingPanel.classList.toggle('show-translations', !isOn);
+    });
+  }
+
+  function playMeetingFlow() {
+    if (!meetingPanel || reduceMotion || window.innerWidth <= 960) return;
+    meetingTimers.forEach(function (t) { window.clearTimeout(t); });
+    meetingTimers = [];
+
+    var bubbles = meetingPanel.querySelectorAll('.caption-bubble');
+    var minutesCard = meetingPanel.querySelector('.minutes-card');
+    meetingPanel.classList.add('is-playing');
+    bubbles.forEach(function (b) { b.classList.remove('is-shown'); });
+    if (minutesCard) minutesCard.classList.remove('is-shown');
+
+    bubbles.forEach(function (b, idx) {
+      meetingTimers.push(window.setTimeout(function () {
+        b.classList.add('is-shown');
+      }, 140 + idx * 240));
+    });
+
+    if (minutesCard) {
+      meetingTimers.push(window.setTimeout(function () {
+        minutesCard.classList.add('is-shown');
+      }, 140 + bubbles.length * 240 + 180));
+    }
+  }
+
+  if (replayBtn) {
+    replayBtn.addEventListener('click', playMeetingFlow);
+  }
+
+  /* =========================================================
+     5. INTERACTIVE TAP-TO-REPLAY DEMO
+     ========================================================= */
+  var replayLines = document.querySelectorAll('[data-replay-line]');
+  var replayFill = document.getElementById('replay-fill');
+  var replayTimeEl = document.getElementById('replay-current-time');
+  var replayPlayBtn = document.getElementById('replay-play-btn');
+  var replaySpeedBtn = document.getElementById('replay-speed-btn');
+  var replaySkipBtn = document.getElementById('replay-skip-btn');
+  var replayPlaying = false;
+  var replaySpeedIdx = 1;
+  var replaySpeeds = ['1x', '1.5x', '2x'];
+  var replayTimer = null;
+
+  function setReplayPlayState(playing) {
+    replayPlaying = playing;
+    if (replayPlayBtn) {
+      replayPlayBtn.setAttribute('aria-pressed', String(playing));
+      replayPlayBtn.innerHTML = playing
+        ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+        : '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/></svg>';
+    }
+  }
+
+  function selectReplayLine(btn, startPlaying) {
+    if (!btn) return;
+    replayLines.forEach(function (line) {
+      var active = line === btn;
+      line.classList.toggle('is-active', active);
+      line.setAttribute('aria-pressed', String(active));
+    });
+    if (replayTimeEl) replayTimeEl.textContent = btn.dataset.ts || '00:14';
+    if (replayFill) replayFill.style.setProperty('--replay-pct', (btn.dataset.pct || '14') + '%');
+
+    if (replayTimer) {
+      window.clearTimeout(replayTimer);
+      replayTimer = null;
+    }
+
+    if (startPlaying) {
+      setReplayPlayState(true);
+      if (!reduceMotion && replayFill) {
+        var basePct = parseFloat(btn.dataset.pct || '14');
+        var endPct = Math.min(100, basePct + 14);
+        window.requestAnimationFrame(function () {
+          replayFill.style.setProperty('--replay-pct', endPct + '%');
+        });
+        replayTimer = window.setTimeout(function () {
+          setReplayPlayState(false);
+        }, 2200);
+      }
+    }
+  }
+
+  replayLines.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      selectReplayLine(btn, true);
+    });
+  });
+
+  if (replayPlayBtn) {
+    replayPlayBtn.addEventListener('click', function () {
+      if (replayPlaying) {
+        if (replayTimer) window.clearTimeout(replayTimer);
+        setReplayPlayState(false);
+      } else {
+        var current = document.querySelector('.replay-line.is-active') || replayLines[0];
+        selectReplayLine(current, true);
+      }
+    });
+  }
+
+  if (replaySpeedBtn) {
+    replaySpeedBtn.addEventListener('click', function () {
+      replaySpeedIdx = (replaySpeedIdx + 1) % replaySpeeds.length;
+      replaySpeedBtn.textContent = replaySpeeds[replaySpeedIdx];
+    });
+  }
+
+  if (replaySkipBtn) {
+    replaySkipBtn.addEventListener('click', function () {
+      var on = replaySkipBtn.getAttribute('aria-pressed') === 'true';
+      replaySkipBtn.setAttribute('aria-pressed', String(!on));
+      replaySkipBtn.classList.toggle('is-active', !on);
+    });
+  }
+
+  /* =========================================================
+     6. INTERACTIVE ASK OTO DEMO (EN + BM)
      ========================================================= */
   var askData = {
     deck: {
@@ -404,42 +567,7 @@
   });
 
   /* =========================================================
-     5. LIVE MULTILINGUAL FLOW REPLAY (Desktop sequential reveal)
-     ========================================================= */
-  var meetingPanel = document.getElementById('meeting-flow-panel');
-  var replayBtn = document.getElementById('replay-meeting-btn');
-  var meetingTimers = [];
-
-  function playMeetingFlow() {
-    if (!meetingPanel || reduceMotion || window.innerWidth <= 960) return;
-    meetingTimers.forEach(function (t) { window.clearTimeout(t); });
-    meetingTimers = [];
-
-    var bubbles = meetingPanel.querySelectorAll('.caption-bubble');
-    var minutesCard = meetingPanel.querySelector('.minutes-card');
-    meetingPanel.classList.add('is-playing');
-    bubbles.forEach(function (b) { b.classList.remove('is-shown'); });
-    if (minutesCard) minutesCard.classList.remove('is-shown');
-
-    bubbles.forEach(function (b, idx) {
-      meetingTimers.push(window.setTimeout(function () {
-        b.classList.add('is-shown');
-      }, 140 + idx * 240));
-    });
-
-    if (minutesCard) {
-      meetingTimers.push(window.setTimeout(function () {
-        minutesCard.classList.add('is-shown');
-      }, 140 + bubbles.length * 240 + 180));
-    }
-  }
-
-  if (replayBtn) {
-    replayBtn.addEventListener('click', playMeetingFlow);
-  }
-
-  /* =========================================================
-     6. SINGLE CLEAN REAL-APP PREVIEW TABS
+     7. SINGLE CLEAN REAL-APP PREVIEW TABS
      ========================================================= */
   var previewTabs = document.querySelectorAll('.preview-tab');
   var screenPanels = document.querySelectorAll('[data-screen-panel]');
@@ -459,7 +587,47 @@
   });
 
   /* =========================================================
-     7. SCROLL REVEAL & COUNTER ANIMATION
+     8. INTERACTIVE BILINGUAL FAQ ACCORDION + CATEGORY FILTER
+     ========================================================= */
+  var faqCatBtns = document.querySelectorAll('[data-faq-filter]');
+  var faqItems = document.querySelectorAll('.faq-item');
+
+  faqCatBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.dataset.faqFilter || 'all';
+      faqCatBtns.forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      var openedFirst = false;
+      faqItems.forEach(function (item) {
+        var show = cat === 'all' || item.dataset.faqCat === cat;
+        item.hidden = !show;
+        if (show && !openedFirst && cat !== 'all') {
+          openedFirst = true;
+          var trig = item.querySelector('.faq-trigger');
+          if (trig) {
+            item.classList.add('is-open');
+            trig.setAttribute('aria-expanded', 'true');
+          }
+        }
+      });
+    });
+  });
+
+  document.querySelectorAll('.faq-trigger').forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      var item = trigger.closest('.faq-item');
+      if (!item) return;
+      var willOpen = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  /* =========================================================
+     9. SCROLL REVEAL & COUNTER ANIMATION
      ========================================================= */
   function countUpOnce(el) {
     var target = parseInt(el.getAttribute('data-count-to'), 10);
@@ -498,7 +666,7 @@
         }
         obs.unobserve(target);
       });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.14 });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
 
     reveals.forEach(function (el) { obs.observe(el); });
   }
@@ -507,4 +675,7 @@
   try { savedLang = localStorage.getItem('lang'); } catch (e) {}
   var defaultLang = (navigator.language || '').toLowerCase().indexOf('ms') === 0 ? 'ms' : 'en';
   setLang(savedLang || defaultLang);
+
+  var yearEl = document.getElementById('footer-year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 })();
