@@ -38,10 +38,10 @@ All simulator captures should be exported at a `1206 x 2622` aspect ratio and re
 | `assets/img/screens/ask-oto-answer-1170.webp` | `1170 x 2544` | WebP | Scene 05 | real capture (release/1.0 8829c65) |
 | `assets/img/screens/ask-oto-answer-780.avif` | `780 x 1696` | AVIF | Scene 05 | real capture (release/1.0 8829c65) |
 | `assets/img/screens/ask-oto-answer-1170.avif` | `1170 x 2544` | AVIF | Scene 05 | real capture (release/1.0 8829c65) |
-| `assets/img/screens/otto-room-host-780.webp` | `780 x 1696` | WebP | Scene 06 | real capture (release/1.0 8829c65) |
-| `assets/img/screens/otto-room-host-1170.webp` | `1170 x 2544` | WebP | Scene 06 | real capture (release/1.0 8829c65) |
-| `assets/img/screens/otto-room-host-780.avif` | `780 x 1696` | AVIF | Scene 06 | real capture (release/1.0 8829c65) |
-| `assets/img/screens/otto-room-host-1170.avif` | `1170 x 2544` | AVIF | Scene 06 | real capture (release/1.0 8829c65) |
+| `assets/img/screens/otto-room-host-780.webp` | `780 x 1696` | WebP | Scene 06 | real capture (staging/1.2 da95eedb) |
+| `assets/img/screens/otto-room-host-1170.webp` | `1170 x 2544` | WebP | Scene 06 | real capture (staging/1.2 da95eedb) |
+| `assets/img/screens/otto-room-host-780.avif` | `780 x 1696` | AVIF | Scene 06 | real capture (staging/1.2 da95eedb) |
+| `assets/img/screens/otto-room-host-1170.avif` | `1170 x 2544` | AVIF | Scene 06 | real capture (staging/1.2 da95eedb) |
 | `assets/img/screens/otto-room-join-a-780.webp` | `780 x 1696` | WebP | Scene 06 | real capture (release/1.0 c9aee91) |
 | `assets/img/screens/otto-room-join-a-1170.webp` | `1170 x 2544` | WebP | Scene 06 | real capture (release/1.0 c9aee91) |
 | `assets/img/screens/otto-room-join-a-780.avif` | `780 x 1696` | AVIF | Scene 06 | real capture (release/1.0 c9aee91) |
